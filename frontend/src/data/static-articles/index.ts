@@ -58,6 +58,11 @@ import { articleBootstrapDoc01, articleBootstrapDoc02 } from './articles/bootstr
 import { articleBootstrapDoc03, articleBootstrapDoc04 } from './articles/bootstrap-doc-03-04';
 import { articleBootstrapDoc05, articleBootstrapDoc06 } from './articles/bootstrap-doc-05-06';
 
+// Tailwind CSS v4 Documentation Lessons (6 chapters)
+import { articleTailwindDoc01, articleTailwindDoc02 } from './articles/tailwind-doc-01-02';
+import { articleTailwindDoc03, articleTailwindDoc04 } from './articles/tailwind-doc-03-04';
+import { articleTailwindDoc05, articleTailwindDoc06 } from './articles/tailwind-doc-05-06';
+
 export * from './types';
 
 export const STATIC_ARTICLES: StaticArticle[] = [
@@ -130,6 +135,13 @@ export const STATIC_ARTICLES: StaticArticle[] = [
   articleBootstrapDoc04,
   articleBootstrapDoc05,
   articleBootstrapDoc06,
+  // Tailwind CSS v4 Docs
+  articleTailwindDoc01,
+  articleTailwindDoc02,
+  articleTailwindDoc03,
+  articleTailwindDoc04,
+  articleTailwindDoc05,
+  articleTailwindDoc06,
 ];
 
 export function getAllStaticArticles(): StaticArticle[] {

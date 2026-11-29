@@ -25,14 +25,15 @@ import { REACT_DOCS_CURRICULUM } from '@/data/react-docs-curriculum';
 import { HTML_DOCS_CURRICULUM } from '@/data/html-docs-curriculum';
 import { CSS_DOCS_CURRICULUM } from '@/data/css-docs-curriculum';
 import { BOOTSTRAP_DOCS_CURRICULUM } from '@/data/bootstrap-docs-curriculum';
+import { TAILWIND_DOCS_CURRICULUM } from '@/data/tailwind-docs-curriculum';
 import { JS_DOCS_CURRICULUM, JS_DOCS_PROJECTS } from '@/data/javascript-docs-curriculum';
 
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (116 مقالة + 10 مشاريع)',
+  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (122 مقالة + 10 مشاريع)',
   description:
-    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق HTML5 الكامل، CSS3، توثيق Bootstrap 5، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
+    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق HTML5 الكامل، CSS3، توثيق Bootstrap 5، توثيق Tailwind CSS v4 مع React، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
   alternates: {
     canonical: `${siteUrl}/frontend`,
   },
@@ -161,13 +162,14 @@ export default function FrontendHubPage() {
   const totalHtmlLessons = HTML_DOCS_CURRICULUM.length;
   const totalCssLessons = CSS_DOCS_CURRICULUM.length;
   const totalBootstrapLessons = BOOTSTRAP_DOCS_CURRICULUM.length;
+  const totalTailwindLessons = TAILWIND_DOCS_CURRICULUM.length;
   const totalJsLessons = JS_DOCS_CURRICULUM.length;
   const totalReactLessons = REACT_DOCS_CURRICULUM.length;
   const totalWebAndTooling = WEB_FUNDAMENTALS_LESSONS.length + TOOLING_GIT_LESSONS.length;
   const totalProdGuides = PRODUCTION_TRACKS.length;
 
   const grandTotalLessons =
-    totalHtmlLessons + totalCssLessons + totalBootstrapLessons + totalJsLessons + totalReactLessons + totalWebAndTooling + totalProdGuides;
+    totalHtmlLessons + totalCssLessons + totalBootstrapLessons + totalTailwindLessons + totalJsLessons + totalReactLessons + totalWebAndTooling + totalProdGuides;
   const totalProjects = JS_DOCS_PROJECTS.length;
 
   return (
@@ -352,7 +354,7 @@ export default function FrontendHubPage() {
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-black text-primary">01</span>
               <Badge variant="secondary" className="text-[10px] font-bold text-primary border border-primary/30">
-                95 درسًا + 10 مشاريع
+                101 درسًا + 10 مشاريع
               </Badge>
             </div>
             <div>
@@ -360,7 +362,7 @@ export default function FrontendHubPage() {
                 أساسيات الويب والواجهات
               </h3>
               <p className="text-xs text-foreground-muted mt-1 line-clamp-2">
-                توثيق HTML5 + CSS3 + Bootstrap 5 + توثيق JavaScript الشامل بـ 75 درسًا.
+                توثيق HTML5 + CSS3 + Bootstrap 5 + Tailwind v4 + JavaScript بـ 75 درسًا.
               </p>
             </div>
           </a>
@@ -682,7 +684,59 @@ export default function FrontendHubPage() {
           </div>
         </div>
 
-        {/* 6-D. JAVASCRIPT COMPLETE DOCUMENTATION (THE FLAGSHIP TRACK) */}
+        {/* 6-D. Tailwind CSS v4 Documentation Card */}
+        <div className="rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-card via-card to-cyan-950/20 p-6 sm:p-8 shadow-card space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 font-bold">
+                  6 دروس متقدمة
+                </Badge>
+                <Badge variant="secondary" className="font-mono text-xs">
+                  Tailwind CSS v4 Oxide &amp; React
+                </Badge>
+                <Badge variant="secondary" className="text-xs">
+                  معمارية cva ودالة cn() زي shadcn
+                </Badge>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black text-foreground">
+                توثيق Tailwind CSS v4 مع React و Vite بالبلدي
+              </h3>
+              <p className="text-sm text-foreground-secondary leading-relaxed font-medium">
+                الإصدار الثوري الجديد بدون ملفات config: محرك Oxide المكتوب بـ Rust، الربط المباشر مع Vite، حل فخ الـ Content Scanner، دالة cn السحرية بدمج clsx و tailwind-merge، معمارية المكونات بـ cva زي مكتبة shadcn/ui، وتفعيل Dark Mode و RTL.
+              </p>
+            </div>
+
+            <Link href="/frontend/tailwind" className="shrink-0">
+              <Button size="lg" className="w-full lg:w-auto gap-2 font-black bg-cyan-500 hover:bg-cyan-600 text-black shadow-lg shadow-cyan-500/20 px-6 py-3 rounded-2xl text-sm">
+                <span>افتح توثيق Tailwind v4</span>
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-4 border-t border-border/60">
+            {TAILWIND_DOCS_CURRICULUM.map(ch => (
+              <Link
+                key={ch.slug}
+                href={`/articles/${ch.slug}`}
+                className="group p-3.5 rounded-2xl border border-border bg-surface/70 hover:border-cyan-500/60 hover:bg-surface transition-all space-y-1.5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-black text-cyan-400">
+                    الدرس {String(ch.number).padStart(2, '0')}
+                  </span>
+                  <span className="font-mono text-[10px] text-foreground-muted">{ch.readTimeMinutes} دقيقة</span>
+                </div>
+                <h4 className="font-bold text-xs text-foreground group-hover:text-cyan-400 transition-colors line-clamp-2">
+                  {ch.shortTitle}
+                </h4>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* 6-E. JAVASCRIPT COMPLETE DOCUMENTATION (THE FLAGSHIP TRACK) */}
         <div className="relative overflow-hidden rounded-3xl border-2 border-primary/50 bg-gradient-to-br from-card via-surface/90 to-amber-950/20 p-6 sm:p-10 shadow-2xl space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             <div className="space-y-3 max-w-3xl">

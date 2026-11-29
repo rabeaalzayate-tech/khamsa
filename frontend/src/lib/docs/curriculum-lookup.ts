@@ -6,6 +6,7 @@ import { HTML_DOCS_CURRICULUM } from '@/data/html-docs-curriculum';
 import { CSS_DOCS_CURRICULUM } from '@/data/css-docs-curriculum';
 import { REACT_DOCS_CURRICULUM } from '@/data/react-docs-curriculum';
 import { BOOTSTRAP_DOCS_CURRICULUM } from '@/data/bootstrap-docs-curriculum';
+import { TAILWIND_DOCS_CURRICULUM } from '@/data/tailwind-docs-curriculum';
 import { STATIC_ARTICLES } from '@/data/static-articles';
 
 export interface CurriculumLessonItem {
@@ -27,7 +28,7 @@ export interface CurriculumPhaseGroup {
 }
 
 export interface CurriculumContext {
-  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'frontend' | 'general';
+  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'frontend' | 'general';
   trackTitle: string;
   trackSubtitle: string;
   trackHubUrl: string;
@@ -398,7 +399,53 @@ export function getCurriculumContextBySlug(slug: string): CurriculumContext | nu
     };
   }
 
-  // 6. Check Curated Technology Tracks for Static Articles
+  // 6. Check Tailwind CSS v4 Curriculum (6 chapters)
+  const tailwindIndex = TAILWIND_DOCS_CURRICULUM.findIndex(
+    ch => ch.slug.toLowerCase() === cleanSlug
+  );
+  if (tailwindIndex !== -1) {
+    const current = TAILWIND_DOCS_CURRICULUM[tailwindIndex];
+    const prev = tailwindIndex > 0 ? TAILWIND_DOCS_CURRICULUM[tailwindIndex - 1] : null;
+    const next =
+      tailwindIndex < TAILWIND_DOCS_CURRICULUM.length - 1
+        ? TAILWIND_DOCS_CURRICULUM[tailwindIndex + 1]
+        : null;
+
+    const phases: CurriculumPhaseGroup[] = [
+      {
+        number: 1,
+        title: 'Tailwind CSS v4 & React Architecture',
+        arTitle: 'دروس توثيق Tailwind CSS v4 مع React',
+        lessons: TAILWIND_DOCS_CURRICULUM.map(ch => ({
+          number: ch.number,
+          slug: ch.slug,
+          title: ch.title,
+          shortTitle: ch.shortTitle,
+          readTimeMinutes: ch.readTimeMinutes,
+        })),
+      },
+    ];
+
+    return {
+      track: 'tailwind',
+      trackTitle: 'توثيق Tailwind CSS v4 مع React بالبلدي',
+      trackSubtitle: '6 دروس في الربط مع Vite، دالة cn()، معمارية cva، و Dark Mode',
+      trackHubUrl: '/frontend/tailwind',
+      storageKey: 'khamsa_tailwind_docs_learner_progress',
+      lessonNumber: current.number,
+      totalLessons: TAILWIND_DOCS_CURRICULUM.length,
+      phaseTitle: 'منهج Tailwind CSS v4 الحديث',
+      previousLesson: prev
+        ? { slug: prev.slug, title: prev.shortTitle || prev.title, number: prev.number }
+        : null,
+      nextLesson: next
+        ? { slug: next.slug, title: next.shortTitle || next.title, number: next.number }
+        : null,
+      phases,
+    };
+  }
+
+  // 7. Check Curated Technology Tracks for Static Articles
   const matchedTrack = CURATED_TRACKS.find(track =>
     track.slugs.some(s => s.toLowerCase() === cleanSlug)
   );
