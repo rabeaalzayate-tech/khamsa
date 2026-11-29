@@ -73,6 +73,11 @@ import { articleNpmDoc01, articleNpmDoc02 } from './articles/npm-doc-01-02';
 import { articleNpmDoc03, articleNpmDoc04 } from './articles/npm-doc-03-04';
 import { articleNpmDoc05, articleNpmDoc06 } from './articles/npm-doc-05-06';
 
+// Yarn Modern (Berry) Documentation Lessons (6 chapters)
+import { articleYarnDoc01, articleYarnDoc02 } from './articles/yarn-doc-01-02';
+import { articleYarnDoc03, articleYarnDoc04 } from './articles/yarn-doc-03-04';
+import { articleYarnDoc05, articleYarnDoc06 } from './articles/yarn-doc-05-06';
+
 export * from './types';
 
 export const STATIC_ARTICLES: StaticArticle[] = [
@@ -166,6 +171,13 @@ export const STATIC_ARTICLES: StaticArticle[] = [
   articleNpmDoc04,
   articleNpmDoc05,
   articleNpmDoc06,
+  // Yarn Modern (Berry) Docs
+  articleYarnDoc01,
+  articleYarnDoc02,
+  articleYarnDoc03,
+  articleYarnDoc04,
+  articleYarnDoc05,
+  articleYarnDoc06,
 ];
 
 export function getAllStaticArticles(): StaticArticle[] {

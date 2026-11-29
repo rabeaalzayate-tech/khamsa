@@ -9,6 +9,7 @@ import { BOOTSTRAP_DOCS_CURRICULUM } from '@/data/bootstrap-docs-curriculum';
 import { TAILWIND_DOCS_CURRICULUM } from '@/data/tailwind-docs-curriculum';
 import { MUI_DOCS_CURRICULUM } from '@/data/mui-docs-curriculum';
 import { NPM_DOCS_CURRICULUM } from '@/data/npm-docs-curriculum';
+import { YARN_DOCS_CURRICULUM } from '@/data/yarn-docs-curriculum';
 import { STATIC_ARTICLES } from '@/data/static-articles';
 
 export interface CurriculumLessonItem {
@@ -30,7 +31,7 @@ export interface CurriculumPhaseGroup {
 }
 
 export interface CurriculumContext {
-  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'mui' | 'npm' | 'frontend' | 'general';
+  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'mui' | 'npm' | 'yarn' | 'frontend' | 'general';
   trackTitle: string;
   trackSubtitle: string;
   trackHubUrl: string;
@@ -539,7 +540,53 @@ export function getCurriculumContextBySlug(slug: string): CurriculumContext | nu
     };
   }
 
-  // 9. Check Curated Technology Tracks for Static Articles
+  // 9. Check Yarn Curriculum (6 chapters)
+  const yarnIndex = YARN_DOCS_CURRICULUM.findIndex(
+    ch => ch.slug.toLowerCase() === cleanSlug
+  );
+  if (yarnIndex !== -1) {
+    const current = YARN_DOCS_CURRICULUM[yarnIndex];
+    const prev = yarnIndex > 0 ? YARN_DOCS_CURRICULUM[yarnIndex - 1] : null;
+    const next =
+      yarnIndex < YARN_DOCS_CURRICULUM.length - 1
+        ? YARN_DOCS_CURRICULUM[yarnIndex + 1]
+        : null;
+
+    const phases: CurriculumPhaseGroup[] = [
+      {
+        number: 1,
+        title: 'Modern Yarn (Berry) & Zero-Installs',
+        arTitle: 'دروس توثيق Yarn و PnP بالبلدي',
+        lessons: YARN_DOCS_CURRICULUM.map(ch => ({
+          number: ch.number,
+          slug: ch.slug,
+          title: ch.title,
+          shortTitle: ch.shortTitle,
+          readTimeMinutes: ch.readTimeMinutes,
+        })),
+      },
+    ];
+
+    return {
+      track: 'yarn',
+      trackTitle: 'توثيق Yarn بالبلدي (من Classic إلى Berry v4+)',
+      trackSubtitle: '6 دروس في Corepack، و PnP، و Zero-Installs، و Workspaces، و Constraints',
+      trackHubUrl: '/frontend/yarn',
+      storageKey: 'khamsa_yarn_docs_learner_progress',
+      lessonNumber: current.number,
+      totalLessons: YARN_DOCS_CURRICULUM.length,
+      phaseTitle: 'منهج Modern Yarn',
+      previousLesson: prev
+        ? { slug: prev.slug, title: prev.shortTitle || prev.title, number: prev.number }
+        : null,
+      nextLesson: next
+        ? { slug: next.slug, title: next.shortTitle || next.title, number: next.number }
+        : null,
+      phases,
+    };
+  }
+
+  // 10. Check Curated Technology Tracks for Static Articles
   const matchedTrack = CURATED_TRACKS.find(track =>
     track.slugs.some(s => s.toLowerCase() === cleanSlug)
   );
