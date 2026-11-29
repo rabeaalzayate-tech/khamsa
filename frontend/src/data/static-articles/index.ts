@@ -35,6 +35,24 @@ import { article27 } from './articles/27-what-is-api-guide';
 import { article28 } from './articles/28-claude-code-guide';
 import { article29 } from './articles/29-difference-between-cs-is-se-guide';
 
+// HTML5 Documentation Lessons (6 chapters)
+import { articleHtmlDoc01, articleHtmlDoc02 } from './articles/html-doc-01-02';
+import { articleHtmlDoc03, articleHtmlDoc04 } from './articles/html-doc-03-04';
+import { articleHtmlDoc05, articleHtmlDoc06 } from './articles/html-doc-05-06';
+
+// CSS3 Documentation Lessons (8 chapters)
+import { articleCssDoc01, articleCssDoc02 } from './articles/css-doc-01-02';
+import { articleCssDoc03, articleCssDoc04 } from './articles/css-doc-03-04';
+import { articleCssDoc05, articleCssDoc06 } from './articles/css-doc-05-06';
+import { articleCssDoc07, articleCssDoc08 } from './articles/css-doc-07-08';
+
+// React.js Documentation Lessons (10 chapters)
+import { articleReactDoc01, articleReactDoc02 } from './articles/react-doc-01-02';
+import { articleReactDoc03, articleReactDoc04 } from './articles/react-doc-03-04';
+import { articleReactDoc05, articleReactDoc06 } from './articles/react-doc-05-06';
+import { articleReactDoc07, articleReactDoc08 } from './articles/react-doc-07-08';
+import { articleReactDoc09, articleReactDoc10 } from './articles/react-doc-09-10';
+
 export * from './types';
 
 export const STATIC_ARTICLES: StaticArticle[] = [
@@ -73,6 +91,33 @@ export const STATIC_ARTICLES: StaticArticle[] = [
   article27,
   article28,
   article29,
+  // HTML5 Docs
+  articleHtmlDoc01,
+  articleHtmlDoc02,
+  articleHtmlDoc03,
+  articleHtmlDoc04,
+  articleHtmlDoc05,
+  articleHtmlDoc06,
+  // CSS3 Docs
+  articleCssDoc01,
+  articleCssDoc02,
+  articleCssDoc03,
+  articleCssDoc04,
+  articleCssDoc05,
+  articleCssDoc06,
+  articleCssDoc07,
+  articleCssDoc08,
+  // React.js Docs
+  articleReactDoc01,
+  articleReactDoc02,
+  articleReactDoc03,
+  articleReactDoc04,
+  articleReactDoc05,
+  articleReactDoc06,
+  articleReactDoc07,
+  articleReactDoc08,
+  articleReactDoc09,
+  articleReactDoc10,
 ];
 
 export function getAllStaticArticles(): StaticArticle[] {
