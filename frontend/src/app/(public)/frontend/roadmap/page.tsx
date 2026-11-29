@@ -9,6 +9,9 @@ import {
   Layers,
   Sparkles,
   Terminal,
+  GitBranch,
+  Package,
+  Palette,
 } from 'lucide-react';
 import { ArticleBreadcrumb } from '@/components/articles/ArticleBreadcrumb';
 import { FrontendRoadmapContainer } from '@/components/frontend/FrontendRoadmapContainer';
@@ -21,14 +24,14 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'خريطة طريق مهندس الواجهات الأمامية (Frontend Engineering Roadmap 2027) | خمسة برمجة',
   description:
-    'خارطة الطريق الهندسية الشاملة لتعلم وتطوير الواجهات الأمامية من الصفر إلى مستوى Senior Frontend Engineer بالعامية المصرية: ما قبل الفرونت إند، HTML5 و CSS3، جافاسكريبت المتقدمة، React 19، Next.js 15، والمعمارية المتقدمة.',
+    'خارطة الطريق الهندسية الشاملة لتعلم وتطوير الواجهات الأمامية من الصفر إلى مستوى Senior Frontend Engineer بالعامية المصرية: ما قبل الفرونت إند، HTML5 و CSS3، أطر العمل Bootstrap و Tailwind و MUI، أدوات npm و Yarn، منظومة Git و GitHub، جافاسكريبت المتقدمة بـ 75 درساً و10 مشاريع، React 19، Next.js 15، والمعمارية المتقدمة.',
   alternates: {
     canonical: `${siteUrl}/frontend/roadmap`,
   },
   openGraph: {
     title: 'خريطة طريق مهندس الفرونت إند الكاملة 2027 | خمسة برمجة',
     description:
-      'مسار هندسي متدرج من 6 محطات معتمدة يربط بين النظرية والتطبيق العملي ومشاريع الإنتاج الحقيقية.',
+      'مسار هندسي متدرج من 8 محطات معتمدة و 152 مقالة توثيق كاملة يربط بين النظرية والتطبيق العملي ومشاريع الإنتاج الحقيقية.',
     url: `${siteUrl}/frontend/roadmap`,
     type: 'website',
   },
@@ -64,7 +67,7 @@ export default function FrontendRoadmapPage() {
               <span>تحديث شامل 2027 • مسار هندسي معتمد</span>
             </span>
             <span className="px-3 py-1 rounded-full text-xs font-bold bg-surface border border-border text-foreground-muted">
-              6 محطات • 110+ درساً • 10 مشاريع عملية
+              8 محطات • 152 مقالة توثيق • 10 مشاريع عملية
             </span>
           </div>
 
@@ -81,25 +84,25 @@ export default function FrontendRoadmapPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
             <div className="rounded-2xl border border-border/80 bg-surface/70 p-3.5 space-y-1">
               <span className="text-[11px] font-bold text-foreground-muted block">المحطات الهندسية</span>
-              <span className="text-xl sm:text-2xl font-black font-mono text-primary">6 محطات</span>
+              <span className="text-xl sm:text-2xl font-black font-mono text-primary">8 محطات</span>
               <span className="text-[10px] text-foreground-muted block">من الصفر حتى Senior</span>
+            </div>
+
+            <div className="rounded-2xl border border-border/80 bg-surface/70 p-3.5 space-y-1">
+              <span className="text-[11px] font-bold text-foreground-muted block">مقالات التوثيق الشامل</span>
+              <span className="text-xl sm:text-2xl font-black font-mono text-emerald-400">152 مقالة</span>
+              <span className="text-[10px] text-foreground-muted block">شرح تفصيلي بالبلدي</span>
             </div>
 
             <div className="rounded-2xl border border-border/80 bg-surface/70 p-3.5 space-y-1">
               <span className="text-[11px] font-bold text-foreground-muted block">توثيق جافاسكريبت</span>
               <span className="text-xl sm:text-2xl font-black font-mono text-yellow-400">75 درساً</span>
-              <span className="text-[10px] text-foreground-muted block">مكتمل 100% بالمنصة</span>
-            </div>
-
-            <div className="rounded-2xl border border-border/80 bg-surface/70 p-3.5 space-y-1">
-              <span className="text-[11px] font-bold text-foreground-muted block">توثيق React.js</span>
-              <span className="text-xl sm:text-2xl font-black font-mono text-cyan-400">10 فصول</span>
-              <span className="text-[10px] text-foreground-muted block">تحديثات React 19 والـ Hooks</span>
+              <span className="text-[10px] text-foreground-muted block">محرك V8 والتفاعل</span>
             </div>
 
             <div className="rounded-2xl border border-border/80 bg-surface/70 p-3.5 space-y-1">
               <span className="text-[11px] font-bold text-foreground-muted block">المشاريع العملية</span>
-              <span className="text-xl sm:text-2xl font-black font-mono text-emerald-400">10 مشاريع</span>
+              <span className="text-xl sm:text-2xl font-black font-mono text-cyan-400">10 مشاريع</span>
               <span className="text-[10px] text-foreground-muted block">+ مشروع تخرج شامل</span>
             </div>
           </div>
@@ -109,7 +112,7 @@ export default function FrontendRoadmapPage() {
             <a href="#roadmap">
               <Button className="gap-2 font-bold">
                 <Compass className="h-4 w-4" />
-                <span>استكشف المحطات الست</span>
+                <span>استكشف المحطات الثماني</span>
                 <ArrowLeft className="h-4 w-4" />
               </Button>
             </a>
@@ -124,7 +127,7 @@ export default function FrontendRoadmapPage() {
       </section>
 
       {/* Global Learning Progress Overview */}
-      <FrontendProgressOverview totalLessons={110} totalProjects={10} />
+      <FrontendProgressOverview totalLessons={152} totalProjects={10} />
 
       {/* The Complete Roadmap Container (Diagram View + Detailed Tree) */}
       <FrontendRoadmapContainer />
@@ -144,7 +147,7 @@ export default function FrontendRoadmapPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
           {/* Card 1: JavaScript */}
           <Link
             href="/frontend/javascript"
@@ -162,7 +165,7 @@ export default function FrontendRoadmapPage() {
               </p>
             </div>
             <div className="pt-2 flex items-center justify-between text-xs font-bold text-yellow-400">
-              <span>ادخل على توثيق جافاسكريبت</span>
+              <span>ادخل على توثيق جافاسكريبت (75 درساً)</span>
               <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
             </div>
           </Link>
@@ -180,16 +183,16 @@ export default function FrontendRoadmapPage() {
                 توثيق React.js الرسمي بالبلدي
               </h4>
               <p className="text-xs text-foreground-muted leading-relaxed">
-                10 فصول شاملة تشرح الـ Virtual DOM ومنظومة الـ Hooks وإدارة الحالة والـ Forms و TanStack Query وتحديثات React 19.
+                تشريح Virtual DOM و Fiber، ومنظومة خطافات React 19 (use, useActionState)، وإدارة الحالة مع TanStack Query.
               </p>
             </div>
             <div className="pt-2 flex items-center justify-between text-xs font-bold text-cyan-400">
-              <span>ادخل على توثيق React.js</span>
+              <span>ادخل على توثيق React 19</span>
               <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
             </div>
           </Link>
 
-          {/* Card 3: HTML & CSS */}
+          {/* Card 3: HTML5 & CSS3 */}
           <Link
             href="/frontend/html"
             className="rounded-2xl border border-border/70 bg-surface/60 hover:bg-surface p-5 space-y-3 transition-all hover:border-teal-500/40 group flex flex-col justify-between"
@@ -199,14 +202,80 @@ export default function FrontendRoadmapPage() {
                 <Layers className="h-5 w-5" />
               </div>
               <h4 className="text-base font-bold text-foreground group-hover:text-teal-400 transition-colors">
-                توثيق HTML5 و CSS3
+                توثيق HTML5 و CSS3 النقي
               </h4>
               <p className="text-xs text-foreground-muted leading-relaxed">
-                أساسيات الويب الدلالي، معايير إمكانية الوصول A11y، الـ Box Model، وتوزيعات Flexbox و CSS Grid المتجاوبة.
+                أساسيات الويب الدلالي، معايير إمكانية الوصول A11y، الـ Box Model، وتوزيعات Flexbox و CSS Grid ثنائية الأبعاد.
               </p>
             </div>
             <div className="pt-2 flex items-center justify-between text-xs font-bold text-teal-400">
-              <span>ادخل على توثيق HTML و CSS</span>
+              <span>ادخل على توثيق HTML5 و CSS3 (14 درساً)</span>
+              <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          {/* Card 4: UI Frameworks (Bootstrap, Tailwind, MUI) */}
+          <Link
+            href="/frontend/tailwind"
+            className="rounded-2xl border border-border/70 bg-surface/60 hover:bg-surface p-5 space-y-3 transition-all hover:border-purple-500/40 group flex flex-col justify-between"
+          >
+            <div className="space-y-2">
+              <div className="h-10 w-10 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center">
+                <Palette className="h-5 w-5" />
+              </div>
+              <h4 className="text-base font-bold text-foreground group-hover:text-purple-400 transition-colors">
+                أطر العمل (Bootstrap &amp; Tailwind &amp; MUI)
+              </h4>
+              <p className="text-xs text-foreground-muted leading-relaxed">
+                مكتبات وتصميمات الواجهات: شبكة Bootstrap 5، معمارية Tailwind v4 مع Vite و cva، ونظام Material UI v6 للشركات.
+              </p>
+            </div>
+            <div className="pt-2 flex items-center justify-between text-xs font-bold text-purple-400">
+              <span>استكشف توثيقات أطر العمل (18 درساً)</span>
+              <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          {/* Card 5: Package Managers (npm & Yarn) */}
+          <Link
+            href="/frontend/npm"
+            className="rounded-2xl border border-border/70 bg-surface/60 hover:bg-surface p-5 space-y-3 transition-all hover:border-rose-500/40 group flex flex-col justify-between"
+          >
+            <div className="space-y-2">
+              <div className="h-10 w-10 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center">
+                <Package className="h-5 w-5" />
+              </div>
+              <h4 className="text-base font-bold text-foreground group-hover:text-rose-400 transition-colors">
+                إدارة الحزم (npm &amp; Yarn Berry)
+              </h4>
+              <p className="text-xs text-foreground-muted leading-relaxed">
+                تشريح package.json و SemVer، مشاريع Monorepo Workspaces، تقنية Yarn Plug&apos;n&apos;Play، وميزة التثبيت الصفري Zero-Installs.
+              </p>
+            </div>
+            <div className="pt-2 flex items-center justify-between text-xs font-bold text-rose-400">
+              <span>ادخل على توثيق مديري الحزم (12 درساً)</span>
+              <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          {/* Card 6: Git & GitHub */}
+          <Link
+            href="/frontend/git"
+            className="rounded-2xl border border-border/70 bg-surface/60 hover:bg-surface p-5 space-y-3 transition-all hover:border-orange-500/40 group flex flex-col justify-between"
+          >
+            <div className="space-y-2">
+              <div className="h-10 w-10 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 flex items-center justify-center">
+                <GitBranch className="h-5 w-5" />
+              </div>
+              <h4 className="text-base font-bold text-foreground group-hover:text-orange-400 transition-colors">
+                منظومة Git و GitHub السحابية
+              </h4>
+              <p className="text-xs text-foreground-muted leading-relaxed">
+                كائنات Git الداخلية، فض النزاعات و git rebase، وسجل الإنقاذ reflog، وأتمتة مسارات CI/CD بـ GitHub Actions وترسانة الأمان.
+              </p>
+            </div>
+            <div className="pt-2 flex items-center justify-between text-xs font-bold text-orange-400">
+              <span>ادخل على توثيق Git و GitHub (12 درساً)</span>
               <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
             </div>
           </Link>

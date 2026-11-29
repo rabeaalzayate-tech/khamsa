@@ -387,7 +387,7 @@ export default function FrontendHubPage() {
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-black text-cyan-400">02</span>
               <Badge variant="secondary" className="text-[10px] font-bold text-cyan-400 border border-cyan-500/30">
-                10 فصول
+                {totalReactLessons} فصول معمارية
               </Badge>
             </div>
             <div>
@@ -416,6 +416,131 @@ export default function FrontendHubPage() {
               </p>
             </div>
           </a>
+        </div>
+      </section>
+
+      {/* 4.5. Fast Access Documentation Hubs Directory */}
+      <section className="rounded-3xl border border-border/80 bg-surface/70 p-5 sm:p-7 shadow-card space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-3">
+          <div className="flex items-center gap-2">
+            <BookOpen className="h-4 w-4 text-primary" />
+            <h3 className="text-sm font-black text-foreground">
+              فهرس بوابات التوثيق الرسمية المعتمدة (11 بوابة متخصصة بالبلدي)
+            </h3>
+          </div>
+          <span className="text-[11px] font-mono text-foreground-muted">
+            جميع المسارات مرتبة وفق التسلسل الهندسي
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+          <Link
+            href="/frontend/html"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-orange-500/30 bg-card hover:border-orange-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-orange-400">01. البنية</span>
+            <span className="text-xs font-black text-foreground group-hover:text-orange-400 transition-colors">HTML5 الدلالية</span>
+            <span className="text-[10px] text-foreground-muted">{totalHtmlLessons} دروس</span>
+          </Link>
+
+          <Link
+            href="/frontend/css"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-blue-500/30 bg-card hover:border-blue-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-blue-400">02. التنسيق</span>
+            <span className="text-xs font-black text-foreground group-hover:text-blue-400 transition-colors">CSS3 النقية</span>
+            <span className="text-[10px] text-foreground-muted">{totalCssLessons} دروس</span>
+          </Link>
+
+          <Link
+            href="/frontend/bootstrap"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-purple-500/30 bg-card hover:border-purple-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-purple-400">03. أطر CSS</span>
+            <span className="text-xs font-black text-foreground group-hover:text-purple-400 transition-colors">Bootstrap 5.3</span>
+            <span className="text-[10px] text-foreground-muted">{totalBootstrapLessons} دروس</span>
+          </Link>
+
+          <Link
+            href="/frontend/tailwind"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-cyan-500/30 bg-card hover:border-cyan-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-cyan-400">04. المحرك الحديث</span>
+            <span className="text-xs font-black text-foreground group-hover:text-cyan-400 transition-colors">Tailwind v4</span>
+            <span className="text-[10px] text-foreground-muted">{totalTailwindLessons} دروس</span>
+          </Link>
+
+          <Link
+            href="/frontend/mui"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-blue-500/30 bg-card hover:border-blue-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-blue-400">05. نظم الشركات</span>
+            <span className="text-xs font-black text-foreground group-hover:text-blue-400 transition-colors">Material UI v6</span>
+            <span className="text-[10px] text-foreground-muted">{totalMuiLessons} دروس</span>
+          </Link>
+
+          <Link
+            href="/frontend/npm"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-rose-500/30 bg-card hover:border-rose-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-rose-400">06. الحزم</span>
+            <span className="text-xs font-black text-foreground group-hover:text-rose-400 transition-colors">npm &amp; pnpm</span>
+            <span className="text-[10px] text-foreground-muted">{totalNpmLessons} دروس</span>
+          </Link>
+
+          <Link
+            href="/frontend/yarn"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-sky-500/30 bg-card hover:border-sky-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-sky-400">07. التثبيت الصفري</span>
+            <span className="text-xs font-black text-foreground group-hover:text-sky-400 transition-colors">Yarn Berry PnP</span>
+            <span className="text-[10px] text-foreground-muted">{totalYarnLessons} دروس</span>
+          </Link>
+
+          <Link
+            href="/frontend/git"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-orange-500/30 bg-card hover:border-orange-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-orange-400">08. التحكم بالنسخ</span>
+            <span className="text-xs font-black text-foreground group-hover:text-orange-400 transition-colors">Git Core</span>
+            <span className="text-[10px] text-foreground-muted">{totalGitLessons} دروس</span>
+          </Link>
+
+          <Link
+            href="/frontend/github"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-purple-500/30 bg-card hover:border-purple-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-purple-400">09. السحابة والـ CI/CD</span>
+            <span className="text-xs font-black text-foreground group-hover:text-purple-400 transition-colors">GitHub Actions</span>
+            <span className="text-[10px] text-foreground-muted">{totalGitHubLessons} دروس</span>
+          </Link>
+
+          <Link
+            href="/frontend/javascript"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-primary/40 bg-card hover:border-primary hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-primary">10. العصب البرمجي</span>
+            <span className="text-xs font-black text-foreground group-hover:text-primary transition-colors">JavaScript V8</span>
+            <span className="text-[10px] text-foreground-muted">{totalJsLessons} درساً + 10 مشاريع</span>
+          </Link>
+
+          <Link
+            href="/frontend/react"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-cyan-500/40 bg-card hover:border-cyan-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-cyan-400">11. مكتبة الواجهات</span>
+            <span className="text-xs font-black text-foreground group-hover:text-cyan-400 transition-colors">React 19 Hooks</span>
+            <span className="text-[10px] text-foreground-muted">{totalReactLessons} فصول</span>
+          </Link>
+
+          <Link
+            href="/frontend/roadmap"
+            className="group flex flex-col justify-between p-3 rounded-xl border border-emerald-500/40 bg-card hover:border-emerald-500 hover:bg-surface transition-all space-y-1"
+          >
+            <span className="text-[10px] font-mono font-bold text-emerald-400">الخريطة الشاملة</span>
+            <span className="text-xs font-black text-foreground group-hover:text-emerald-400 transition-colors">شجرة Roadmap</span>
+            <span className="text-[10px] text-foreground-muted">8 محطات تفاعلية</span>
+          </Link>
         </div>
       </section>
 
