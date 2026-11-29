@@ -522,6 +522,7 @@ function createCounter(initial = 0) {
     level: 'Mid-Level Core',
     accent: 'amber',
     summary: 'التعاون البرمجي الاحترافي: فروع Git، الدمج وإعادة التأسيس (Rebase)، مديري الحزم السريعة (pnpm)، ومجمعات الكود الحديثة.',
+    articleLink: '/frontend/npm',
     branches: [
       {
         id: 'branch-05-git',
@@ -552,6 +553,22 @@ function createCounter(initial = 0) {
         titleAr: 'مجمعات الكود فائقة السرعة ومديرو الحزم',
         description: 'بناء حزم الإنتاج بسرعة البرق بفضل Native ESM و Rust',
         nodes: [
+          {
+            id: 'node-npm-package-managers',
+            code: 'PKG::NPM_ECOSYSTEM',
+            name: 'NPM, Lockfiles & Monorepo Workspaces',
+            nameAr: 'نظام إدارة الحزم npm، ملفات القفل والمونوريبو',
+            type: 'core',
+            status: 'mastered',
+            details: 'احتراف إدارة الحزم: تشريح package.json و SemVer، قفل التبعيات الموحد package-lock.json، فحص الثغرات بـ npm audit و overrides، مشاريع Monorepo بـ npm Workspaces، ومقارنة pnpm و Bun.',
+            whyItMatters: 'حماية كود الإنتاج من ثغرات سلاسل التوريد (Supply Chain Attacks) وضمان استقرار بيئات النشر على السيرفرات.',
+            subItems: ['SemVer (Major, Minor, Patch) & Caret vs Tilde', 'npm audit & dependency overrides', 'npm Workspaces (Monorepo architecture)', 'npm vs pnpm hard-link store vs Bun'],
+            proTip: 'استخدم دائماً npm ci في سيرفرات الـ CI/CD بدلاً من npm install لضمان التثبيت الدقيق من lockfile بدون أي مفاجآت.',
+            prerequisite: 'أساسيات سطر الأوامر (Terminal)',
+            nextStep: 'مجمعات الكود Vite و Turbopack',
+            link: '/frontend/npm',
+            linkText: 'افتح توثيق npm وإدارة الحزم الكامل (6 دروس)',
+          },
           {
             id: 'node-vite-turbopack',
             code: 'BUILD::TURBOPACK_VITE',

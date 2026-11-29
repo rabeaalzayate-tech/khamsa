@@ -8,6 +8,7 @@ import { REACT_DOCS_CURRICULUM } from '@/data/react-docs-curriculum';
 import { BOOTSTRAP_DOCS_CURRICULUM } from '@/data/bootstrap-docs-curriculum';
 import { TAILWIND_DOCS_CURRICULUM } from '@/data/tailwind-docs-curriculum';
 import { MUI_DOCS_CURRICULUM } from '@/data/mui-docs-curriculum';
+import { NPM_DOCS_CURRICULUM } from '@/data/npm-docs-curriculum';
 import { STATIC_ARTICLES } from '@/data/static-articles';
 
 export interface CurriculumLessonItem {
@@ -29,7 +30,7 @@ export interface CurriculumPhaseGroup {
 }
 
 export interface CurriculumContext {
-  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'mui' | 'frontend' | 'general';
+  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'mui' | 'npm' | 'frontend' | 'general';
   trackTitle: string;
   trackSubtitle: string;
   trackHubUrl: string;
@@ -492,7 +493,53 @@ export function getCurriculumContextBySlug(slug: string): CurriculumContext | nu
     };
   }
 
-  // 8. Check Curated Technology Tracks for Static Articles
+  // 8. Check NPM & Package Management Curriculum (6 chapters)
+  const npmIndex = NPM_DOCS_CURRICULUM.findIndex(
+    ch => ch.slug.toLowerCase() === cleanSlug
+  );
+  if (npmIndex !== -1) {
+    const current = NPM_DOCS_CURRICULUM[npmIndex];
+    const prev = npmIndex > 0 ? NPM_DOCS_CURRICULUM[npmIndex - 1] : null;
+    const next =
+      npmIndex < NPM_DOCS_CURRICULUM.length - 1
+        ? NPM_DOCS_CURRICULUM[npmIndex + 1]
+        : null;
+
+    const phases: CurriculumPhaseGroup[] = [
+      {
+        number: 1,
+        title: 'NPM & Modern Package Management',
+        arTitle: 'دروس توثيق npm وإدارة الحزم بالبلدي',
+        lessons: NPM_DOCS_CURRICULUM.map(ch => ({
+          number: ch.number,
+          slug: ch.slug,
+          title: ch.title,
+          shortTitle: ch.shortTitle,
+          readTimeMinutes: ch.readTimeMinutes,
+        })),
+      },
+    ];
+
+    return {
+      track: 'npm',
+      trackTitle: 'توثيق npm وإدارة الحزم الكامل بالبلدي',
+      trackSubtitle: '6 دروس في package.json و SemVer و npx و الأمان و Workspaces والنشر',
+      trackHubUrl: '/frontend/npm',
+      storageKey: 'khamsa_npm_docs_learner_progress',
+      lessonNumber: current.number,
+      totalLessons: NPM_DOCS_CURRICULUM.length,
+      phaseTitle: 'منهج npm وإدارة الحزم',
+      previousLesson: prev
+        ? { slug: prev.slug, title: prev.shortTitle || prev.title, number: prev.number }
+        : null,
+      nextLesson: next
+        ? { slug: next.slug, title: next.shortTitle || next.title, number: next.number }
+        : null,
+      phases,
+    };
+  }
+
+  // 9. Check Curated Technology Tracks for Static Articles
   const matchedTrack = CURATED_TRACKS.find(track =>
     track.slugs.some(s => s.toLowerCase() === cleanSlug)
   );

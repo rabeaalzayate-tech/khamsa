@@ -68,6 +68,11 @@ import { articleMuiDoc01, articleMuiDoc02 } from './articles/mui-doc-01-02';
 import { articleMuiDoc03, articleMuiDoc04 } from './articles/mui-doc-03-04';
 import { articleMuiDoc05, articleMuiDoc06 } from './articles/mui-doc-05-06';
 
+// NPM & Package Management Documentation Lessons (6 chapters)
+import { articleNpmDoc01, articleNpmDoc02 } from './articles/npm-doc-01-02';
+import { articleNpmDoc03, articleNpmDoc04 } from './articles/npm-doc-03-04';
+import { articleNpmDoc05, articleNpmDoc06 } from './articles/npm-doc-05-06';
+
 export * from './types';
 
 export const STATIC_ARTICLES: StaticArticle[] = [
@@ -154,6 +159,13 @@ export const STATIC_ARTICLES: StaticArticle[] = [
   articleMuiDoc04,
   articleMuiDoc05,
   articleMuiDoc06,
+  // NPM & Package Management Docs
+  articleNpmDoc01,
+  articleNpmDoc02,
+  articleNpmDoc03,
+  articleNpmDoc04,
+  articleNpmDoc05,
+  articleNpmDoc06,
 ];
 
 export function getAllStaticArticles(): StaticArticle[] {
