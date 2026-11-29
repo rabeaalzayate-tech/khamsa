@@ -63,6 +63,11 @@ import { articleTailwindDoc01, articleTailwindDoc02 } from './articles/tailwind-
 import { articleTailwindDoc03, articleTailwindDoc04 } from './articles/tailwind-doc-03-04';
 import { articleTailwindDoc05, articleTailwindDoc06 } from './articles/tailwind-doc-05-06';
 
+// Material UI (MUI v6) Documentation Lessons (6 chapters)
+import { articleMuiDoc01, articleMuiDoc02 } from './articles/mui-doc-01-02';
+import { articleMuiDoc03, articleMuiDoc04 } from './articles/mui-doc-03-04';
+import { articleMuiDoc05, articleMuiDoc06 } from './articles/mui-doc-05-06';
+
 export * from './types';
 
 export const STATIC_ARTICLES: StaticArticle[] = [
@@ -142,6 +147,13 @@ export const STATIC_ARTICLES: StaticArticle[] = [
   articleTailwindDoc04,
   articleTailwindDoc05,
   articleTailwindDoc06,
+  // Material UI (MUI v6) Docs
+  articleMuiDoc01,
+  articleMuiDoc02,
+  articleMuiDoc03,
+  articleMuiDoc04,
+  articleMuiDoc05,
+  articleMuiDoc06,
 ];
 
 export function getAllStaticArticles(): StaticArticle[] {

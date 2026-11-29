@@ -26,14 +26,15 @@ import { HTML_DOCS_CURRICULUM } from '@/data/html-docs-curriculum';
 import { CSS_DOCS_CURRICULUM } from '@/data/css-docs-curriculum';
 import { BOOTSTRAP_DOCS_CURRICULUM } from '@/data/bootstrap-docs-curriculum';
 import { TAILWIND_DOCS_CURRICULUM } from '@/data/tailwind-docs-curriculum';
+import { MUI_DOCS_CURRICULUM } from '@/data/mui-docs-curriculum';
 import { JS_DOCS_CURRICULUM, JS_DOCS_PROJECTS } from '@/data/javascript-docs-curriculum';
 
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (122 مقالة + 10 مشاريع)',
+  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (128 مقالة + 10 مشاريع)',
   description:
-    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق HTML5 الكامل، CSS3، توثيق Bootstrap 5، توثيق Tailwind CSS v4 مع React، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
+    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق HTML5 الكامل، CSS3، توثيق Bootstrap 5، توثيق Tailwind CSS v4، توثيق Material UI (MUI v6)، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
   alternates: {
     canonical: `${siteUrl}/frontend`,
   },
@@ -163,13 +164,14 @@ export default function FrontendHubPage() {
   const totalCssLessons = CSS_DOCS_CURRICULUM.length;
   const totalBootstrapLessons = BOOTSTRAP_DOCS_CURRICULUM.length;
   const totalTailwindLessons = TAILWIND_DOCS_CURRICULUM.length;
+  const totalMuiLessons = MUI_DOCS_CURRICULUM.length;
   const totalJsLessons = JS_DOCS_CURRICULUM.length;
   const totalReactLessons = REACT_DOCS_CURRICULUM.length;
   const totalWebAndTooling = WEB_FUNDAMENTALS_LESSONS.length + TOOLING_GIT_LESSONS.length;
   const totalProdGuides = PRODUCTION_TRACKS.length;
 
   const grandTotalLessons =
-    totalHtmlLessons + totalCssLessons + totalBootstrapLessons + totalTailwindLessons + totalJsLessons + totalReactLessons + totalWebAndTooling + totalProdGuides;
+    totalHtmlLessons + totalCssLessons + totalBootstrapLessons + totalTailwindLessons + totalMuiLessons + totalJsLessons + totalReactLessons + totalWebAndTooling + totalProdGuides;
   const totalProjects = JS_DOCS_PROJECTS.length;
 
   return (
@@ -302,6 +304,8 @@ export default function FrontendHubPage() {
                 <span className="px-2 py-0.5 rounded-md bg-card border border-border text-foreground-secondary">HTML5</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-border text-foreground-secondary">CSS3 Grid/Flex</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-purple-500/30 text-purple-400">Bootstrap 5.3</span>
+                <span className="px-2 py-0.5 rounded-md bg-card border border-cyan-500/30 text-cyan-400">Tailwind v4</span>
+                <span className="px-2 py-0.5 rounded-md bg-card border border-blue-500/30 text-blue-400">Material UI v6</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-primary/30 text-primary">JavaScript ES2025</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-cyan-500/30 text-cyan-400">React 19</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-border text-foreground-secondary">TypeScript</span>
@@ -354,7 +358,7 @@ export default function FrontendHubPage() {
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-black text-primary">01</span>
               <Badge variant="secondary" className="text-[10px] font-bold text-primary border border-primary/30">
-                101 درسًا + 10 مشاريع
+                107 درسًا + 10 مشاريع
               </Badge>
             </div>
             <div>
@@ -362,7 +366,7 @@ export default function FrontendHubPage() {
                 أساسيات الويب والواجهات
               </h3>
               <p className="text-xs text-foreground-muted mt-1 line-clamp-2">
-                توثيق HTML5 + CSS3 + Bootstrap 5 + Tailwind v4 + JavaScript بـ 75 درسًا.
+                توثيق HTML5 + CSS3 + Bootstrap 5 + Tailwind v4 + Material UI + جافاسكريبت.
               </p>
             </div>
           </a>
@@ -736,7 +740,59 @@ export default function FrontendHubPage() {
           </div>
         </div>
 
-        {/* 6-E. JAVASCRIPT COMPLETE DOCUMENTATION (THE FLAGSHIP TRACK) */}
+        {/* 6-E. Material UI (MUI v6) Documentation Card */}
+        <div className="rounded-3xl border border-blue-500/30 bg-gradient-to-br from-card via-card to-blue-950/20 p-6 sm:p-8 shadow-card space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="bg-blue-500/15 text-blue-400 border border-blue-500/30 font-bold">
+                  6 دروس متقدمة
+                </Badge>
+                <Badge variant="secondary" className="font-mono text-xs">
+                  MUI v6 &amp; Google Material 3
+                </Badge>
+                <Badge variant="secondary" className="text-xs">
+                  دعم كامل لـ RTL و Pigment CSS
+                </Badge>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black text-foreground">
+                توثيق Material UI (MUI v6) مع React بالبلدي
+              </h3>
+              <p className="text-sm text-foreground-secondary leading-relaxed font-medium">
+                مكتبة المكونات الرائدة لأنظمة الشركات و Dashboards: معايير Google Material Design، عناصر التخطيط Box و Stack و Grid v2، النماذج والتحقق مع React Hook Form و Zod، تخصيص الثيم عبر createTheme، والدعم العربي الكامل RTL.
+              </p>
+            </div>
+
+            <Link href="/frontend/mui" className="shrink-0">
+              <Button size="lg" className="w-full lg:w-auto gap-2 font-black bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 px-6 py-3 rounded-2xl text-sm">
+                <span>افتح توثيق Material UI</span>
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-4 border-t border-border/60">
+            {MUI_DOCS_CURRICULUM.map(ch => (
+              <Link
+                key={ch.slug}
+                href={`/articles/${ch.slug}`}
+                className="group p-3.5 rounded-2xl border border-border bg-surface/70 hover:border-blue-500/60 hover:bg-surface transition-all space-y-1.5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-black text-blue-400">
+                    الدرس {String(ch.number).padStart(2, '0')}
+                  </span>
+                  <span className="font-mono text-[10px] text-foreground-muted">{ch.readTimeMinutes} دقيقة</span>
+                </div>
+                <h4 className="font-bold text-xs text-foreground group-hover:text-blue-400 transition-colors line-clamp-2">
+                  {ch.shortTitle}
+                </h4>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* 6-F. JAVASCRIPT COMPLETE DOCUMENTATION (THE FLAGSHIP TRACK) */}
         <div className="relative overflow-hidden rounded-3xl border-2 border-primary/50 bg-gradient-to-br from-card via-surface/90 to-amber-950/20 p-6 sm:p-10 shadow-2xl space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             <div className="space-y-3 max-w-3xl">

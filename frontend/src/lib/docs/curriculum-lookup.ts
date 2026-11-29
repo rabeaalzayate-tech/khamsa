@@ -7,6 +7,7 @@ import { CSS_DOCS_CURRICULUM } from '@/data/css-docs-curriculum';
 import { REACT_DOCS_CURRICULUM } from '@/data/react-docs-curriculum';
 import { BOOTSTRAP_DOCS_CURRICULUM } from '@/data/bootstrap-docs-curriculum';
 import { TAILWIND_DOCS_CURRICULUM } from '@/data/tailwind-docs-curriculum';
+import { MUI_DOCS_CURRICULUM } from '@/data/mui-docs-curriculum';
 import { STATIC_ARTICLES } from '@/data/static-articles';
 
 export interface CurriculumLessonItem {
@@ -28,7 +29,7 @@ export interface CurriculumPhaseGroup {
 }
 
 export interface CurriculumContext {
-  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'frontend' | 'general';
+  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'mui' | 'frontend' | 'general';
   trackTitle: string;
   trackSubtitle: string;
   trackHubUrl: string;
@@ -445,7 +446,53 @@ export function getCurriculumContextBySlug(slug: string): CurriculumContext | nu
     };
   }
 
-  // 7. Check Curated Technology Tracks for Static Articles
+  // 7. Check Material UI (MUI v6) Curriculum (6 chapters)
+  const muiIndex = MUI_DOCS_CURRICULUM.findIndex(
+    ch => ch.slug.toLowerCase() === cleanSlug
+  );
+  if (muiIndex !== -1) {
+    const current = MUI_DOCS_CURRICULUM[muiIndex];
+    const prev = muiIndex > 0 ? MUI_DOCS_CURRICULUM[muiIndex - 1] : null;
+    const next =
+      muiIndex < MUI_DOCS_CURRICULUM.length - 1
+        ? MUI_DOCS_CURRICULUM[muiIndex + 1]
+        : null;
+
+    const phases: CurriculumPhaseGroup[] = [
+      {
+        number: 1,
+        title: 'Material UI (MUI v6) React Masterclass',
+        arTitle: 'دروس توثيق Material UI بالبلدي',
+        lessons: MUI_DOCS_CURRICULUM.map(ch => ({
+          number: ch.number,
+          slug: ch.slug,
+          title: ch.title,
+          shortTitle: ch.shortTitle,
+          readTimeMinutes: ch.readTimeMinutes,
+        })),
+      },
+    ];
+
+    return {
+      track: 'mui',
+      trackTitle: 'توثيق Material UI (MUI v6) الكامل بالبلدي',
+      trackSubtitle: '6 دروس في Box و Stack و Grid v2 والنماذج و createTheme و RTL',
+      trackHubUrl: '/frontend/mui',
+      storageKey: 'khamsa_mui_docs_learner_progress',
+      lessonNumber: current.number,
+      totalLessons: MUI_DOCS_CURRICULUM.length,
+      phaseTitle: 'منهج Material UI (MUI v6)',
+      previousLesson: prev
+        ? { slug: prev.slug, title: prev.shortTitle || prev.title, number: prev.number }
+        : null,
+      nextLesson: next
+        ? { slug: next.slug, title: next.shortTitle || next.title, number: next.number }
+        : null,
+      phases,
+    };
+  }
+
+  // 8. Check Curated Technology Tracks for Static Articles
   const matchedTrack = CURATED_TRACKS.find(track =>
     track.slugs.some(s => s.toLowerCase() === cleanSlug)
   );
