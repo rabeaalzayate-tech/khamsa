@@ -29,14 +29,15 @@ import { TAILWIND_DOCS_CURRICULUM } from '@/data/tailwind-docs-curriculum';
 import { MUI_DOCS_CURRICULUM } from '@/data/mui-docs-curriculum';
 import { NPM_DOCS_CURRICULUM } from '@/data/npm-docs-curriculum';
 import { YARN_DOCS_CURRICULUM } from '@/data/yarn-docs-curriculum';
+import { GIT_DOCS_CURRICULUM } from '@/data/git-docs-curriculum';
 import { JS_DOCS_CURRICULUM, JS_DOCS_PROJECTS } from '@/data/javascript-docs-curriculum';
 
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (140 مقالة + 10 مشاريع)',
+  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (146 مقالة + 10 مشاريع)',
   description:
-    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق HTML5 الكامل، CSS3، توثيق Bootstrap 5، توثيق Tailwind CSS v4، توثيق Material UI (MUI v6)، توثيق npm وإدارة الحزم، توثيق Yarn و PnP، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
+    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق Git و GitHub الكامل، توثيق HTML5 الكامل، CSS3، توثيق Bootstrap 5، توثيق Tailwind CSS v4، توثيق Material UI (MUI v6)، توثيق npm وإدارة الحزم، توثيق Yarn و PnP، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
   alternates: {
     canonical: `${siteUrl}/frontend`,
   },
@@ -169,13 +170,14 @@ export default function FrontendHubPage() {
   const totalMuiLessons = MUI_DOCS_CURRICULUM.length;
   const totalNpmLessons = NPM_DOCS_CURRICULUM.length;
   const totalYarnLessons = YARN_DOCS_CURRICULUM.length;
+  const totalGitLessons = GIT_DOCS_CURRICULUM.length;
   const totalJsLessons = JS_DOCS_CURRICULUM.length;
   const totalReactLessons = REACT_DOCS_CURRICULUM.length;
   const totalWebAndTooling = WEB_FUNDAMENTALS_LESSONS.length + TOOLING_GIT_LESSONS.length;
   const totalProdGuides = PRODUCTION_TRACKS.length;
 
   const grandTotalLessons =
-    totalHtmlLessons + totalCssLessons + totalBootstrapLessons + totalTailwindLessons + totalMuiLessons + totalNpmLessons + totalYarnLessons + totalJsLessons + totalReactLessons + totalWebAndTooling + totalProdGuides;
+    totalHtmlLessons + totalCssLessons + totalBootstrapLessons + totalTailwindLessons + totalMuiLessons + totalNpmLessons + totalYarnLessons + totalGitLessons + totalJsLessons + totalReactLessons + totalWebAndTooling + totalProdGuides;
   const totalProjects = JS_DOCS_PROJECTS.length;
 
   return (
@@ -312,6 +314,7 @@ export default function FrontendHubPage() {
                 <span className="px-2 py-0.5 rounded-md bg-card border border-blue-500/30 text-blue-400">Material UI v6</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-rose-500/30 text-rose-400">npm &amp; pnpm</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-sky-500/30 text-sky-400">Yarn Berry &amp; PnP</span>
+                <span className="px-2 py-0.5 rounded-md bg-card border border-orange-500/30 text-orange-400">Git &amp; GitHub</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-primary/30 text-primary">JavaScript ES2025</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-cyan-500/30 text-cyan-400">React 19</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-border text-foreground-secondary">TypeScript</span>
@@ -364,7 +367,7 @@ export default function FrontendHubPage() {
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-black text-primary">01</span>
               <Badge variant="secondary" className="text-[10px] font-bold text-primary border border-primary/30">
-                119 درسًا + 10 مشاريع
+                125 درسًا + 10 مشاريع
               </Badge>
             </div>
             <div>
@@ -372,7 +375,7 @@ export default function FrontendHubPage() {
                 أساسيات الويب والواجهات
               </h3>
               <p className="text-xs text-foreground-muted mt-1 line-clamp-2">
-                توثيق HTML5 + CSS3 + Bootstrap 5 + Tailwind v4 + Material UI + npm + Yarn + جافاسكريبت.
+                توثيق HTML5 + CSS3 + Bootstrap 5 + Tailwind v4 + Material UI + npm + Yarn + Git + جافاسكريبت.
               </p>
             </div>
           </a>
@@ -902,7 +905,59 @@ export default function FrontendHubPage() {
           </div>
         </div>
 
-        {/* 6-H. JAVASCRIPT COMPLETE DOCUMENTATION (THE FLAGSHIP TRACK) */}
+        {/* 6-H. Git & GitHub Advanced Documentation Card */}
+        <div className="rounded-3xl border border-orange-500/30 bg-gradient-to-br from-card via-card to-orange-950/20 p-6 sm:p-8 shadow-card space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="bg-orange-500/15 text-orange-400 border border-orange-500/30 font-bold">
+                  6 دروس معمارية
+                </Badge>
+                <Badge variant="secondary" className="font-mono text-xs">
+                  Git 2.45+ Core Internals &amp; GitHub
+                </Badge>
+                <Badge variant="secondary" className="text-xs">
+                  Rebase تفاعلي و Reflog وفض النزاعات و Git Hooks
+                </Badge>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black text-foreground">
+                توثيق Git و GitHub الكامل بالعامية المصرية
+              </h3>
+              <p className="text-sm text-foreground-secondary leading-relaxed font-medium">
+                المرجع الهندسي الشامل لفهم ما يحدث في كبوت محرك Git: تشريح كائنات قاعدة البيانات ومجلد .git، خوارزميات الدمج وفض النزاعات المستعصية (Merge Conflicts)، أسرار git rebase -i وسجل الإنقاذ git reflog، مثلث التراجع الآمن عن الأخطاء (reset, revert, restore)، إدارة الـ Pull Requests في GitHub، وأتمتة الجودة بـ Git Hooks و Husky ومحقق الأخطاء git bisect.
+              </p>
+            </div>
+
+            <Link href="/frontend/git" className="shrink-0">
+              <Button size="lg" className="w-full lg:w-auto gap-2 font-black bg-orange-600 hover:bg-orange-700 text-white shadow-lg shadow-orange-500/20 px-6 py-3 rounded-2xl text-sm">
+                <span>افتح توثيق Git الكامل</span>
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-4 border-t border-border/60">
+            {GIT_DOCS_CURRICULUM.map(ch => (
+              <Link
+                key={ch.slug}
+                href={`/articles/${ch.slug}`}
+                className="group p-3.5 rounded-2xl border border-border bg-surface/70 hover:border-orange-500/60 hover:bg-surface transition-all space-y-1.5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-black text-orange-400">
+                    الدرس {String(ch.number).padStart(2, '0')}
+                  </span>
+                  <span className="font-mono text-[10px] text-foreground-muted">{ch.readTimeMinutes} دقيقة</span>
+                </div>
+                <h4 className="font-bold text-xs text-foreground group-hover:text-orange-400 transition-colors line-clamp-2">
+                  {ch.shortTitle}
+                </h4>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* 6-I. JAVASCRIPT COMPLETE DOCUMENTATION (THE FLAGSHIP TRACK) */}
         <div className="relative overflow-hidden rounded-3xl border-2 border-primary/50 bg-gradient-to-br from-card via-surface/90 to-amber-950/20 p-6 sm:p-10 shadow-2xl space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             <div className="space-y-3 max-w-3xl">

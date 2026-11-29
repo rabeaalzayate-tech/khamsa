@@ -78,6 +78,11 @@ import { articleYarnDoc01, articleYarnDoc02 } from './articles/yarn-doc-01-02';
 import { articleYarnDoc03, articleYarnDoc04 } from './articles/yarn-doc-03-04';
 import { articleYarnDoc05, articleYarnDoc06 } from './articles/yarn-doc-05-06';
 
+// Git & GitHub Advanced Documentation Lessons (6 chapters)
+import { articleGitDoc01, articleGitDoc02 } from './articles/git-doc-01-02';
+import { articleGitDoc03, articleGitDoc04 } from './articles/git-doc-03-04';
+import { articleGitDoc05, articleGitDoc06 } from './articles/git-doc-05-06';
+
 export * from './types';
 
 export const STATIC_ARTICLES: StaticArticle[] = [
@@ -178,6 +183,13 @@ export const STATIC_ARTICLES: StaticArticle[] = [
   articleYarnDoc04,
   articleYarnDoc05,
   articleYarnDoc06,
+  // Git & GitHub Advanced Docs
+  articleGitDoc01,
+  articleGitDoc02,
+  articleGitDoc03,
+  articleGitDoc04,
+  articleGitDoc05,
+  articleGitDoc06,
 ];
 
 export function getAllStaticArticles(): StaticArticle[] {

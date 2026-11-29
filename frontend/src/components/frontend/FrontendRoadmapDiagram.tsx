@@ -522,7 +522,7 @@ function createCounter(initial = 0) {
     level: 'Mid-Level Core',
     accent: 'amber',
     summary: 'التعاون البرمجي الاحترافي: فروع Git، الدمج وإعادة التأسيس (Rebase)، مديري الحزم السريعة (pnpm)، ومجمعات الكود الحديثة.',
-    articleLink: '/frontend/npm',
+    articleLink: '/frontend/git',
     branches: [
       {
         id: 'branch-05-git',
@@ -543,6 +543,8 @@ function createCounter(initial = 0) {
             subItems: ['git rebase -i HEAD~N workflow', 'Resolving merge conflicts step-by-step', 'git cherry-pick specific commits', 'git reset vs git revert for production rollback'],
             prerequisite: 'أوامر Git الأساسية (add, commit, push)',
             nextStep: 'مجمعات الكود Vite',
+            link: '/frontend/git',
+            linkText: 'افتح توثيق Git و GitHub الشامل (6 دروس)',
           },
         ],
       },
