@@ -11,6 +11,7 @@ import { MUI_DOCS_CURRICULUM } from '@/data/mui-docs-curriculum';
 import { NPM_DOCS_CURRICULUM } from '@/data/npm-docs-curriculum';
 import { YARN_DOCS_CURRICULUM } from '@/data/yarn-docs-curriculum';
 import { GIT_DOCS_CURRICULUM } from '@/data/git-docs-curriculum';
+import { GITHUB_DOCS_CURRICULUM } from '@/data/github-docs-curriculum';
 import { STATIC_ARTICLES } from '@/data/static-articles';
 
 export interface CurriculumLessonItem {
@@ -32,7 +33,7 @@ export interface CurriculumPhaseGroup {
 }
 
 export interface CurriculumContext {
-  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'mui' | 'npm' | 'yarn' | 'git' | 'frontend' | 'general';
+  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'mui' | 'npm' | 'yarn' | 'git' | 'github' | 'frontend' | 'general';
   trackTitle: string;
   trackSubtitle: string;
   trackHubUrl: string;
@@ -633,7 +634,53 @@ export function getCurriculumContextBySlug(slug: string): CurriculumContext | nu
     };
   }
 
-  // 11. Check Curated Technology Tracks for Static Articles
+  // 11. Check GitHub Curriculum (6 chapters)
+  const githubIndex = GITHUB_DOCS_CURRICULUM.findIndex(
+    ch => ch.slug.toLowerCase() === cleanSlug
+  );
+  if (githubIndex !== -1) {
+    const current = GITHUB_DOCS_CURRICULUM[githubIndex];
+    const prev = githubIndex > 0 ? GITHUB_DOCS_CURRICULUM[githubIndex - 1] : null;
+    const next =
+      githubIndex < GITHUB_DOCS_CURRICULUM.length - 1
+        ? GITHUB_DOCS_CURRICULUM[githubIndex + 1]
+        : null;
+
+    const phases: CurriculumPhaseGroup[] = [
+      {
+        number: 1,
+        title: 'GitHub Ecosystem, CI/CD Actions & Security',
+        arTitle: 'دروس توثيق GitHub والـ DevOps بالبلدي',
+        lessons: GITHUB_DOCS_CURRICULUM.map(ch => ({
+          number: ch.number,
+          slug: ch.slug,
+          title: ch.title,
+          shortTitle: ch.shortTitle,
+          readTimeMinutes: ch.readTimeMinutes,
+        })),
+      },
+    ];
+
+    return {
+      track: 'github',
+      trackTitle: 'توثيق GitHub الكامل بالبلدي',
+      trackSubtitle: '6 دروس في GitHub Actions و Pages و Dependabot و Projects v2 و Codespaces',
+      trackHubUrl: '/frontend/github',
+      storageKey: 'khamsa_github_docs_learner_progress',
+      lessonNumber: current.number,
+      totalLessons: GITHUB_DOCS_CURRICULUM.length,
+      phaseTitle: 'منهج منصة GitHub السحابية',
+      previousLesson: prev
+        ? { slug: prev.slug, title: prev.shortTitle || prev.title, number: prev.number }
+        : null,
+      nextLesson: next
+        ? { slug: next.slug, title: next.shortTitle || next.title, number: next.number }
+        : null,
+      phases,
+    };
+  }
+
+  // 12. Check Curated Technology Tracks for Static Articles
   const matchedTrack = CURATED_TRACKS.find(track =>
     track.slugs.some(s => s.toLowerCase() === cleanSlug)
   );

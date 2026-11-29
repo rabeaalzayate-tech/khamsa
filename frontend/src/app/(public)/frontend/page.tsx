@@ -30,14 +30,15 @@ import { MUI_DOCS_CURRICULUM } from '@/data/mui-docs-curriculum';
 import { NPM_DOCS_CURRICULUM } from '@/data/npm-docs-curriculum';
 import { YARN_DOCS_CURRICULUM } from '@/data/yarn-docs-curriculum';
 import { GIT_DOCS_CURRICULUM } from '@/data/git-docs-curriculum';
+import { GITHUB_DOCS_CURRICULUM } from '@/data/github-docs-curriculum';
 import { JS_DOCS_CURRICULUM, JS_DOCS_PROJECTS } from '@/data/javascript-docs-curriculum';
 
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (146 مقالة + 10 مشاريع)',
+  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (152 مقالة + 10 مشاريع)',
   description:
-    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق Git و GitHub الكامل، توثيق HTML5 الكامل، CSS3، توثيق Bootstrap 5، توثيق Tailwind CSS v4، توثيق Material UI (MUI v6)، توثيق npm وإدارة الحزم، توثيق Yarn و PnP، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
+    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق Git، توثيق منصة GitHub و CI/CD Actions، توثيق HTML5 الكامل، CSS3، توثيق Bootstrap 5، توثيق Tailwind CSS v4، توثيق Material UI (MUI v6)، توثيق npm وإدارة الحزم، توثيق Yarn و PnP، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
   alternates: {
     canonical: `${siteUrl}/frontend`,
   },
@@ -171,13 +172,14 @@ export default function FrontendHubPage() {
   const totalNpmLessons = NPM_DOCS_CURRICULUM.length;
   const totalYarnLessons = YARN_DOCS_CURRICULUM.length;
   const totalGitLessons = GIT_DOCS_CURRICULUM.length;
+  const totalGitHubLessons = GITHUB_DOCS_CURRICULUM.length;
   const totalJsLessons = JS_DOCS_CURRICULUM.length;
   const totalReactLessons = REACT_DOCS_CURRICULUM.length;
   const totalWebAndTooling = WEB_FUNDAMENTALS_LESSONS.length + TOOLING_GIT_LESSONS.length;
   const totalProdGuides = PRODUCTION_TRACKS.length;
 
   const grandTotalLessons =
-    totalHtmlLessons + totalCssLessons + totalBootstrapLessons + totalTailwindLessons + totalMuiLessons + totalNpmLessons + totalYarnLessons + totalGitLessons + totalJsLessons + totalReactLessons + totalWebAndTooling + totalProdGuides;
+    totalHtmlLessons + totalCssLessons + totalBootstrapLessons + totalTailwindLessons + totalMuiLessons + totalNpmLessons + totalYarnLessons + totalGitLessons + totalGitHubLessons + totalJsLessons + totalReactLessons + totalWebAndTooling + totalProdGuides;
   const totalProjects = JS_DOCS_PROJECTS.length;
 
   return (
@@ -314,7 +316,8 @@ export default function FrontendHubPage() {
                 <span className="px-2 py-0.5 rounded-md bg-card border border-blue-500/30 text-blue-400">Material UI v6</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-rose-500/30 text-rose-400">npm &amp; pnpm</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-sky-500/30 text-sky-400">Yarn Berry &amp; PnP</span>
-                <span className="px-2 py-0.5 rounded-md bg-card border border-orange-500/30 text-orange-400">Git &amp; GitHub</span>
+                <span className="px-2 py-0.5 rounded-md bg-card border border-orange-500/30 text-orange-400">Git Core</span>
+                <span className="px-2 py-0.5 rounded-md bg-card border border-purple-500/30 text-purple-400">GitHub &amp; Actions</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-primary/30 text-primary">JavaScript ES2025</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-cyan-500/30 text-cyan-400">React 19</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-border text-foreground-secondary">TypeScript</span>
@@ -367,7 +370,7 @@ export default function FrontendHubPage() {
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-black text-primary">01</span>
               <Badge variant="secondary" className="text-[10px] font-bold text-primary border border-primary/30">
-                125 درسًا + 10 مشاريع
+                131 درسًا + 10 مشاريع
               </Badge>
             </div>
             <div>
@@ -375,7 +378,7 @@ export default function FrontendHubPage() {
                 أساسيات الويب والواجهات
               </h3>
               <p className="text-xs text-foreground-muted mt-1 line-clamp-2">
-                توثيق HTML5 + CSS3 + Bootstrap 5 + Tailwind v4 + Material UI + npm + Yarn + Git + جافاسكريبت.
+                توثيق HTML5 + CSS3 + Bootstrap 5 + Tailwind v4 + Material UI + npm + Yarn + Git + GitHub + جافاسكريبت.
               </p>
             </div>
           </a>
@@ -957,7 +960,59 @@ export default function FrontendHubPage() {
           </div>
         </div>
 
-        {/* 6-I. JAVASCRIPT COMPLETE DOCUMENTATION (THE FLAGSHIP TRACK) */}
+        {/* 6-I. GitHub Cloud Platform, CI/CD Actions & Security Card */}
+        <div className="rounded-3xl border border-purple-500/30 bg-gradient-to-br from-card via-card to-purple-950/20 p-6 sm:p-8 shadow-card space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="bg-purple-500/15 text-purple-400 border border-purple-500/30 font-bold">
+                  6 دروس متكاملة
+                </Badge>
+                <Badge variant="secondary" className="font-mono text-xs">
+                  GitHub Enterprise, CI/CD &amp; DevSecOps
+                </Badge>
+                <Badge variant="secondary" className="text-xs">
+                  Actions و Pages و Security و Codespaces
+                </Badge>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black text-foreground">
+                توثيق منصة GitHub السحابية وأتمتة CI/CD بالعامية المصرية
+              </h3>
+              <p className="text-sm text-foreground-secondary leading-relaxed font-medium">
+                دليلك العملي لاحتراف منظومة GitHub السحابية: مفاتيح SSH و Fine-grained PATs وأداة gh CLI، تخطيط المشاريع بـ Projects v2 ونماذج الـ Issues، بناء مسارات CI/CD متكاملة بأتمتة GitHub Actions واختبار مشاريع React و Next.js، النشر المجاني بربط الدومين بـ GitHub Pages و Packages، تأمين الكود بـ Dependabot و Secret Scanning و CodeQL، والبرمجة الفورية في السحابة عبر Codespaces.
+              </p>
+            </div>
+
+            <Link href="/frontend/github" className="shrink-0">
+              <Button size="lg" className="w-full lg:w-auto gap-2 font-black bg-purple-600 hover:bg-purple-700 text-white shadow-lg shadow-purple-500/20 px-6 py-3 rounded-2xl text-sm">
+                <span>افتح توثيق GitHub الكامل</span>
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-4 border-t border-border/60">
+            {GITHUB_DOCS_CURRICULUM.map(ch => (
+              <Link
+                key={ch.slug}
+                href={`/articles/${ch.slug}`}
+                className="group p-3.5 rounded-2xl border border-border bg-surface/70 hover:border-purple-500/60 hover:bg-surface transition-all space-y-1.5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-black text-purple-400">
+                    الدرس {String(ch.number).padStart(2, '0')}
+                  </span>
+                  <span className="font-mono text-[10px] text-foreground-muted">{ch.readTimeMinutes} دقيقة</span>
+                </div>
+                <h4 className="font-bold text-xs text-foreground group-hover:text-purple-400 transition-colors line-clamp-2">
+                  {ch.shortTitle}
+                </h4>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* 6-J. JAVASCRIPT COMPLETE DOCUMENTATION (THE FLAGSHIP TRACK) */}
         <div className="relative overflow-hidden rounded-3xl border-2 border-primary/50 bg-gradient-to-br from-card via-surface/90 to-amber-950/20 p-6 sm:p-10 shadow-2xl space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             <div className="space-y-3 max-w-3xl">

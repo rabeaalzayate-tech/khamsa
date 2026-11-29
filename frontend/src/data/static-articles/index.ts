@@ -83,6 +83,11 @@ import { articleGitDoc01, articleGitDoc02 } from './articles/git-doc-01-02';
 import { articleGitDoc03, articleGitDoc04 } from './articles/git-doc-03-04';
 import { articleGitDoc05, articleGitDoc06 } from './articles/git-doc-05-06';
 
+// GitHub Platform, CI/CD Actions & Security Documentation Lessons (6 chapters)
+import { articleGitHubDoc01, articleGitHubDoc02 } from './articles/github-doc-01-02';
+import { articleGitHubDoc03, articleGitHubDoc04 } from './articles/github-doc-03-04';
+import { articleGitHubDoc05, articleGitHubDoc06 } from './articles/github-doc-05-06';
+
 export * from './types';
 
 export const STATIC_ARTICLES: StaticArticle[] = [
@@ -190,6 +195,13 @@ export const STATIC_ARTICLES: StaticArticle[] = [
   articleGitDoc04,
   articleGitDoc05,
   articleGitDoc06,
+  // GitHub Platform, CI/CD Actions & Security Docs
+  articleGitHubDoc01,
+  articleGitHubDoc02,
+  articleGitHubDoc03,
+  articleGitHubDoc04,
+  articleGitHubDoc05,
+  articleGitHubDoc06,
 ];
 
 export function getAllStaticArticles(): StaticArticle[] {
