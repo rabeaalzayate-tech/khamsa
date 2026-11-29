@@ -53,6 +53,11 @@ import { articleReactDoc05, articleReactDoc06 } from './articles/react-doc-05-06
 import { articleReactDoc07, articleReactDoc08 } from './articles/react-doc-07-08';
 import { articleReactDoc09, articleReactDoc10 } from './articles/react-doc-09-10';
 
+// Bootstrap 5 Documentation Lessons (6 chapters)
+import { articleBootstrapDoc01, articleBootstrapDoc02 } from './articles/bootstrap-doc-01-02';
+import { articleBootstrapDoc03, articleBootstrapDoc04 } from './articles/bootstrap-doc-03-04';
+import { articleBootstrapDoc05, articleBootstrapDoc06 } from './articles/bootstrap-doc-05-06';
+
 export * from './types';
 
 export const STATIC_ARTICLES: StaticArticle[] = [
@@ -118,6 +123,13 @@ export const STATIC_ARTICLES: StaticArticle[] = [
   articleReactDoc08,
   articleReactDoc09,
   articleReactDoc10,
+  // Bootstrap 5 Docs
+  articleBootstrapDoc01,
+  articleBootstrapDoc02,
+  articleBootstrapDoc03,
+  articleBootstrapDoc04,
+  articleBootstrapDoc05,
+  articleBootstrapDoc06,
 ];
 
 export function getAllStaticArticles(): StaticArticle[] {

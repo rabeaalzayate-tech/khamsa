@@ -24,14 +24,15 @@ import { getSiteUrl } from '@/lib/seo/site-url';
 import { REACT_DOCS_CURRICULUM } from '@/data/react-docs-curriculum';
 import { HTML_DOCS_CURRICULUM } from '@/data/html-docs-curriculum';
 import { CSS_DOCS_CURRICULUM } from '@/data/css-docs-curriculum';
+import { BOOTSTRAP_DOCS_CURRICULUM } from '@/data/bootstrap-docs-curriculum';
 import { JS_DOCS_CURRICULUM, JS_DOCS_PROJECTS } from '@/data/javascript-docs-curriculum';
 
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (110 مقالة + 10 مشاريع)',
+  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (116 مقالة + 10 مشاريع)',
   description:
-    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق HTML5 الكامل، CSS3، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
+    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق HTML5 الكامل، CSS3، توثيق Bootstrap 5، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
   alternates: {
     canonical: `${siteUrl}/frontend`,
   },
@@ -159,13 +160,14 @@ export default function FrontendHubPage() {
   // Dynamically calculate statistics from actual curriculum datasets
   const totalHtmlLessons = HTML_DOCS_CURRICULUM.length;
   const totalCssLessons = CSS_DOCS_CURRICULUM.length;
+  const totalBootstrapLessons = BOOTSTRAP_DOCS_CURRICULUM.length;
   const totalJsLessons = JS_DOCS_CURRICULUM.length;
   const totalReactLessons = REACT_DOCS_CURRICULUM.length;
   const totalWebAndTooling = WEB_FUNDAMENTALS_LESSONS.length + TOOLING_GIT_LESSONS.length;
   const totalProdGuides = PRODUCTION_TRACKS.length;
 
   const grandTotalLessons =
-    totalHtmlLessons + totalCssLessons + totalJsLessons + totalReactLessons + totalWebAndTooling + totalProdGuides;
+    totalHtmlLessons + totalCssLessons + totalBootstrapLessons + totalJsLessons + totalReactLessons + totalWebAndTooling + totalProdGuides;
   const totalProjects = JS_DOCS_PROJECTS.length;
 
   return (
@@ -297,6 +299,7 @@ export default function FrontendHubPage() {
               <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
                 <span className="px-2 py-0.5 rounded-md bg-card border border-border text-foreground-secondary">HTML5</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-border text-foreground-secondary">CSS3 Grid/Flex</span>
+                <span className="px-2 py-0.5 rounded-md bg-card border border-purple-500/30 text-purple-400">Bootstrap 5.3</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-primary/30 text-primary">JavaScript ES2025</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-cyan-500/30 text-cyan-400">React 19</span>
                 <span className="px-2 py-0.5 rounded-md bg-card border border-border text-foreground-secondary">TypeScript</span>
@@ -349,15 +352,15 @@ export default function FrontendHubPage() {
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-black text-primary">01</span>
               <Badge variant="secondary" className="text-[10px] font-bold text-primary border border-primary/30">
-                89 درسًا + 10 مشاريع
+                95 درسًا + 10 مشاريع
               </Badge>
             </div>
             <div>
               <h3 className="font-black text-sm text-foreground group-hover:text-primary transition-colors">
-                ثلاثي الويب الأساسي
+                أساسيات الويب والواجهات
               </h3>
               <p className="text-xs text-foreground-muted mt-1 line-clamp-2">
-                توثيق HTML5 الكامل + CSS3 النقية + JavaScript الشامل بـ 75 درسًا.
+                توثيق HTML5 + CSS3 + Bootstrap 5 + توثيق JavaScript الشامل بـ 75 درسًا.
               </p>
             </div>
           </a>
@@ -627,7 +630,59 @@ export default function FrontendHubPage() {
           </div>
         </div>
 
-        {/* 6-C. JAVASCRIPT COMPLETE DOCUMENTATION (THE FLAGSHIP TRACK) */}
+        {/* 6-C. Bootstrap 5 Documentation Card */}
+        <div className="rounded-3xl border border-purple-500/30 bg-gradient-to-br from-card via-card to-purple-950/20 p-6 sm:p-8 shadow-card space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="bg-purple-500/15 text-purple-400 border border-purple-500/30 font-bold">
+                  6 دروس شاملة
+                </Badge>
+                <Badge variant="secondary" className="font-mono text-xs">
+                  Bootstrap 5.3+ Living Docs
+                </Badge>
+                <Badge variant="secondary" className="text-xs">
+                  دعم كامل لـ RTL و Dark Mode
+                </Badge>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black text-foreground">
+                توثيق Bootstrap 5 الكامل بالعامية المصرية
+              </h3>
+              <p className="text-sm text-foreground-secondary leading-relaxed font-medium">
+                احتراف أسرع إطار عمل للواجهات في الشركات: شبكة الـ Grid System بنظام 12 عمود، نقاط التجاوب Breakpoints، فئات المساعدة Utilities، المكونات التفاعلية (Modals و Offcanvas)، النماذج والتحقق، وتخصيص Sass ودعم العربية والوضع الليلي.
+              </p>
+            </div>
+
+            <Link href="/frontend/bootstrap" className="shrink-0">
+              <Button size="lg" className="w-full lg:w-auto gap-2 font-black bg-purple-600 hover:bg-purple-700 text-white shadow-lg shadow-purple-500/20 px-6 py-3 rounded-2xl text-sm">
+                <span>افتح توثيق Bootstrap 5</span>
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-4 border-t border-border/60">
+            {BOOTSTRAP_DOCS_CURRICULUM.map(ch => (
+              <Link
+                key={ch.slug}
+                href={`/articles/${ch.slug}`}
+                className="group p-3.5 rounded-2xl border border-border bg-surface/70 hover:border-purple-500/60 hover:bg-surface transition-all space-y-1.5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-black text-purple-400">
+                    الدرس {String(ch.number).padStart(2, '0')}
+                  </span>
+                  <span className="font-mono text-[10px] text-foreground-muted">{ch.readTimeMinutes} دقيقة</span>
+                </div>
+                <h4 className="font-bold text-xs text-foreground group-hover:text-purple-400 transition-colors line-clamp-2">
+                  {ch.shortTitle}
+                </h4>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* 6-D. JAVASCRIPT COMPLETE DOCUMENTATION (THE FLAGSHIP TRACK) */}
         <div className="relative overflow-hidden rounded-3xl border-2 border-primary/50 bg-gradient-to-br from-card via-surface/90 to-amber-950/20 p-6 sm:p-10 shadow-2xl space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             <div className="space-y-3 max-w-3xl">

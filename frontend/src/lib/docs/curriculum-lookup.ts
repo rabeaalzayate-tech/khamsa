@@ -5,6 +5,7 @@ import {
 import { HTML_DOCS_CURRICULUM } from '@/data/html-docs-curriculum';
 import { CSS_DOCS_CURRICULUM } from '@/data/css-docs-curriculum';
 import { REACT_DOCS_CURRICULUM } from '@/data/react-docs-curriculum';
+import { BOOTSTRAP_DOCS_CURRICULUM } from '@/data/bootstrap-docs-curriculum';
 import { STATIC_ARTICLES } from '@/data/static-articles';
 
 export interface CurriculumLessonItem {
@@ -26,7 +27,7 @@ export interface CurriculumPhaseGroup {
 }
 
 export interface CurriculumContext {
-  track: 'javascript' | 'react' | 'html' | 'css' | 'frontend' | 'general';
+  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'frontend' | 'general';
   trackTitle: string;
   trackSubtitle: string;
   trackHubUrl: string;
@@ -351,7 +352,53 @@ export function getCurriculumContextBySlug(slug: string): CurriculumContext | nu
     };
   }
 
-  // 5. Check Curated Technology Tracks for Static Articles
+  // 5. Check Bootstrap 5 Curriculum (6 chapters)
+  const bootstrapIndex = BOOTSTRAP_DOCS_CURRICULUM.findIndex(
+    ch => ch.slug.toLowerCase() === cleanSlug
+  );
+  if (bootstrapIndex !== -1) {
+    const current = BOOTSTRAP_DOCS_CURRICULUM[bootstrapIndex];
+    const prev = bootstrapIndex > 0 ? BOOTSTRAP_DOCS_CURRICULUM[bootstrapIndex - 1] : null;
+    const next =
+      bootstrapIndex < BOOTSTRAP_DOCS_CURRICULUM.length - 1
+        ? BOOTSTRAP_DOCS_CURRICULUM[bootstrapIndex + 1]
+        : null;
+
+    const phases: CurriculumPhaseGroup[] = [
+      {
+        number: 1,
+        title: 'Bootstrap 5 Responsive UI & Systems',
+        arTitle: 'دروس توثيق Bootstrap 5 الكاملة',
+        lessons: BOOTSTRAP_DOCS_CURRICULUM.map(ch => ({
+          number: ch.number,
+          slug: ch.slug,
+          title: ch.title,
+          shortTitle: ch.shortTitle,
+          readTimeMinutes: ch.readTimeMinutes,
+        })),
+      },
+    ];
+
+    return {
+      track: 'bootstrap',
+      trackTitle: 'توثيق Bootstrap 5 الكامل بالبلدي',
+      trackSubtitle: '6 دروس في الـ Grid System و Utilities والمكونات ودعم RTL و Dark Mode',
+      trackHubUrl: '/frontend/bootstrap',
+      storageKey: 'khamsa_bootstrap_docs_learner_progress',
+      lessonNumber: current.number,
+      totalLessons: BOOTSTRAP_DOCS_CURRICULUM.length,
+      phaseTitle: 'منهج Bootstrap 5 المتجاوب',
+      previousLesson: prev
+        ? { slug: prev.slug, title: prev.shortTitle || prev.title, number: prev.number }
+        : null,
+      nextLesson: next
+        ? { slug: next.slug, title: next.shortTitle || next.title, number: next.number }
+        : null,
+      phases,
+    };
+  }
+
+  // 6. Check Curated Technology Tracks for Static Articles
   const matchedTrack = CURATED_TRACKS.find(track =>
     track.slugs.some(s => s.toLowerCase() === cleanSlug)
   );
