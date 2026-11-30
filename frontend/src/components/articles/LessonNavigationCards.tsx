@@ -124,7 +124,9 @@ export function LessonNavigationCards({
 
       {/* Previous / Next Lesson Two-Column Cards */}
       {(previousLesson || nextLesson) && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="space-y-4">
+          <h2 className="text-lg font-black text-foreground">تنقل بين دروس المسار</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Previous Lesson Card */}
           {previousLesson ? (
             <Link
@@ -136,9 +138,9 @@ export function LessonNavigationCards({
                   <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                   <span>الدرس السابق {previousLesson.number ? `(${previousLesson.number})` : ''}</span>
                 </span>
-                <h4 className="text-sm sm:text-base font-extrabold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                <h3 className="text-sm sm:text-base font-extrabold text-foreground group-hover:text-primary transition-colors line-clamp-2">
                   {previousLesson.shortTitle || previousLesson.title}
-                </h4>
+                </h3>
               </div>
               <span className="text-[11px] text-foreground-muted block font-mono">
                 اقرأ الدرس السابق &rarr;
@@ -162,9 +164,9 @@ export function LessonNavigationCards({
                   <span>الدرس التالي {nextLesson.number ? `(${nextLesson.number})` : ''}</span>
                   <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-1 transition-transform" />
                 </span>
-                <h4 className="text-sm sm:text-base font-extrabold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                <h3 className="text-sm sm:text-base font-extrabold text-foreground group-hover:text-primary transition-colors line-clamp-2">
                   {nextLesson.shortTitle || nextLesson.title}
-                </h4>
+                </h3>
               </div>
               <span className="text-[11px] text-primary block font-mono text-left" dir="ltr">
                 &larr; التالي في المنهج
@@ -175,6 +177,7 @@ export function LessonNavigationCards({
               مبروك! هذا هو الدرس الأخير في هذا المنهج
             </div>
           )}
+          </div>
         </div>
       )}
     </section>
