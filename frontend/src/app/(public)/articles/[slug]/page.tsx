@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -495,13 +496,15 @@ export default async function ArticleDetailsPage({ params }: ArticlePageProps) {
 
           {/* Featured Cover Image */}
           {currentCover && (
-            <div className="overflow-hidden rounded-3xl border border-border/80 shadow-card aspect-[16/9] w-full bg-surface">
-              <img
+            <div className="relative overflow-hidden rounded-3xl border border-border/80 shadow-card aspect-[16/9] w-full bg-surface">
+              <Image
                 src={currentCover}
                 alt={currentCoverAlt}
-                className="h-full w-full object-cover"
-                loading="eager"
-                fetchPriority="high"
+                fill
+                sizes="(max-width: 768px) 100vw, 900px"
+                priority
+                quality={78}
+                className="object-cover"
               />
             </div>
           )}

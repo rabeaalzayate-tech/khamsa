@@ -170,7 +170,7 @@ function CodeBlockRenderer({
         {showLineNumbers && lines.length > 1 && (
           <div
             aria-hidden="true"
-            className="select-none pr-4 mr-4 border-r border-border/60 text-slate-600 text-right font-mono text-xs sm:text-sm"
+            className="select-none pr-4 mr-4 border-r border-border/60 text-slate-400 text-right font-mono text-xs sm:text-sm"
             style={{ direction: 'ltr', minWidth: '2.5rem' }}
           >
             {lines.map((_, i) => (

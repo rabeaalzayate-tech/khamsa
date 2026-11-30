@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useQuery } from '@tanstack/react-query';
 import { settingsApi } from '@/lib/api/settings.api';
 import { cn } from '@/lib/utils/cn';
@@ -28,17 +29,18 @@ export function Logo({ className, variant = 'full', href = '/', customLogo }: Lo
     <Link
       href={href}
       className={cn('inline-flex items-center gap-2.5 select-none group', className)}
-      aria-label={`${siteName} - الصفحة الرئيسية`}
+      aria-label="خمسة برمجة بالبلدي - الصفحة الرئيسية"
     >
       {/* Brand Icon / Custom Logo Image */}
       {logoUrl ? (
         <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-border bg-card shadow-subtle group-hover:scale-105 transition-transform duration-normal">
-          <img
+          <Image
             src={logoUrl}
             alt={siteName}
             width={40}
             height={40}
-            fetchPriority="high"
+            priority
+            quality={75}
             className="w-full h-full object-contain p-0.5"
           />
         </div>
