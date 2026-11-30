@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Calendar, User as UserIcon, ArrowLeft } from 'lucide-react';
 import { Article } from '@/types/api';
 import { Badge } from '@/components/ui/Badge';
@@ -48,12 +49,14 @@ export function ArticleCard({ article, featured = false, className }: ArticleCar
         )}
       >
         {article.coverImage && !hasImgError ? (
-          <img
+          <Image
             src={article.coverImage}
             alt={article.title}
+            fill
+            sizes="(max-width: 768px) 100vw, (min-width: 1024px) 33vw, 50vw"
             onError={() => setHasImgError(true)}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            loading="lazy"
+            quality={78}
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="relative h-full w-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#12141a] via-[#1a1e27] to-[#0c0e12] overflow-hidden">

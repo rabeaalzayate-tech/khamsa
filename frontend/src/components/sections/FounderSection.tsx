@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { Code2, UserCheck, CheckCircle2 } from 'lucide-react';
 import { Settings } from '@/types/api';
 
@@ -76,9 +77,12 @@ export function FounderSection({ settings }: FounderSectionProps) {
             {/* Avatar Emblem / Image */}
             {founder?.founderImage ? (
               <div className="relative mx-auto w-24 h-24 rounded-3xl overflow-hidden border-2 border-primary shadow-card">
-                <img
+                <Image
                   src={founder.founderImage}
                   alt={founderName}
+                  width={96}
+                  height={96}
+                  quality={72}
                   className="w-full h-full object-cover"
                 />
               </div>

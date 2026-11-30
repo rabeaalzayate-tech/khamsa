@@ -465,9 +465,12 @@ export default async function ArticleDetailsPage({ params }: ArticlePageProps) {
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/15 text-primary font-black border border-primary/20 overflow-hidden">
                   {currentAuthor.avatar ? (
-                    <img
+                    <Image
                       src={currentAuthor.avatar}
                       alt={currentAuthor.name}
+                      width={40}
+                      height={40}
+                      quality={72}
                       className="h-full w-full object-cover"
                     />
                   ) : (

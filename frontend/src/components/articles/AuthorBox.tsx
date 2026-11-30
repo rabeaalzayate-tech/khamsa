@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArticleAuthor } from '@/data/static-articles/types';
 import { ShieldCheck, ArrowLeft } from 'lucide-react';
@@ -31,9 +32,12 @@ export function AuthorBox({ author }: AuthorBoxProps) {
         {/* Author Avatar */}
         <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 rounded-2xl overflow-hidden border-2 border-primary/40 bg-surface shadow-subtle">
           {author.avatar ? (
-            <img
+            <Image
               src={author.avatar}
               alt={author.name}
+              width={96}
+              height={96}
+              quality={72}
               className="relative z-10 h-full w-full object-cover"
               onError={(e) => {
                 // Fallback to stylized monogram if image not present
