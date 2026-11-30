@@ -7,14 +7,14 @@ import { getSiteUrl } from '@/lib/seo/site-url';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'سياسة ملفات تعريف الارتباط (Cookie Policy)',
+  title: 'سياسة ملفات تعريف الارتباط',
   description:
     'تعرف على كيفية استخدام منصة خمسة برمجة بالبلدي لملفات تعريف الارتباط (Cookies)، أنواعها، وكيفية التحكم بها في متصفحك.',
   alternates: {
     canonical: `${siteUrl}/cookie-policy`,
   },
   openGraph: {
-    title: 'سياسة ملفات تعريف الارتباط | خمسة برمجة بالبلدي',
+    title: 'سياسة ملفات تعريف الارتباط',
     description:
       'تعرف على كيفية استخدام منصة خمسة برمجة بالبلدي لملفات تعريف الارتباط (Cookies)، أنواعها، وكيفية التحكم بها في متصفحك.',
     url: `${siteUrl}/cookie-policy`,
@@ -36,7 +36,7 @@ export default function CookiePolicyPage() {
           سياسة ملفات تعريف الارتباط
         </h1>
         <p className="text-xs text-foreground-muted font-mono">
-          آخر تحديث: 2 نوفمبر 2026
+          آخر تحديث: 30 نوفمبر 2026
         </p>
       </header>
 
@@ -67,7 +67,7 @@ export default function CookiePolicyPage() {
                 ملفات التحليلات (Analytics)
               </span>
               <p className="text-xs text-foreground-muted leading-relaxed">
-                تساعدنا على فهم كيفية تفاعل الزوار مع المقالات والشروحات التقنية لتحسين سرعة وجودة المحتوى.
+                تساعد أدوات التحليلات المستخدمة على قياس استخدام الصفحات وتحسين الموقع. وتعتمد البيانات التي تجمعها على إعدادات الأداة.
               </p>
             </div>
 
@@ -77,7 +77,7 @@ export default function CookiePolicyPage() {
                 ملفات الإعلانات والتخصيص (Advertising)
               </span>
               <p className="text-xs text-foreground-muted leading-relaxed">
-                تستخدم بواسطة شركاء الإعلانات المعتمدين مثل Google AdSense لعرض إعلانات تقنية ذات صلة باهتماماتك، وتخضع لسياسات الخصوصية المعتمدة من Google.
+                قد تستخدمها Google وشركاء الإعلانات عند تحميل شفرات الإعلانات لعرض الإعلانات وقياسها. وقد تُستخدم معلومات من زيارات سابقة أو حالية لتخصيص الإعلانات بحسب إعداداتك.
               </p>
             </div>
           </div>
@@ -86,7 +86,11 @@ export default function CookiePolicyPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-black text-foreground">3. كيفية التحكم في ملفات تعريف الارتباط</h2>
           <p>
-            يمكنك في أي وقت تعديل إعدادات المتصفح لرفض جميع ملفات تعريف الارتباط أو تنبيهك عند إرسال ملف جديد. يمكنك أيضاً مسح ملفات تعريف الارتباط المخزنة بالفعل عبر إعدادات متصفحك في أي وقت.
+            يمكنك حظر ملفات تعريف الارتباط أو حذفها من إعدادات المتصفح. كما يمكنك إدارة الإعلانات المخصصة عبر{' '}
+            <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-primary font-bold hover:underline">إعدادات إعلانات Google</a>
+            {' '}و{' '}
+            <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-primary font-bold hover:underline">AboutAds</a>.
+            إشعار الكوكيز الظاهر على الموقع للتعريف فقط؛ زر إغلاقه لا يوقف أدوات التحليلات أو الإعلانات ولا يسجل اختيار موافقة أو رفض. عند عرض إعلانات مخصصة لمستخدمين في المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا، توجب Google استخدام منصة موافقة معتمدة ومتكاملة مع إطار IAB TCF؛ يمكن إعداد رسالة Google المعتمدة من صفحة Privacy & messaging في حساب AdSense.
           </p>
         </section>
       </div>

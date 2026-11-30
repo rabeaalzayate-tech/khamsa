@@ -46,7 +46,7 @@ export const article03: StaticArticle = {
     'web-performance-core-web-vitals-speed-optimization'
   ],
   seo: {
-    title: 'معمارية React 19: Server Components و React Compiler و Actions',
+    title: 'معمارية React 19: Server Components وHooks',
     description: 'دليل مهندسي الويب لميزات ومعمارية React 19: شرح Server Components، React Compiler، useActionState، واستراتيجيات الأداء العالي مع أمثلة كود حقيقية.',
     keywords: ['React 19', 'Server Components', 'React Compiler', 'useOptimistic', 'React Hooks', 'تطوير الويب'],
     canonicalUrl: 'https://www.khamsaprogramming.com/articles/react-19-architecture-server-components-advanced-hooks',

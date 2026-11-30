@@ -3,7 +3,7 @@ import FinalProjectApp from '@/components/projects/javascript/final-project/Fina
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'مشروع التخرج: تطبيق JavaScript متكامل (Capstone Project) | JavaScript Projects',
+  title: 'مشروع تخرج JavaScript: تطبيق مهام متكامل',
   description: 'مشروع تخرج مسار توثيق JavaScript الكامل: تطبيق إدارة مشاريع ومهام متكامل بمعمارية النمط التركيبي، معالجة الحالة، والمزامنة غير المتزامنة.',
 };
 

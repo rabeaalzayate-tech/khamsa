@@ -13,9 +13,9 @@ const siteUrl = getSiteUrl();
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'توثيق HTML5 الكامل بالعامية المصرية (6 دروس شاملة)',
+  title: 'تعلم HTML5 بالعربية: دليل عملي',
   description:
-    'مرجع وتوثيق HTML5 الشامل بالعامية المصرية: 6 دروس عميقة تغطي تشريح الصفحة، النصوص والروابط، الصور المتجاوبة والوسائط، الجداول والوسوم الدلالية، النماذج، و Accessibility و Technical SEO.',
+    'تعلم HTML5 بالعربية، من بناء الصفحة والنصوص والروابط إلى الصور والجداول والنماذج والوسوم الدلالية.',
   alternates: {
     canonical: `${siteUrl}/frontend/html`,
   },

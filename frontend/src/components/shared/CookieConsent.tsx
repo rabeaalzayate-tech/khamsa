@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Cookie, Shield, Check, X } from 'lucide-react';
+import { Cookie, Shield, Check } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 export function CookieConsent() {
@@ -10,8 +10,8 @@ export function CookieConsent() {
 
   useEffect(() => {
     try {
-      const consent = localStorage.getItem('khamsa_cookie_consent');
-      if (!consent) {
+      const dismissed = localStorage.getItem('khamsa_cookie_notice_dismissed');
+      if (!dismissed) {
         // Small delay to prevent initial page layout flash
         const timer = setTimeout(() => setIsVisible(true), 1500);
         return () => clearTimeout(timer);
@@ -21,18 +21,9 @@ export function CookieConsent() {
     }
   }, []);
 
-  const handleAccept = () => {
+  const handleDismiss = () => {
     try {
-      localStorage.setItem('khamsa_cookie_consent', 'accepted');
-    } catch {
-      // Ignore storage errors in private browsing
-    }
-    setIsVisible(false);
-  };
-
-  const handleDecline = () => {
-    try {
-      localStorage.setItem('khamsa_cookie_consent', 'declined');
+      localStorage.setItem('khamsa_cookie_notice_dismissed', 'true');
     } catch {
       // Ignore storage errors in private browsing
     }
@@ -53,13 +44,12 @@ export function CookieConsent() {
             <Cookie className="h-5 w-5" />
           </div>
           <div className="space-y-1">
-            <h4 className="text-sm font-black text-foreground flex items-center gap-1.5">
+            <p className="text-sm font-black text-foreground flex items-center gap-1.5">
               <span>ملفات تعريف الارتباط والخصوصية</span>
               <Shield className="h-3.5 w-3.5 text-primary" />
-            </h4>
+            </p>
             <p className="text-xs text-foreground-secondary leading-relaxed font-normal">
-              نستخدم ملفات تعريف الارتباط (Cookies) لتحسين تجربة التصفح، وتحليل أداء المنصة، وعرض
-              إعلانات ملائمة. لمزيد من التفاصيل، راجع{' '}
+              قد تستخدم المنصة وشركاؤها ملفات تعريف الارتباط لتحليل الاستخدام وعرض الإعلانات. هذا الإشعار لا يغيّر إعدادات التتبع. لمزيد من التفاصيل وخيارات التحكم، راجع{' '}
               <Link
                 href="/cookie-policy"
                 className="text-primary font-bold hover:underline"
@@ -81,21 +71,11 @@ export function CookieConsent() {
         <div className="flex items-center gap-2 pt-1">
           <Button
             size="sm"
-            onClick={handleAccept}
+            onClick={handleDismiss}
             className="flex-1 h-9 font-bold text-xs gap-1.5 shadow-subtle"
           >
             <Check className="h-3.5 w-3.5" />
-            <span>موافق</span>
-          </Button>
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleDecline}
-            className="h-9 px-4 font-bold text-xs text-foreground-muted hover:text-foreground gap-1 bg-transparent"
-          >
-            <X className="h-3.5 w-3.5" />
-            <span>رفض غير الأساسي</span>
+            <span>فهمت</span>
           </Button>
         </div>
       </div>

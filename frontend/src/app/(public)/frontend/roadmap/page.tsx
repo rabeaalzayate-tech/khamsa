@@ -22,16 +22,16 @@ import { getSiteUrl } from '@/lib/seo/site-url';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'خريطة طريق مهندس الواجهات الأمامية (Frontend Engineering Roadmap 2027) | خمسة برمجة',
+  title: 'خارطة تعلم Frontend في 2027',
   description:
-    'خارطة الطريق الهندسية الشاملة لتعلم وتطوير الواجهات الأمامية من الصفر إلى مستوى Senior Frontend Engineer بالعامية المصرية: ما قبل الفرونت إند، HTML5 و CSS3، أطر العمل Bootstrap و Tailwind و MUI، أدوات npm و Yarn، منظومة Git و GitHub، جافاسكريبت المتقدمة بـ 75 درساً و10 مشاريع، React 19، Next.js 15، والمعمارية المتقدمة.',
+    'خطة عربية لتعلم تطوير الواجهات من الأساسيات إلى React وNext.js، مع دروس منظمة ومشاريع عملية متدرجة.',
   alternates: {
     canonical: `${siteUrl}/frontend/roadmap`,
   },
   openGraph: {
-    title: 'خريطة طريق مهندس الفرونت إند الكاملة 2027 | خمسة برمجة',
+    title: 'خارطة تعلم Frontend في 2027',
     description:
-      'مسار هندسي متدرج من 8 محطات معتمدة و 152 مقالة توثيق كاملة يربط بين النظرية والتطبيق العملي ومشاريع الإنتاج الحقيقية.',
+      'خطة عربية متدرجة لتعلم الواجهات الأمامية، تربط الأساسيات بالتطبيقات ومشاريع الويب.',
     url: `${siteUrl}/frontend/roadmap`,
     type: 'website',
   },

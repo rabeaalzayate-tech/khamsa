@@ -21,7 +21,7 @@ import { getSiteUrl } from '@/lib/seo/site-url';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'المشروع 04: تطبيق الاختبارات التفاعلي ومحرك المؤقت الزمني | توثيق JavaScript',
+  title: 'مشروع اختبار تفاعلي بـ JavaScript',
   description:
     'مشروع تطبيقي يترجم مفاهيم مصفوفات الكائنات والمؤقتات الزمنية في JavaScript: تطبيق اختبارات متقدم، مؤقت تنازلي، تحليل النتيجة النهائية، وتفسير هندسي شامل.',
   alternates: {

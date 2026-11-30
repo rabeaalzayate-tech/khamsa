@@ -45,10 +45,10 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-bold text-foreground tracking-tight flex items-center gap-1.5">
+            <h2 className="text-xs font-bold text-foreground tracking-tight flex items-center gap-1.5">
               <BookOpen className="h-4 w-4 text-primary" />
               <span>تصفح المنصة</span>
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-xs text-foreground-secondary font-medium">
               <li>
                 <Link href="/" className="hover:text-primary transition-colors">
@@ -90,10 +90,10 @@ export function Footer() {
 
           {/* Legal & Trust Links */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-bold text-foreground tracking-tight flex items-center gap-1.5">
+            <h2 className="text-xs font-bold text-foreground tracking-tight flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-primary" />
               <span>الشفافية والسياسات</span>
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-xs text-foreground-secondary font-medium">
               <li>
                 <Link href="/privacy-policy" className="hover:text-primary transition-colors">
@@ -120,10 +120,10 @@ export function Footer() {
 
           {/* Contact Direct Box */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-xs font-bold text-foreground tracking-tight flex items-center gap-1.5">
+            <h2 className="text-xs font-bold text-foreground tracking-tight flex items-center gap-1.5">
               <Mail className="h-4 w-4 text-primary" />
               <span>قنوات الدعم</span>
-            </h4>
+            </h2>
             <p className="text-xs text-foreground-muted leading-relaxed">
               للاستفسارات والتعاون البرمجي:
             </p>

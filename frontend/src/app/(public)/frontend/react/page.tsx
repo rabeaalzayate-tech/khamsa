@@ -13,9 +13,9 @@ const siteUrl = getSiteUrl();
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'توثيق React.js الكامل بالعامية المصرية (10 فصول)',
+  title: 'تعلم React بالعربية: دليل عملي',
   description:
-    'مرجع وتوثيق React.js الشامل بالعامية المصرية (بالبلدي): 10 فصول عميقة تغطي Components, JSX, Props, State, Hooks, Context API, Forms, Routing, TanStack Query, و React 19.',
+    'تعلم React بالعربية: المكونات وJSX وProps وState وHooks والنماذج والتوجيه وTanStack Query.',
   alternates: {
     canonical: `${siteUrl}/frontend/react`,
   },

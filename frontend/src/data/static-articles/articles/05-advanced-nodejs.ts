@@ -46,7 +46,7 @@ export const article05: StaticArticle = {
     'system-design-guide-monolith-to-distributed-scale'
   ],
   seo: {
-    title: 'هندسة Node.js المتقدمة: Event Loop و Streams و Worker Threads',
+    title: 'هندسة Node.js: Event Loop و Streams',
     description: 'شرح هندسي معماري لـ Node.js: تفكيك مكتبة Libuv، ومراحل الـ Event Loop، وهندسة الـ Streams والـ Backpressure مع تطبيقات عملية.',
     keywords: ['Node.js', 'Libuv', 'Event Loop', 'Node Streams', 'Worker Threads', 'Backend Architecture'],
     canonicalUrl: 'https://www.khamsaprogramming.com/articles/advanced-nodejs-engineering-event-loop-streams-workers',

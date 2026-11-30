@@ -3,7 +3,7 @@ import WeatherApp from '@/components/projects/javascript/weather/WeatherApp';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'مشروع تطبيق حالة الطقس (Weather Application) | JavaScript Projects',
+  title: 'مشروع تطبيق طقس بـ JavaScript',
   description: 'مشروع عملي لبناء تطبيق طقس حي باستخدام JavaScript الحديثة، معالجة الوعود والاتصال عبر Fetch API و Async/Await مع تحديد الموقع الجغرافي ومعالجة الأخطاء.',
 };
 

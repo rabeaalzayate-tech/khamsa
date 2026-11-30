@@ -20,9 +20,9 @@ import { getSiteUrl } from '@/lib/seo/site-url';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'المشروع 03: تطبيق إدارة المهام وتحديث الحالة بدون تعديل مباشر | توثيق JavaScript',
+  title: 'مشروع قائمة مهام بـ JavaScript',
   description:
-    'تطبيق تطبيقي متكامل يطبق مفاهيم المصفوفات والكائنات في JavaScript: عمليات CRUD بنمط لا يقبل التعديل Immutable Updates، تخزين البيانات في LocalStorage، والتصفية والبحث المتقدم.',
+    'أنشئ قائمة مهام بـ JavaScript تدعم الإضافة والتعديل والحذف والبحث، مع حفظ المهام محليًا.',
   alternates: {
     canonical: `${siteUrl}/frontend/javascript/todo-list`,
   },

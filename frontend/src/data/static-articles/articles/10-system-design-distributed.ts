@@ -46,7 +46,7 @@ export const article10: StaticArticle = {
     'building-production-restful-apis-express-clean-architecture'
   ],
   seo: {
-    title: 'تصميم أنظمة الويب الموزعة: دليل System Design من الصفر للملايين',
+    title: 'تصميم الأنظمة الموزعة: دليل System Design',
     description: 'دليل شامل لـ System Design: موازنة الأحمال، تقسيم قواعد البيانات، طوابير الرسائل، ومقارنة Monolith vs Microservices مع رسوم توضيحية.',
     keywords: ['System Design', 'Scalability', 'Load Balancer', 'Microservices', 'Sharding', 'CAP Theorem', 'معمارية النظم'],
     canonicalUrl: 'https://www.khamsaprogramming.com/articles/system-design-guide-monolith-to-distributed-scale',

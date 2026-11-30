@@ -18,9 +18,9 @@ const siteUrl = getSiteUrl();
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'توثيق JavaScript الكامل باللغة العربية (75 درسًا + 10 مشاريع)',
+  title: 'تعلم JavaScript بالعربية',
   description:
-    'مرجع توثيق JavaScript الشامل ضمن مسار Front-End Developer: 11 مرحلة، 75 درسًا مرجعيًا عميقًا (أكثر من 5,000 كلمة لكل مقالة)، و10 مشاريع عملية متدرجة.',
+    'تعلم JavaScript بالعربية عبر دروس منظمة ومشاريع تطبيقية تغطي أساسيات اللغة وواجهات الويب الحديثة.',
   alternates: {
     canonical: `${siteUrl}/frontend/javascript`,
   },

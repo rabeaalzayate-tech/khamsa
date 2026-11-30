@@ -20,9 +20,9 @@ import { getSiteUrl } from '@/lib/seo/site-url';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'المشروع 02: لعبة تخمين الأرقام وخوارزمية البحث الثنائي | توثيق JavaScript',
+  title: 'لعبة تخمين الأرقام بـ JavaScript',
   description:
-    'تطبيق تفاعلي يترجم مفاهيم الأرقام وكائن Math في JavaScript: توليد أرقام عشوائية Math.random، إدارة الحالة التفاعلية، وتطبيق استراتيجية البحث الثنائي لحل اللعبة بأقل عدد محاولات.',
+    'جرّب لعبة تخمين أرقام بـ JavaScript وتعلّم استخدام Math.random وإدارة المحاولات والبحث الثنائي.',
   alternates: {
     canonical: `${siteUrl}/frontend/javascript/guessing-game`,
   },

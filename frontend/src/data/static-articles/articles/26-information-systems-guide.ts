@@ -211,9 +211,9 @@ export const article26: StaticArticle = {
     'build-rest-api-express-nodejs',
   ],
   seo: {
-    title: 'تخصص نظم المعلومات (IS) بالبلدي: دراسته ومواده ومجالات عمله (دليل 2026/2027)',
+    title: 'تخصص نظم المعلومات IS: المواد والوظائف وهل يدرّس برمجة؟',
     description:
-      'دليل شامل ومبسط لتخصص نظم المعلومات (Information Systems): ما هو تخصص IS؟ ما هي مواده ومجالات عمله والفرق الجوهري بينه وبين علوم الحاسب وهندسة البرمجيات.',
+      'بتسأل عن تخصص IS أو نظم المعلومات؟ اعرف معنى الاختصار، المواد ومجالات العمل، وهل خريجه يشتغل مبرمجًا، والفرق بين IS وCS وSE.',
     keywords: [
       'تخصص information system',
       'تخصص is',
@@ -226,9 +226,9 @@ export const article26: StaticArticle = {
       'هل خريج نظم المعلومات يشتغل مبرمج',
     ],
     canonicalUrl: 'https://www.khamsaprogramming.com/articles/information-systems-guide',
-    ogTitle: 'تخصص نظم المعلومات (IS) بالبلدي: ما هي دراسته ومجالات عمله والفرق بينه وبين CS؟',
+    ogTitle: 'تخصص نظم المعلومات IS: المواد والوظائف وهل يدرّس برمجة؟',
     ogDescription:
-      'اعرف كل ما يخص تخصص نظم المعلومات Information Systems، بتدرس فيه إيه، علاقته بالبرمجة، والفرق بينه وبين علوم الحاسب وهندسة البرمجيات.',
+      'معنى اختصار IS، مواد نظم المعلومات، مجالات العمل، وهل خريجه يشتغل مبرمجًا، والفرق بين IS وCS وSE.',
     ogImage:
       'https://pub-f9f474a915314796ac71ef9e5b4b78a0.r2.dev/articles/1790770865928-af45f6cf33132cf4ad35df18f51cfa22.png',
   },

@@ -3,7 +3,7 @@ import ShoppingCartApp from '@/components/projects/javascript/shopping-cart/Shop
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'مشروع سلة تسوق متكاملة (E-commerce Shopping Cart) | JavaScript Projects',
+  title: 'مشروع سلة تسوق بـ JavaScript',
   description: 'مشروع عملي لبناء سلة تسوق متكاملة بـ JavaScript الحديثة تعتمد على مبدأ عدم تعديل الحالة Immutability وكائنات Map/Set وحساب الضرائب والكوبونات.',
 };
 

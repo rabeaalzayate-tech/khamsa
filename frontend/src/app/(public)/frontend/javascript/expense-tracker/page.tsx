@@ -3,7 +3,7 @@ import ExpenseTrackerApp from '@/components/projects/javascript/expense-tracker/
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'مشروع متتبع المصروفات والميزانية (Expense Tracker) | JavaScript Projects',
+  title: 'مشروع تتبع المصروفات بـ JavaScript',
   description: 'مشروع عملي لبناء متتبع مالي ومصروفات باستخدام دوال المصفوفات المتقدمة (reduce, filter, map) وتنسيق العملات بـ Intl.NumberFormat وحفظ البيانات محلياً.',
 };
 

@@ -36,9 +36,9 @@ import { JS_DOCS_CURRICULUM, JS_DOCS_PROJECTS } from '@/data/javascript-docs-cur
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'قسم الفرونت إند الشامل — مسار مهندس الواجهات (152 مقالة + 10 مشاريع)',
+  title: 'مسار تعلم Frontend بالعربية',
   description:
-    'المسار التعليمي المنظم لتطوير واجهات المستخدم (Frontend Engineering) بالعربي: ما قبل الفرونت إند، توثيق Git، توثيق منصة GitHub و CI/CD Actions، توثيق HTML5 الكامل، CSS3، توثيق Bootstrap 5، توثيق Tailwind CSS v4، توثيق Material UI (MUI v6)، توثيق npm وإدارة الحزم، توثيق Yarn و PnP، توثيق JavaScript بـ 75 درسًا و10 مشاريع، توثيق React.js، و Next.js للإنتاج.',
+    'اتبع مسارًا عمليًا لتعلم تطوير الواجهات بالعربية، من HTML وCSS إلى JavaScript وReact وNext.js، مع دروس ومشاريع تطبيقية.',
   alternates: {
     canonical: `${siteUrl}/frontend`,
   },

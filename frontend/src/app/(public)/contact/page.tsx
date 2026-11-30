@@ -181,10 +181,10 @@ export default function ContactPage() {
         {/* Contact Info Cards */}
         <div className="lg:col-span-5 space-y-6">
           <Card className="p-6 sm:p-7 space-y-6 bg-card border border-border shadow-card">
-            <h3 className="text-lg font-black text-foreground flex items-center gap-2">
+            <h2 className="text-lg font-black text-foreground flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-primary" />
               <span>معلومات التواصل الرسمية</span>
-            </h3>
+            </h2>
 
             <div className="space-y-4 text-xs sm:text-sm">
               {/* Phone & WhatsApp */}
@@ -364,7 +364,7 @@ export default function ContactPage() {
           <Card className="p-6 sm:p-8 space-y-6 bg-card border border-border shadow-card">
             <div className="flex items-center justify-between border-b border-border/70 pb-4">
               <div>
-                <h3 className="text-xl font-black text-foreground">أرسل رسالة مباشرة</h3>
+                <h2 className="text-xl font-black text-foreground">أرسل رسالة مباشرة</h2>
                 <p className="text-xs text-foreground-muted mt-0.5">
                   املأ النموذج وسيتم التواصل معك مباشرة
                 </p>
@@ -378,7 +378,7 @@ export default function ContactPage() {
               <div className="p-8 rounded-2xl bg-primary/10 border border-primary/30 text-center space-y-4 animate-in zoom-in-95 duration-300">
                 <CheckCircle2 className="h-12 w-12 text-primary mx-auto" />
                 <div className="space-y-1">
-                  <h4 className="text-lg font-black text-foreground">تم استلام رسالتك بنجاح!</h4>
+                  <p role="status" className="text-lg font-black text-foreground">تم استلام رسالتك بنجاح!</p>
                   <p className="text-xs text-foreground-secondary leading-relaxed max-w-md mx-auto">
                     شكراً لتواصلك معنا. سنقوم بمراجعة رسالتك والرد عليك عبر بريدك الإلكتروني أو الواتساب في أقرب وقت.
                   </p>

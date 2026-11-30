@@ -10,15 +10,14 @@ export async function GET() {
   const urlElements = entries
     .map(entry => {
       const lastmod = entry.lastModified
-        ? new Date(entry.lastModified).toISOString()
-        : new Date().toISOString();
+        ? `    <lastmod>${new Date(entry.lastModified).toISOString()}</lastmod>\r\n`
+        : '';
       const changefreq = entry.changeFrequency || 'weekly';
       const priority = entry.priority !== undefined ? entry.priority.toFixed(1) : '0.8';
 
       return `  <url>
     <loc>${entry.url}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
+${lastmod}    <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
     })

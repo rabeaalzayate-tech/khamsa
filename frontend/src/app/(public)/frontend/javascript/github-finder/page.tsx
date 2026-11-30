@@ -3,7 +3,7 @@ import GithubFinderApp from '@/components/projects/javascript/github-finder/Gith
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'مشروع باحث حسابات GitHub (GitHub Profile Finder) | JavaScript Projects',
+  title: 'مشروع البحث عن مستخدمي GitHub بـ JavaScript',
   description: 'مشروع عملي للبحث عن مطوري ومستودعات GitHub باستخدام تقنيات Debouncing وإلغاء الطلبات المتداخلة عبر AbortController مع Fetch API.',
 };
 

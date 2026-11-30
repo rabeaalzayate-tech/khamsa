@@ -19,9 +19,9 @@ import { getSiteUrl } from '@/lib/seo/site-url';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'المشروع 01: محرك الآلة الحاسبة العلمية ومحول العملات | توثيق JavaScript',
+  title: 'آلة حاسبة علمية ومحول عملات بـ JavaScript',
   description:
-    'مشروع تطبيقي هندسي متكامل يطبق مفاهيم المرحلة 03 من توثيق JavaScript: المعاملات الحسابية، أسبقية المعاملات وخوارزمية Shunting-Yard، كائن Math، وحسابات العملات المالية.',
+    'جرّب آلة حاسبة ومحول عملات بـ JavaScript، وتعرّف على أسبقية العمليات والدوال الرياضية.',
   alternates: {
     canonical: `${siteUrl}/frontend/javascript/calculator`,
   },

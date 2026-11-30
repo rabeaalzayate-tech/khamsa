@@ -13,9 +13,9 @@ const siteUrl = getSiteUrl();
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'توثيق CSS3 النقية الكامل بالعامية المصرية (8 دروس)',
+  title: 'شرح CSS بالعربية: دليل عملي',
   description:
-    'مرجع وتوثيق CSS3 الشامل بدون مكتبات بالعامية المصرية: 8 دروس عميقة تغطي Selectors و Specificity و Box Model و Flexbox و CSS Grid و Responsive و Container Queries و Animations.',
+    'تعلم CSS بالعربية عبر دروس عملية في المحددات وFlexbox وGrid والتصميم المتجاوب والتحريك.',
   alternates: {
     canonical: `${siteUrl}/frontend/css`,
   },

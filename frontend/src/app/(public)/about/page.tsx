@@ -367,7 +367,7 @@ export default async function AboutPage() {
           {philosophySteps.map((s, idx) => (
             <div key={s.title} className="p-4 rounded-xl bg-secondary/50 border border-border space-y-1">
               <span className="text-[11px] font-mono text-primary font-bold">0{idx + 1}</span>
-              <h4 className="text-sm font-black text-foreground">{s.title}</h4>
+              <h3 className="text-sm font-black text-foreground">{s.title}</h3>
               <p className="text-[11px] text-foreground-muted">{s.desc}</p>
             </div>
           ))}

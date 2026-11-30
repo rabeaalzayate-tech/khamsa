@@ -46,7 +46,7 @@ export const article04: StaticArticle = {
     'clean-software-engineering-solid-principles-design-patterns'
   ],
   seo: {
-    title: 'الدليل الهندسي لـ Next.js App Router: Caching و Server Actions و SEO',
+    title: 'دليل Next.js App Router للإنتاج',
     description: 'دليل متكامل لتطوير تطبيقات الإنتاج في Next.js: شرح الـ App Router، مستويات التخزين المؤقت، ISR، والـ Server Actions مع أمثلة كود عملية.',
     keywords: ['Next.js', 'App Router', 'Server Actions', 'Next.js Caching', 'SEO Next.js', 'هندسة الويب'],
     canonicalUrl: 'https://www.khamsaprogramming.com/articles/nextjs-app-router-engineering-guide-production-performance',

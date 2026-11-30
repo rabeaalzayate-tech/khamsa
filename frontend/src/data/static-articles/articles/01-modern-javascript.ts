@@ -53,7 +53,7 @@ export const article01: StaticArticle = {
     'advanced-nodejs-engineering-event-loop-streams-workers'
   ],
   seo: {
-    title: 'الدليل الشامل للـ JavaScript الحديثة: Event Loop و Closures والأداء',
+    title: 'دليل JavaScript الحديثة: ES6 وAsync',
     description: 'شرح هندسي عميق ومبسط باللغة العربية للغة JavaScript: المحرك V8، الـ Event Loop، إدارة الذاكرة، والبرمجة غير المتزامنة مع أمثلة كود حقيقية.',
     keywords: ['JavaScript', 'ES6', 'Event Loop', 'Closures', 'Promises', 'Async Await', 'V8 Engine', 'تعلم البرمجة'],
     canonicalUrl: 'https://www.khamsaprogramming.com/articles/modern-javascript-comprehensive-guide-es6-async',

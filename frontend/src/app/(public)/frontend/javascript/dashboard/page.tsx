@@ -3,7 +3,7 @@ import DashboardApp from '@/components/projects/javascript/dashboard/DashboardAp
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'مشروع لوحة تحكم تفاعلية (Interactive Dashboard) | JavaScript Projects',
+  title: 'مشروع لوحة تحكم بـ JavaScript',
   description: 'مشروع عملي لبناء لوحة بيانات وإحصائيات تفاعلية بـ JavaScript الحديثة تعتمد على تحويل البيانات Data Transformation والفلترة والترتيب الفوري والتخزين المحلي.',
 };
 

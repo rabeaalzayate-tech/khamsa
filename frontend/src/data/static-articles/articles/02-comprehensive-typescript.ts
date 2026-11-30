@@ -53,7 +53,7 @@ export const article02: StaticArticle = {
     'clean-software-engineering-solid-principles-design-patterns'
   ],
   seo: {
-    title: 'الدليل الهندسي الشامل لـ TypeScript: Generics و Advanced Types',
+    title: 'دليل TypeScript: Generics والأنواع المتقدمة',
     description: 'تعلم أسرار لغة TypeScript الحديثة: Generics، Mapped Types، Discriminated Unions، Utility Types، وإعدادات الإنتاج الصارمة مع أمثلة كود.',
     keywords: ['TypeScript', 'Generics', 'Type Safety', 'Advanced Types', 'TypeScript بالعربي', 'هندسة البرمجيات'],
     canonicalUrl: 'https://www.khamsaprogramming.com/articles/comprehensive-typescript-guide-types-generics-patterns',

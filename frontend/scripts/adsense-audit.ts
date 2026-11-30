@@ -2,136 +2,113 @@ import fs from 'fs';
 import path from 'path';
 import { STATIC_ARTICLES } from '../src/data/static-articles';
 
+type AuditStatus = 'pass' | 'review' | 'info';
+
 interface AuditResult {
-  passed: boolean;
+  status: AuditStatus;
   message: string;
   details?: unknown;
 }
 
+function countWords(content: string) {
+  const textOnly = content.replace(/<[^>]*>/g, ' ').replace(/[#*`_-]/g, ' ');
+  return textOnly.trim().split(/\s+/).filter(Boolean).length;
+}
+
 async function runAdSenseAudit() {
   console.log('====================================================');
-  console.log('🔍 بدء التدقيق الشامل لجاهزية Google AdSense');
+  console.log('🔍 فحص مؤشرات الموقع قبل التقديم إلى Google AdSense');
   console.log('   منصة «خمسة برمجة بالبلدي» (Khamsa Programming)');
   console.log('====================================================\n');
 
   const results: Record<string, AuditResult> = {};
-
-  // 1. Audit Static Articles Count
   const totalArticles = STATIC_ARTICLES.length;
-  results['articles_count'] = {
-    passed: totalArticles >= 20,
-    message: `عدد المقالات الثابتة: ${totalArticles} / 20`,
-    details: { totalArticles },
+  const wordCounts = STATIC_ARTICLES.map((article) => countWords(article.content));
+  const totalWords = wordCounts.reduce((sum, count) => sum + count, 0);
+  const articlesWithoutSeo = STATIC_ARTICLES.filter(
+    (article) => !article.seo?.title?.trim() || !article.seo?.description?.trim(),
+  ).map((article) => article.title);
+  const articlesWithoutFaq = STATIC_ARTICLES.filter((article) => !article.faq?.length).map(
+    (article) => article.title,
+  );
+  const articlesWithoutCover = STATIC_ARTICLES.filter((article) => !article.coverImage).map(
+    (article) => article.title,
+  );
+  const articlesWithoutRelated = STATIC_ARTICLES.filter((article) => !article.relatedSlugs?.length).map(
+    (article) => article.title,
+  );
+  const averageWords = totalArticles ? Math.round(totalWords / totalArticles) : 0;
+  const minWords = wordCounts.length ? Math.min(...wordCounts) : 0;
+  const maxWords = wordCounts.length ? Math.max(...wordCounts) : 0;
+
+  // Google does not publish a fixed article-count or word-count approval threshold.
+  results.content_volume = {
+    status: 'info',
+    message: `${totalArticles} مقال ثابت؛ متوسط ${averageWords.toLocaleString()} كلمة (الأقل ${minWords}، الأعلى ${maxWords}). راجع القيمة والفائدة لكل صفحة يدويًا.`,
+    details: { totalArticles, totalWords, averageWords, minWords, maxWords },
   };
 
-  // 2. Audit Word Counts & Content Quality
-  let totalWords = 0;
-  let minWords = Infinity;
-  let maxWords = -Infinity;
-  const articlesWithoutFaq: string[] = [];
-  const articlesWithoutSeo: string[] = [];
-  const articlesWithoutCover: string[] = [];
-  const articlesWithoutRelated: string[] = [];
-
-  STATIC_ARTICLES.forEach((art) => {
-    // Count Arabic and English words accurately
-    const textOnly = art.content.replace(/<[^>]*>/g, ' ').replace(/[#*`_-]/g, ' ');
-    const words = textOnly.trim().split(/\s+/).filter(Boolean).length;
-
-    totalWords += words;
-    if (words < minWords) minWords = words;
-    if (words > maxWords) maxWords = words;
-
-    if (!art.faq || art.faq.length === 0) articlesWithoutFaq.push(art.title);
-    if (!art.seo || !art.seo.title || !art.seo.description) articlesWithoutSeo.push(art.title);
-    if (!art.coverImage) articlesWithoutCover.push(art.title);
-    if (!art.relatedSlugs || art.relatedSlugs.length === 0) articlesWithoutRelated.push(art.title);
-  });
-
-  const avgWords = Math.round(totalWords / totalArticles);
-
-  results['word_counts'] = {
-    passed: minWords >= 300,
-    message: `إجمالي الكلمات: ${totalWords.toLocaleString()} | المتوسط: ${avgWords.toLocaleString()} | الأدنى: ${minWords} | الأقصى: ${maxWords}`,
-    details: { totalWords, avgWords, minWords, maxWords },
+  results.content_features = {
+    status: 'info',
+    message: `مؤشرات تحريرية فقط: FAQ في ${totalArticles - articlesWithoutFaq.length}/${totalArticles}، صور غلاف في ${totalArticles - articlesWithoutCover.length}/${totalArticles}، وروابط مقالات ذات صلة في ${totalArticles - articlesWithoutRelated.length}/${totalArticles}. هذه ليست شروط قبول منشورة من Google.`,
+    details: {
+      articlesWithoutFaq,
+      articlesWithoutCover,
+      articlesWithoutRelated,
+    },
   };
 
-  results['article_faq'] = {
-    passed: articlesWithoutFaq.length === 0,
-    message: `مقالات تحتوي على قسم FAQ مفصل: ${totalArticles - articlesWithoutFaq.length} / ${totalArticles}`,
-    details: { missing: articlesWithoutFaq },
-  };
-
-  results['article_seo'] = {
-    passed: articlesWithoutSeo.length === 0,
-    message: `مقالات تحتوي على Meta Titles & Descriptions فريدة: ${totalArticles - articlesWithoutSeo.length} / ${totalArticles}`,
+  results.article_metadata = {
+    status: articlesWithoutSeo.length ? 'review' : 'pass',
+    message: `بيانات SEO الأساسية موجودة في ${totalArticles - articlesWithoutSeo.length}/${totalArticles} مقال${articlesWithoutSeo.length ? `؛ راجع ${articlesWithoutSeo.length} مقال` : ''}. وجود البيانات لا يقيّم جودتها أو تفردها.`,
     details: { missing: articlesWithoutSeo },
   };
 
-  results['article_related'] = {
-    passed: articlesWithoutRelated.length === 0,
-    message: `مقالات تحتوي على شبكة ربط داخلي (Related Articles): ${totalArticles - articlesWithoutRelated.length} / ${totalArticles}`,
-    details: { missing: articlesWithoutRelated },
-  };
-
-  // 3. Audit Legal & Trust Pages Existence
   const appPublicDir = path.resolve(__dirname, '../src/app/(public)');
   const requiredPages = [
     { name: 'من نحن (/about)', file: 'about/page.tsx' },
     { name: 'تواصل معنا (/contact)', file: 'contact/page.tsx' },
     { name: 'سياسة الخصوصية (/privacy-policy)', file: 'privacy-policy/page.tsx' },
-    { name: 'سياسة ملفات الارتباط (/cookie-policy)', file: 'cookie-policy/page.tsx' },
+    { name: 'سياسة ملفات تعريف الارتباط (/cookie-policy)', file: 'cookie-policy/page.tsx' },
     { name: 'شروط الاستخدام (/terms)', file: 'terms/page.tsx' },
     { name: 'إخلاء المسؤولية (/disclaimer)', file: 'disclaimer/page.tsx' },
   ];
+  const missingPages = requiredPages.filter((page) => !fs.existsSync(path.join(appPublicDir, page.file)));
 
-  const missingPages: string[] = [];
-  requiredPages.forEach((p) => {
-    const fullPath = path.join(appPublicDir, p.file);
-    if (!fs.existsSync(fullPath)) {
-      missingPages.push(p.name);
-    }
-  });
-
-  results['legal_pages'] = {
-    passed: missingPages.length === 0,
-    message: `الصفحات القانونية وصفحات الثقة: ${requiredPages.length - missingPages.length} / ${requiredPages.length}`,
-    details: { missing: missingPages },
+  results.trust_pages = {
+    status: missingPages.length ? 'review' : 'info',
+    message: `وجود ملفات صفحات الثقة: ${requiredPages.length - missingPages.length}/${requiredPages.length}. يلزم مراجعة المحتوى الفعلي، وحداثته، وملاءمته للنشاط.`,
+    details: { missing: missingPages.map((page) => page.name) },
   };
 
-  // 4. Audit Technical SEO files
   const adsTxtPath = path.resolve(__dirname, '../src/app/ads.txt/route.ts');
   const sitemapPath = path.resolve(__dirname, '../src/app/sitemap.xml/route.ts');
   const robotsPath = path.resolve(__dirname, '../src/app/robots.ts');
+  const technicalFiles = {
+    hasAdsTxtRoute: fs.existsSync(adsTxtPath),
+    hasSitemapRoute: fs.existsSync(sitemapPath),
+    hasRobotsRoute: fs.existsSync(robotsPath),
+  };
+  const hasAllTechnicalFiles = Object.values(technicalFiles).every(Boolean);
 
-  results['technical_seo_files'] = {
-    passed: fs.existsSync(adsTxtPath) && fs.existsSync(sitemapPath) && fs.existsSync(robotsPath),
-    message: 'ملفات Technical SEO (ads.txt, sitemap.xml, robots.ts): مكتملة',
-    details: {
-      hasAdsTxt: fs.existsSync(adsTxtPath),
-      hasSitemap: fs.existsSync(sitemapPath),
-      hasRobots: fs.existsSync(robotsPath),
-    },
+  results.technical_files = {
+    status: hasAllTechnicalFiles ? 'info' : 'review',
+    message: `مسارات الملفات التقنية موجودة: ${Object.values(technicalFiles).filter(Boolean).length}/3. يلزم فحص استجابتها الفعلية بعد النشر، بما فيها صحة ads.txt ومعرّف الناشر.`,
+    details: technicalFiles,
   };
 
-  // 5. Print Detailed Output
   console.log('----------------------------------------------------');
-  console.log('📋 نتائج الفحص الهندسي للجاهزية:');
+  console.log('📋 النتائج (الفحص آلي ومحدود):');
   console.log('----------------------------------------------------');
 
-  let allPassed = true;
-  for (const [key, res] of Object.entries(results)) {
-    const icon = res.passed ? '✅' : '❌';
-    console.log(`${icon} [${key}]: ${res.message}`);
-    if (!res.passed) allPassed = false;
+  const icons: Record<AuditStatus, string> = { pass: '✅', review: '⚠️', info: 'ℹ️' };
+  for (const [key, result] of Object.entries(results)) {
+    console.log(`${icons[result.status]} [${key}]: ${result.message}`);
   }
 
   console.log('\n====================================================');
-  if (allPassed) {
-    console.log('🎉 مبروك! الموقع جاهز هندسياً وقانونياً لتقديم Google AdSense بنجاح.');
-  } else {
-    console.log('⚠️ توجد بعض الملاحظات التي تتطلب المعالجة قبل التقديم.');
-  }
+  console.log('هذا الفحص لا يصادق على جودة المحتوى ولا يضمن قبول الموقع في AdSense.');
+  console.log('راجع الصفحات على الموقع المنشور والسياسات في حساب AdSense، ثم اطلب المراجعة من صفحة Sites.');
   console.log('====================================================\n');
 }
 

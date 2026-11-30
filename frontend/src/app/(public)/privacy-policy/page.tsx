@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/privacy-policy`,
   },
   openGraph: {
-    title: 'سياسة الخصوصية | خمسة برمجة بالبلدي',
+    title: 'سياسة الخصوصية',
     description:
       'سياسة الخصوصية لمنصة خمسة برمجة بالبلدي: الالتزام بحماية بياناتك الشخصية، وسياسات ملفات تعريف الارتباط وإعلانات Google AdSense.',
     url: `${siteUrl}/privacy-policy`,
@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
           سياسة الخصوصية
         </h1>
         <p className="text-xs text-foreground-muted font-mono">
-          آخر تحديث: 2 نوفمبر 2026
+          آخر تحديث: 30 نوفمبر 2026
         </p>
       </header>
 
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
             <span>1. مقدمة والتزامنا بالخصوصية</span>
           </h2>
           <p>
-            أهلاً بك في منصة <strong>«خمسة برمجة بالبلدي»</strong> (Khamsa Programming). نحن نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية وفقاً لأعلى المعايير القانونية والتقنية. توضح هذه الوثيقة ماهية البيانات التي قد يتم جمعها أثناء تصفحك للموقع، وكيفية استخدامها، والخيارات المتاحة لك للتحكم بها، مع الالتزام التام بإرشادات الناشرين المعتمدة من Google.
+            توضح هذه السياسة البيانات التي قد تُعالج عند استخدام منصة <strong>«خمسة برمجة بالبلدي»</strong> (Khamsa Programming)، وأغراض استخدامها، والخيارات المتاحة لك. قد تتغير تفاصيل المعالجة عند تحديث خدمات الموقع أو مزوديه.
           </p>
         </section>
 
@@ -58,10 +58,10 @@ export default function PrivacyPolicyPage() {
           </h2>
           <ul className="space-y-2 list-disc list-inside pe-2">
             <li>
-              <strong>بيانات التصفح التقنية غير المحددة للهوية:</strong> مثل عنوان الـ IP المجهول (Anonymized IP)، نوع المتصفح، نظام التشغيل، والصفحات التي تمت زيارتها عبر أدوات التحليل لتحسين سرعة وأداء واستقرار المنصة.
+              <strong>بيانات الاستخدام والتصفح:</strong> قد تشمل عنوان IP، ومعلومات الجهاز والمتصفح، والصفحات المُشاهدة، ومعلومات ملفات تعريف الارتباط. قد تعالجها خدمات الاستضافة والتحليلات والإعلانات لأغراض تشغيل الموقع وقياس الاستخدام وعرض الإعلانات، وفق إعدادات تلك الخدمات.
             </li>
             <li>
-              <strong>بيانات التواصل الطوعية:</strong> الاسم والبريد الإلكتروني ومحتوى الرسالة عندما تقوم بمراسلتنا عبر نموذج التواصل أو الاشتراك في النشرة البريدية، ولا نشارك هذه البيانات مع أي جهة خارجية دون إذنك.
+              <strong>بيانات التواصل:</strong> الاسم والبريد الإلكتروني ورقم الهاتف الاختياري ومحتوى الرسالة التي ترسلها عبر نموذج التواصل. نستخدمها للرد ومتابعة الطلب، وقد تعالجها مزودات الخدمة التقنية اللازمة لتشغيل الموقع.
             </li>
           </ul>
         </section>
@@ -72,41 +72,20 @@ export default function PrivacyPolicyPage() {
             <span>3. ملفات تعريف الارتباط وإعلانات Google AdSense</span>
           </h2>
           <p>
-            قد يستخدم موقعنا وشركاؤنا من الأطراف الثالثة (مثل Google AdSense و Google Analytics) ملفات تعريف الارتباط (Cookies) لتقديم خدمات مخصصة وتحليل سلوك الزوار لتقديم محتوى تعليمي مفيد:
+            قد تستخدم المنصة وخدمات أطراف ثالثة، ومنها Google Analytics وGoogle AdSense، ملفات تعريف الارتباط أو تقنيات تخزين مشابهة لقياس الاستخدام وتشغيل الإعلانات وقياسها. وقد تستخدم Google معلومات من زياراتك الحالية أو السابقة لهذا الموقع أو مواقع أخرى لتقديم الإعلانات وفق إعداداتك.
           </p>
           <div className="space-y-3 text-xs sm:text-sm bg-secondary/50 p-5 rounded-2xl border border-border">
             <p className="flex items-start gap-2">
               <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-              <span>تستخدم Google كطرف ثالث موثوق ملفات تعريف الارتباط (مثل DoubleClick / DART) لعرض الإعلانات على موقعنا.</span>
+              <span>قد تستخدم Google ومورّدو الإعلانات ملفات تعريف ارتباط أو معرّفات مشابهة عند تحميل شفرات الإعلانات، حتى إذا لم يظهر إعلان في كل زيارة.</span>
             </p>
             <p className="flex items-start gap-2">
               <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
               <span>
-                يتيح استخدام ملف تعريف الارتباط DART لشركة Google وشركائها عرض الإعلانات للمستخدمين بناءً على زياراتهم لمنصتنا ومواقع أخرى على شبكة الإنترنت.
-              </span>
-            </p>
-            <p className="flex items-start gap-2">
-              <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-              <span>
-                يمكن للمستخدمين إلغاء الاشتراك في الإعلانات المخصصة في أي وقت عبر الانتقال مباشرة إلى{' '}
-                <a
-                  href="https://adssettings.google.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary font-bold hover:underline"
-                >
-                  صفحة إعدادات إعلانات Google (Google Ads Settings)
-                </a>
-                ، أو زيارة موقع{' '}
-                <a
-                  href="https://www.aboutads.info/choices/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary font-bold hover:underline"
-                >
-                  AboutAds.info Choices
-                </a>
-                .
+                يمكنك إدارة خيارات الإعلانات المخصصة من خلال{' '}
+                <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-primary font-bold hover:underline">إعدادات إعلانات Google</a>
+                {' '}أو خيارات{' '}
+                <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-primary font-bold hover:underline">AboutAds</a>.
               </span>
             </p>
             <p className="flex items-start gap-2">
@@ -130,25 +109,24 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-black text-foreground flex items-center gap-2">
             <Globe2 className="h-5 w-5 text-primary" />
-            <span>4. حقوق الخصوصية للمستخدمين (GDPR & CCPA)</span>
+            <span>4. إدارة البيانات والاختيارات</span>
           </h2>
           <p>
-            سواء كنت تتصفح موقعنا من مصر والمنطقة العربية، أو الاتحاد الأوروبي، أو أي دولة أخرى، نضمن لك الحق الكامل في:
+            يمكنك التواصل معنا لطلب معرفة البيانات التي أرسلتها إلينا أو تصحيحها أو حذفها، مع مراعاة التحقق من الطلب وما تفرضه القوانين المعمول بها. ويمكنك التحكم في ملفات الارتباط من إعدادات المتصفح؛ وقد يؤثر حظر بعضها في وظائف الموقع أو الخدمات الخارجية.
           </p>
           <ul className="space-y-1.5 list-disc list-inside pe-2 text-xs sm:text-sm">
-            <li>معرفة البيانات الشخصية التي يتم الاحتفاظ بها عنك وكيفية معالجتها.</li>
-            <li>طلب تصحيح أو حذف أي بيانات شخصية تواصلت بها معنا عبر المنصة فوراً.</li>
-            <li>إدارة موافقتك على ملفات تعريف الارتباط من خلال لافتة ملفات الارتباط (Cookie Consent).</li>
+            <li>إدارة تفضيلات الإعلانات من خلال إعدادات Google المرتبطة أعلاه.</li>
+            <li>الاطلاع على تفاصيل تقنيات Google عبر{' '}<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-primary font-bold hover:underline">سياسة Google للمواقع الشريكة</a>.</li>
           </ul>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-xl font-black text-foreground flex items-center gap-2">
             <FileText className="h-5 w-5 text-primary" />
-            <span>5. التواصل المباشر ومسؤول حماية البيانات</span>
+            <span>5. التواصل بشأن الخصوصية</span>
           </h2>
           <p>
-            لأي استفسار بخصوص سياسة الخصوصية أو لممارسة أي من حقوقك، يمكنك التواصل مباشرة مع إدارة المنصة ومسؤول البيانات ربيع شعبان عبر البريد الإلكتروني الرسمي:{' '}
+            لأي استفسار أو طلب متعلق ببيانات التواصل التي أرسلتها إلينا، راسل إدارة المنصة عبر البريد الإلكتروني:{' '}
             <a href="mailto:info@khamsaprogramming.com" className="text-primary font-bold font-mono hover:underline">
               info@khamsaprogramming.com
             </a>
