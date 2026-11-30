@@ -45,7 +45,7 @@ export const article19: StaticArticle = {
     'react-19-architecture-server-components-advanced-hooks'
   ],
   seo: {
-    title: 'إتقان CSS الحديث و Tailwind: الأنظمة التصميمية والـ Responsive UI',
+    title: 'دليل CSS الحديث وTailwind للواجهات المتجاوبة',
     description: 'دليل متقدم لـ CSS و Tailwind: Container Queries، ومحدد :has()، وهندسة أنظمة التصميم مع دعم RTL والوضع الداكن بأسلوب احترافي.',
     keywords: ['CSS', 'Tailwind CSS', 'Container Queries', 'Has Selector', 'Design Systems', 'RTL Design'],
     canonicalUrl: 'https://www.khamsaprogramming.com/articles/modern-css-mastery-tailwind-design-systems-responsive-ui',

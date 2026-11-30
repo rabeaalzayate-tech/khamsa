@@ -108,7 +108,12 @@ export default async function ArticlesPage() {
       </div>
 
       {/* Interactive Explorer with pre-rendered articles */}
-      <ArticlesExplorer initialArticles={mergedArticles} categories={CATEGORIES} />
+      <section aria-labelledby="articles-list-heading">
+        <h2 id="articles-list-heading" className="sr-only">
+          كل المقالات التعليمية
+        </h2>
+        <ArticlesExplorer initialArticles={mergedArticles} categories={CATEGORIES} />
+      </section>
     </div>
   );
 }

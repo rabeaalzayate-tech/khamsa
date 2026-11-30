@@ -105,9 +105,9 @@ export function DocsSidebar({
               <FolderTree className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-xs sm:text-sm font-black group-hover:text-primary transition-colors line-clamp-1">
+              <p className="text-xs sm:text-sm font-black group-hover:text-primary transition-colors line-clamp-1">
                 {curriculum.trackTitle}
-              </h3>
+              </p>
               <span className="text-[10px] text-foreground-muted block line-clamp-1">
                 {curriculum.trackSubtitle}
               </span>

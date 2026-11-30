@@ -19,7 +19,7 @@ import { getSiteUrl } from '@/lib/seo/site-url';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'آلة حاسبة علمية ومحول عملات بـ JavaScript',
+  title: 'آلة حاسبة ومحول عملات بـ JavaScript',
   description:
     'جرّب آلة حاسبة ومحول عملات بـ JavaScript، وتعرّف على أسبقية العمليات والدوال الرياضية.',
   alternates: {
