@@ -103,7 +103,7 @@ export default function ExpenseTrackerApp() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Form to add transaction */}
         <div className="bg-slate-950/60 border border-slate-800/80 p-6 rounded-2xl">
-          <h3 className="text-lg font-bold text-white mb-4">إضافة عملية مالية جديدة</h3>
+          <h2 className="text-lg font-bold text-white mb-4">إضافة عملية مالية جديدة</h2>
           <form onSubmit={handleAddTransaction} className="space-y-4">
             <div>
               <label className="block text-xs font-medium text-slate-400 mb-1">وصف العملية</label>
@@ -170,7 +170,7 @@ export default function ExpenseTrackerApp() {
         {/* Transaction History List */}
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-white">سجل العمليات المالية</h3>
+            <h2 className="text-lg font-bold text-white">سجل العمليات المالية</h2>
             <div className="flex gap-2 text-xs">
               <button
                 onClick={() => setFilterType('all')}

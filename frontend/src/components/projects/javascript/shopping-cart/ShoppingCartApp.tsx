@@ -94,7 +94,7 @@ export default function ShoppingCartApp() {
         {/* Products Catalog */}
         <div className="lg:col-span-2 space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-white mb-4">المنتجات المتاحة</h3>
+            <h2 className="text-xl font-bold text-white mb-4">المنتجات المتاحة</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {STORE_PRODUCTS.map(product => (
                 <div
@@ -105,7 +105,7 @@ export default function ShoppingCartApp() {
                     <span className="text-[10px] uppercase font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded">
                       {product.category}
                     </span>
-                    <h4 className="text-sm font-bold text-white mt-2 mb-1">{product.name}</h4>
+                    <h3 className="text-sm font-bold text-white mt-2 mb-1">{product.name}</h3>
                     <div className="text-lg font-black text-amber-400 mb-4">{formatCurrency(product.price)}</div>
                   </div>
                   <button
@@ -121,7 +121,7 @@ export default function ShoppingCartApp() {
 
           {/* Cart Items List */}
           <div className="border-t border-slate-800 pt-6">
-            <h3 className="text-xl font-bold text-white mb-4">عناصر السلة ({cart.length})</h3>
+            <h2 className="text-xl font-bold text-white mb-4">عناصر السلة ({cart.length})</h2>
             {cart.length === 0 ? (
               <div className="text-center py-8 text-slate-500 text-sm">السلة فارغة حالياً.</div>
             ) : (
@@ -174,7 +174,7 @@ export default function ShoppingCartApp() {
 
         {/* Order Summary & Coupon Checkout */}
         <div className="bg-slate-950/80 border border-slate-800 p-6 rounded-2xl space-y-6 h-fit">
-          <h3 className="text-lg font-bold text-white border-b border-slate-800 pb-3">ملخص الحساب</h3>
+          <h2 className="text-lg font-bold text-white border-b border-slate-800 pb-3">ملخص الحساب</h2>
 
           {/* Coupon Input */}
           <form onSubmit={applyCoupon} className="space-y-2">

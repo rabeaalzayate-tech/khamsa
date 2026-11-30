@@ -207,7 +207,7 @@ export default function WeatherApp() {
 
           {/* 5-Day Forecast */}
           <div className="border-t border-slate-800 pt-6">
-            <h3 className="text-sm font-semibold text-slate-400 mb-4">التوقعات للأيام القادمة</h3>
+            <h2 className="text-sm font-semibold text-slate-400 mb-4">التوقعات للأيام القادمة</h2>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               {weather.forecast.map((f, idx) => (
                 <div key={idx} className="bg-slate-950/80 border border-slate-800/80 p-3 rounded-xl text-center">

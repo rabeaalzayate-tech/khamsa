@@ -104,9 +104,9 @@ export function FrontendProgressOverview({
             </span>
           </div>
 
-          <h3 className="text-xl sm:text-2xl font-black text-foreground">
+          <h2 className="text-xl sm:text-2xl font-black text-foreground">
             لوحة إنجاز مسار مهندس الواجهات الأمامية
-          </h3>
+          </h2>
 
           <p className="text-xs sm:text-sm text-foreground-secondary leading-relaxed">
             كل مقالة مرجعية تقرأها أو مشروع عملي تنجزه يتم حفظه تلقائيًا لتستكمل مسارك من حيث توقفت بدون أي تشتت.

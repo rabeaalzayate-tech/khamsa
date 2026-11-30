@@ -36,7 +36,12 @@ export default async function VideosPage() {
       </div>
 
       {/* Server-rendered interactive videos explorer */}
-      <VideosExplorer initialVideos={videos} />
+      <section aria-labelledby="video-list-heading">
+        <h2 id="video-list-heading" className="sr-only">
+          كل الفيديوهات التعليمية
+        </h2>
+        <VideosExplorer initialVideos={videos} />
+      </section>
     </div>
   );
 }

@@ -162,7 +162,7 @@ export default function GithubFinderApp() {
               className="w-24 h-24 rounded-full border-2 border-amber-500/40 object-cover"
             />
             <div className="flex-1 text-center sm:text-right">
-              <h3 className="text-2xl font-bold text-white mb-1">{data.user.name}</h3>
+              <h2 className="text-2xl font-bold text-white mb-1">{data.user.name}</h2>
               <p className="text-amber-400 text-sm font-mono mb-2">@{data.user.login}</p>
               <p className="text-slate-400 text-sm mb-4 leading-relaxed">{data.user.bio}</p>
 
@@ -183,7 +183,7 @@ export default function GithubFinderApp() {
 
           {/* Repositories */}
           <div className="border-t border-slate-800 pt-6">
-            <h4 className="text-lg font-bold text-white mb-4">أبرز المستودعات البرمجية (Repositories)</h4>
+            <h3 className="text-lg font-bold text-white mb-4">أبرز المستودعات البرمجية (Repositories)</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {data.repos.map(repo => (
                 <div key={repo.id} className="bg-slate-950/60 border border-slate-800 p-4 rounded-xl flex flex-col justify-between">
