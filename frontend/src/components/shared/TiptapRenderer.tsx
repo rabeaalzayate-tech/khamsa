@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Copy,
   Check,
@@ -16,6 +17,25 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { slugifyHeading } from '@/lib/utils/slugify';
+
+const SITE_ORIGIN = 'https://www.khamsaprogramming.com';
+
+function supportsNextImageOptimization(src: string): boolean {
+  try {
+    const url = new URL(src, SITE_ORIGIN);
+    return (
+      url.origin === SITE_ORIGIN ||
+      url.hostname === 'media.khamsa.dev' ||
+      url.hostname.endsWith('.r2.dev') ||
+      url.hostname.endsWith('.r2.cloudflarestorage.com') ||
+      url.hostname === 'images.unsplash.com' ||
+      url.hostname === 'avatars.githubusercontent.com' ||
+      url.hostname.endsWith('.tiktokcdn.com')
+    );
+  } catch {
+    return false;
+  }
+}
 
 interface TiptapMark {
   type: string;
@@ -504,12 +524,24 @@ function renderTiptapNode(node: TiptapNode, key: React.Key): React.ReactNode {
 
       return (
         <figure key={key} className="my-8 space-y-2 text-center">
-          <img
-            src={src}
-            alt={alt}
-            className="w-full max-h-[500px] object-cover rounded-2xl border border-border shadow-card"
-            loading="lazy"
-          />
+          {supportsNextImageOptimization(src) ? (
+            <Image
+              src={src}
+              alt={alt}
+              width={1200}
+              height={675}
+              sizes="(max-width: 768px) 100vw, 900px"
+              quality={78}
+              className="w-full max-h-[500px] object-cover rounded-2xl border border-border shadow-card"
+            />
+          ) : (
+            <img
+              src={src}
+              alt={alt}
+              className="w-full max-h-[500px] object-cover rounded-2xl border border-border shadow-card"
+              loading="lazy"
+            />
+          )}
           {title && <figcaption className="text-xs text-foreground-muted">{title}</figcaption>}
         </figure>
       );
@@ -685,12 +717,24 @@ function renderInlineMarkdown(text: string, keyPrefix = 'inline'): React.ReactNo
       const src = match[3] || '';
       elements.push(
         <figure key={`${keyPrefix}-img-${elementIdx++}`} className="my-6 space-y-2 text-center">
-          <img
-            src={src}
-            alt={alt}
-            className="w-full max-h-[500px] object-cover rounded-2xl border border-border shadow-card"
-            loading="lazy"
-          />
+          {supportsNextImageOptimization(src) ? (
+            <Image
+              src={src}
+              alt={alt}
+              width={1200}
+              height={675}
+              sizes="(max-width: 768px) 100vw, 900px"
+              quality={78}
+              className="w-full max-h-[500px] object-cover rounded-2xl border border-border shadow-card"
+            />
+          ) : (
+            <img
+              src={src}
+              alt={alt}
+              className="w-full max-h-[500px] object-cover rounded-2xl border border-border shadow-card"
+              loading="lazy"
+            />
+          )}
           {alt && <figcaption className="text-xs text-foreground-muted">{alt}</figcaption>}
         </figure>
       );
