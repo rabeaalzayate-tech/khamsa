@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Home, BookOpen, Video, Info, Mail, Sparkles, Layers, Link2, Code2, GraduationCap } from 'lucide-react';
+import { Menu, X, Home, BookOpen, Video, Info, Mail, Sparkles, Layers, Link2, Code2, GraduationCap, ChevronDown, Compass } from 'lucide-react';
 import { Logo } from '../shared/Logo';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { Button } from '../ui/Button';
@@ -18,8 +18,12 @@ import { cn } from '@/lib/utils/cn';
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [documentationMenuOpen, setDocumentationMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+  const desktopDocumentationMenuRef = useRef<HTMLDivElement>(null);
+  const tabletDocumentationMenuRef = useRef<HTMLDivElement>(null);
+  const mobileDocumentationMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -28,7 +32,24 @@ export function Header() {
   // Close sidebar automatically on navigation
   useEffect(() => {
     setMobileMenuOpen(false);
+    setDocumentationMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target as Node;
+      const isInsideMenu =
+        desktopDocumentationMenuRef.current?.contains(target) ||
+        tabletDocumentationMenuRef.current?.contains(target) ||
+        mobileDocumentationMenuRef.current?.contains(target);
+      if (!isInsideMenu) {
+        setDocumentationMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => document.removeEventListener('mousedown', handlePointerDown);
+  }, []);
 
   // Lock body scroll when mobile sidebar is open
   useEffect(() => {
@@ -47,6 +68,7 @@ export function Header() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        setDocumentationMenuOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -56,13 +78,66 @@ export function Header() {
   const navLinks = [
     { label: 'الرئيسية', href: '/', icon: Home },
     { label: 'الأكاديمية', href: '/academy', icon: GraduationCap },
-    { label: 'الفرونت إند', href: '/frontend', icon: Code2 },
     { label: 'المقالات', href: '/articles', icon: BookOpen },
     { label: 'الفيديوهات', href: '/videos', icon: Video },
     { label: 'دليل الروابط', href: '/links', icon: Link2 },
     { label: 'عن المنصة', href: '/about', icon: Info },
     { label: 'تواصل معنا', href: '/contact', icon: Mail },
   ];
+
+  const documentationLinks = [
+    { label: 'مركز التوثيق', href: '/frontend', group: 'ابدأ من هنا', icon: BookOpen },
+    { label: 'توثيق HTML', href: '/frontend/html', group: 'التوثيق', icon: Code2 },
+    { label: 'توثيق CSS', href: '/frontend/css', group: 'التوثيق', icon: Code2 },
+    { label: 'توثيق JavaScript', href: '/frontend/javascript', group: 'التوثيق', icon: Code2 },
+    { label: 'توثيق React', href: '/frontend/react', group: 'التوثيق', icon: Code2 },
+    { label: 'توثيق Bootstrap', href: '/frontend/bootstrap', group: 'التوثيق', icon: Code2 },
+    { label: 'توثيق Tailwind CSS', href: '/frontend/tailwind', group: 'التوثيق', icon: Code2 },
+    { label: 'توثيق MUI', href: '/frontend/mui', group: 'التوثيق', icon: Code2 },
+    { label: 'توثيق npm', href: '/frontend/npm', group: 'التوثيق', icon: Code2 },
+    { label: 'توثيق Yarn', href: '/frontend/yarn', group: 'التوثيق', icon: Code2 },
+    { label: 'توثيق Git', href: '/frontend/git', group: 'التوثيق', icon: Code2 },
+    { label: 'توثيق GitHub', href: '/frontend/github', group: 'التوثيق', icon: Code2 },
+    { label: 'خارطة طريق Frontend', href: '/frontend/roadmap', group: 'Roadmaps', icon: Compass },
+    { label: 'ما قبل تعلم البرمجة', href: '/programming/roadmap/pre-programming', group: 'Roadmaps', icon: Compass },
+  ];
+
+  const isDocumentationActive = pathname.startsWith('/frontend') || pathname.startsWith('/programming/roadmap');
+
+  const renderDocumentationLinks = (onNavigate?: () => void) => {
+    let previousGroup = '';
+
+    return documentationLinks.map(link => {
+      const Icon = link.icon;
+      const showGroup = previousGroup !== link.group;
+      previousGroup = link.group;
+
+      return (
+        <React.Fragment key={link.href}>
+          {showGroup && (
+            <p className="px-3 pt-3 pb-1 text-[10px] font-black tracking-wide text-foreground-muted">
+              {link.group}
+            </p>
+          )}
+          <Link
+            href={link.href}
+            onClick={onNavigate}
+            role="menuitem"
+            aria-current={pathname === link.href ? 'page' : undefined}
+            className={cn(
+              'flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-bold transition-colors',
+              pathname === link.href
+                ? 'bg-primary/10 text-primary'
+                : 'text-foreground-secondary hover:bg-surface-hover hover:text-foreground',
+            )}
+          >
+            <Icon className="h-3.5 w-3.5 shrink-0" />
+            <span>{link.label}</span>
+          </Link>
+        </React.Fragment>
+      );
+    });
+  };
 
   const quickCategories = [
     'JavaScript',
@@ -81,6 +156,34 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1.5 p-1.5 rounded-2xl bg-surface/90 border border-border/90 shadow-sm backdrop-blur-md">
+            <div className="relative" ref={desktopDocumentationMenuRef}>
+              <button
+                type="button"
+                onClick={() => setDocumentationMenuOpen(open => !open)}
+                aria-haspopup="menu"
+                aria-expanded={documentationMenuOpen}
+                aria-controls="desktop-documentation-menu"
+                className={cn(
+                  'relative px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-fast flex items-center gap-1.5',
+                  isDocumentationActive || documentationMenuOpen
+                    ? 'bg-primary text-primary-foreground shadow-sm font-black'
+                    : 'text-foreground-secondary hover:text-foreground hover:bg-surface-hover',
+                )}
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>توثيق</span>
+                <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', documentationMenuOpen && 'rotate-180')} />
+              </button>
+              {documentationMenuOpen && (
+                <div
+                  id="desktop-documentation-menu"
+                  role="menu"
+                  className="absolute right-0 top-full z-50 mt-3 w-64 max-h-[min(72vh,34rem)] overflow-y-auto rounded-2xl border border-border bg-card/95 p-2 shadow-2xl backdrop-blur-xl"
+                >
+                  {renderDocumentationLinks(() => setDocumentationMenuOpen(false))}
+                </div>
+              )}
+            </div>
             {navLinks.map(link => {
               const isActive =
                 link.href === '/'
@@ -120,17 +223,34 @@ export function Header() {
 
           {/* Tablet Navigation fallback (md to lg) */}
           <div className="hidden md:flex lg:hidden items-center gap-2">
-            <Link
-              href="/frontend"
-              className={cn(
-                'px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors',
-                pathname.startsWith('/frontend')
-                  ? 'bg-primary text-primary-foreground border-primary'
-                  : 'bg-surface text-foreground border-border hover:border-primary/40'
+            <div className="relative" ref={tabletDocumentationMenuRef}>
+              <button
+                type="button"
+                onClick={() => setDocumentationMenuOpen(open => !open)}
+                aria-haspopup="menu"
+                aria-expanded={documentationMenuOpen}
+                aria-controls="tablet-documentation-menu"
+                className={cn(
+                  'inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors',
+                  isDocumentationActive || documentationMenuOpen
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border bg-surface text-foreground hover:border-primary/40',
+                )}
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                توثيق
+                <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', documentationMenuOpen && 'rotate-180')} />
+              </button>
+              {documentationMenuOpen && (
+                <div
+                  id="tablet-documentation-menu"
+                  role="menu"
+                  className="absolute right-0 top-full z-50 mt-3 w-64 max-h-[min(72vh,34rem)] overflow-y-auto rounded-2xl border border-border bg-card/95 p-2 shadow-2xl backdrop-blur-xl"
+                >
+                  {renderDocumentationLinks(() => setDocumentationMenuOpen(false))}
+                </div>
               )}
-            >
-              قسم الفرونت إند
-            </Link>
+            </div>
             <ThemeToggle variant="compact" />
             <button
               type="button"
@@ -228,6 +348,36 @@ export function Header() {
                     </Link>
                   );
                 })}
+
+                <div className="pt-1" ref={mobileDocumentationMenuRef}>
+                  <button
+                    type="button"
+                    onClick={() => setDocumentationMenuOpen(open => !open)}
+                    aria-haspopup="menu"
+                    aria-expanded={documentationMenuOpen}
+                    aria-controls="mobile-documentation-menu"
+                    className={cn(
+                      'flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-sm font-bold transition-all duration-200',
+                      isDocumentationActive || documentationMenuOpen
+                        ? 'border border-primary/25 bg-primary/10 text-primary'
+                        : 'text-foreground-secondary hover:bg-surface-hover hover:text-foreground',
+                    )}
+                  >
+                    <span className="flex items-center gap-3">
+                      <BookOpen className="h-4 w-4" />
+                      <span>توثيق</span>
+                    </span>
+                    <ChevronDown className={cn('h-4 w-4 transition-transform', documentationMenuOpen && 'rotate-180')} />
+                  </button>
+                  {documentationMenuOpen && (
+                    <div id="mobile-documentation-menu" role="menu" className="mt-1 rounded-xl border border-border/70 bg-surface/60 p-2">
+                      {renderDocumentationLinks(() => {
+                        setDocumentationMenuOpen(false);
+                        setMobileMenuOpen(false);
+                      })}
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Quick Categories Section */}
