@@ -127,7 +127,7 @@ export function Header() {
             className={cn(
               'flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-bold transition-colors',
               pathname === link.href
-                ? 'bg-primary/10 text-primary'
+                ? 'bg-accent text-accent-foreground'
                 : 'text-foreground-secondary hover:bg-surface-hover hover:text-foreground',
             )}
           >
@@ -156,56 +156,59 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1.5 p-1.5 rounded-2xl bg-surface/90 border border-border/90 shadow-sm backdrop-blur-md">
-            <div className="relative" ref={desktopDocumentationMenuRef}>
-              <button
-                type="button"
-                onClick={() => setDocumentationMenuOpen(open => !open)}
-                aria-haspopup="menu"
-                aria-expanded={documentationMenuOpen}
-                aria-controls="desktop-documentation-menu"
-                className={cn(
-                  'relative px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-fast flex items-center gap-1.5',
-                  isDocumentationActive || documentationMenuOpen
-                    ? 'bg-primary text-primary-foreground shadow-sm font-black'
-                    : 'text-foreground-secondary hover:text-foreground hover:bg-surface-hover',
-                )}
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                <span>توثيق</span>
-                <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', documentationMenuOpen && 'rotate-180')} />
-              </button>
-              {documentationMenuOpen && (
-                <div
-                  id="desktop-documentation-menu"
-                  role="menu"
-                  className="absolute right-0 top-full z-50 mt-3 w-64 max-h-[min(72vh,34rem)] overflow-y-auto rounded-2xl border border-border bg-card/95 p-2 shadow-2xl backdrop-blur-xl"
-                >
-                  {renderDocumentationLinks(() => setDocumentationMenuOpen(false))}
-                </div>
-              )}
-            </div>
-            {navLinks.map(link => {
+            {navLinks.map((link, index) => {
               const isActive =
                 link.href === '/'
                   ? pathname === '/'
                   : pathname.startsWith(link.href);
 
               return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    'relative px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-fast flex items-center gap-1.5',
-                    isActive
-                      ? 'bg-primary text-primary-foreground shadow-sm font-black'
-                      : 'text-foreground-secondary hover:text-foreground hover:bg-surface-hover',
+                <React.Fragment key={link.href}>
+                  {index === 2 && (
+                    <div className="relative" ref={desktopDocumentationMenuRef}>
+                      <button
+                        type="button"
+                        onClick={() => setDocumentationMenuOpen(open => !open)}
+                        aria-haspopup="menu"
+                        aria-expanded={documentationMenuOpen}
+                        aria-controls="desktop-documentation-menu"
+                        className={cn(
+                          'relative px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-fast flex items-center gap-1.5',
+                          isDocumentationActive || documentationMenuOpen
+                            ? 'bg-primary text-primary-foreground shadow-sm font-black'
+                            : 'text-foreground-secondary hover:text-foreground hover:bg-surface-hover',
+                        )}
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        <span>توثيق</span>
+                        <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', documentationMenuOpen && 'rotate-180')} />
+                      </button>
+                      {documentationMenuOpen && (
+                        <div
+                          id="desktop-documentation-menu"
+                          role="menu"
+                          className="absolute right-0 top-full z-50 mt-3 w-64 max-h-[min(72vh,34rem)] overflow-y-auto rounded-2xl border border-border bg-surface-elevated p-2 text-foreground shadow-2xl"
+                        >
+                          {renderDocumentationLinks(() => setDocumentationMenuOpen(false))}
+                        </div>
+                      )}
+                    </div>
                   )}
-                >
-                  <span>{link.label}</span>
-                  {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary-foreground inline-block shrink-0" />
-                  )}
-                </Link>
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      'relative px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-fast flex items-center gap-1.5',
+                      isActive
+                        ? 'bg-primary text-primary-foreground shadow-sm font-black'
+                        : 'text-foreground-secondary hover:text-foreground hover:bg-surface-hover',
+                    )}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary-foreground inline-block shrink-0" />
+                    )}
+                  </Link>
+                </React.Fragment>
               );
             })}
           </nav>
@@ -245,7 +248,7 @@ export function Header() {
                 <div
                   id="tablet-documentation-menu"
                   role="menu"
-                  className="absolute right-0 top-full z-50 mt-3 w-64 max-h-[min(72vh,34rem)] overflow-y-auto rounded-2xl border border-border bg-card/95 p-2 shadow-2xl backdrop-blur-xl"
+                  className="absolute right-0 top-full z-50 mt-3 w-64 max-h-[min(72vh,34rem)] overflow-y-auto rounded-2xl border border-border bg-surface-elevated p-2 text-foreground shadow-2xl"
                 >
                   {renderDocumentationLinks(() => setDocumentationMenuOpen(false))}
                 </div>
@@ -370,7 +373,7 @@ export function Header() {
                     <ChevronDown className={cn('h-4 w-4 transition-transform', documentationMenuOpen && 'rotate-180')} />
                   </button>
                   {documentationMenuOpen && (
-                    <div id="mobile-documentation-menu" role="menu" className="mt-1 rounded-xl border border-border/70 bg-surface/60 p-2">
+                    <div id="mobile-documentation-menu" role="menu" className="mt-1 rounded-xl border border-border bg-surface-elevated p-2 text-foreground">
                       {renderDocumentationLinks(() => {
                         setDocumentationMenuOpen(false);
                         setMobileMenuOpen(false);
