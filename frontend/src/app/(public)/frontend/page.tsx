@@ -544,6 +544,28 @@ export default function FrontendHubPage() {
         </div>
       </section>
 
+      <section className="rounded-3xl border border-amber-500/30 bg-gradient-to-l from-amber-500/10 via-card to-card p-6 sm:p-8 shadow-card">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="space-y-2 max-w-3xl">
+            <span className="text-xs font-mono font-black text-amber-400">مرحلة -1 • قبل أول كود</span>
+            <h2 className="text-xl sm:text-2xl font-black text-foreground">
+              ما قبل تعلم البرمجة | أساسيات تعليم البرمجة
+            </h2>
+            <p className="text-sm text-foreground-secondary leading-relaxed">
+              تعلّم الاستعداد الحقيقي، والتفكير الحاسوبي، والخوارزميات، وشبه الكود قبل الانتقال إلى لغة البرمجة.
+            </p>
+          </div>
+          <Link
+            href="/programming/roadmap/pre-programming"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 font-bold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>ابدأ الخريطة والسلسلة</span>
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
       {/* 5. STAGE 00: Pre-Frontend Foundations (Web Fundamentals + Developer Tooling) */}
       <section id="stage-00" className="space-y-6 pt-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border/80 pb-4">

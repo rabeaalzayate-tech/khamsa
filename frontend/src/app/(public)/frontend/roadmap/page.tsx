@@ -48,6 +48,22 @@ export default function FrontendRoadmapPage() {
         ]}
       />
 
+      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5">
+        <div className="space-y-1">
+          <p className="text-xs font-mono font-bold text-amber-400">قبل المحطة 00</p>
+          <h2 className="text-lg font-black text-foreground">ابدأ بخريطة ما قبل تعلم البرمجة</h2>
+          <p className="text-sm text-foreground-secondary">أساسيات التفكير وحل المشكلات قبل تجهيز بيئة الويب وكتابة الكود.</p>
+        </div>
+        <Link
+          href="/programming/roadmap/pre-programming"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-amber-500/40 px-4 py-3 font-bold text-amber-300 transition-colors hover:bg-amber-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50"
+        >
+          <Compass className="h-4 w-4" />
+          <span>استكشف المسار التمهيدي</span>
+          <ArrowLeft className="h-4 w-4" />
+        </Link>
+      </section>
+
       {/* Hero Header Section */}
       <section className="relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-b from-card via-surface to-background p-6 sm:p-10 shadow-card">
         {/* Glow Effects */}

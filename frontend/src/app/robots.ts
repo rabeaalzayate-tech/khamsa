@@ -13,6 +13,7 @@ export default function robots(): MetadataRoute.Robots {
           '/about',
           '/frontend',
           '/frontend/*',
+          '/programming/*',
           '/articles',
           '/articles/*',
           '/videos',

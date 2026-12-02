@@ -33,6 +33,7 @@ export function getStaticSitemapEntries(siteUrl: string): SitemapEntry[] {
     { path: '/', changeFrequency: 'daily', priority: 1.0 },
     { path: '/frontend', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/frontend/roadmap', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/programming/roadmap/pre-programming', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/frontend/html', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/frontend/css', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/frontend/javascript', changeFrequency: 'weekly', priority: 0.9 },
@@ -66,7 +67,7 @@ export function getStaticSitemapEntries(siteUrl: string): SitemapEntry[] {
 
 /**
  * 2. Static Educational Articles
- * Maps all 20 static SSG articles.
+ * Maps all static SSG articles.
  */
 export function getStaticArticleSitemapEntries(siteUrl: string): SitemapEntry[] {
   return STATIC_ARTICLES.map(article => ({
