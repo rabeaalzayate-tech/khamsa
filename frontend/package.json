@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "eslint .",
+    "sync:academy": "node scripts/sync-project-2050-articles.mjs",
     "adsense:audit": "npx tsx scripts/adsense-audit.ts"
   },
   "dependencies": {

@@ -1,6 +1,7 @@
 import { StaticArticle } from './types';
 import { article00 } from './articles/00-learn-programming-from-scratch';
 import { preProgrammingArticles } from './articles/pre-programming-series';
+import { project2050Level00Articles } from './articles/project-2050-level-00';
 import { articleHTML01 } from './articles/00b-html-tutorial-for-beginners';
 import { articleCSS01 } from './articles/00c-css-tutorial-for-beginners';
 import { articleJS01 } from './articles/00d-javascript-tutorial-for-beginners';
@@ -94,6 +95,7 @@ export * from './types';
 export const STATIC_ARTICLES: StaticArticle[] = [
   article00,
   ...preProgrammingArticles,
+  ...project2050Level00Articles,
   articleHTML01,
   articleCSS01,
   articleJS01,

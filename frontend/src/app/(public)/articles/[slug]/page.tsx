@@ -345,7 +345,7 @@ export default async function ArticleDetailsPage({ params }: ArticlePageProps) {
 
   const breadcrumbItems = curriculum
     ? [
-        { label: 'قسم الفرونت إند', href: '/frontend' },
+        ...(curriculum.track === 'academy' ? [{ label: 'الأكاديمية', href: '/academy' }] : [{ label: 'قسم الفرونت إند', href: '/frontend' }]),
         { label: curriculum.trackTitle, href: curriculum.trackHubUrl },
         { label: currentTitle },
       ]

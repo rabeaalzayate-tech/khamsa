@@ -33,7 +33,7 @@ export interface CurriculumPhaseGroup {
 }
 
 export interface CurriculumContext {
-  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'mui' | 'npm' | 'yarn' | 'git' | 'github' | 'frontend' | 'general';
+  track: 'javascript' | 'react' | 'html' | 'css' | 'bootstrap' | 'tailwind' | 'mui' | 'npm' | 'yarn' | 'git' | 'github' | 'frontend' | 'academy' | 'general';
   trackTitle: string;
   trackSubtitle: string;
   trackHubUrl: string;
@@ -67,6 +67,23 @@ interface CuratedTrackDefinition {
 }
 
 const CURATED_TRACKS: CuratedTrackDefinition[] = [
+  {
+    id: 'academy_level_00',
+    trackTitle: 'الأكاديمية: افهم العالم الرقمي',
+    trackSubtitle: '8 دروس تأسيسية لفهم التقنية والكمبيوتر والبيانات قبل التعمق في البرمجة',
+    trackHubUrl: '/academy/levels/digital-awareness',
+    storageKey: 'khamsa_academy_level_00_progress',
+    slugs: [
+      'what-is-technology-digital-world',
+      'how-technology-works',
+      'computer-vs-human',
+      'hardware-vs-software',
+      'inside-your-computer-cpu-ram-storage',
+      'what-is-operating-system',
+      'files-folders-file-systems',
+      'how-computers-understand-information',
+    ],
+  },
   {
     id: 'fundamentals',
     trackTitle: 'مسار أساسيات الويب والبرمجة',
@@ -722,7 +739,7 @@ export function getCurriculumContextBySlug(slug: string): CurriculumContext | nu
       ];
 
       return {
-        track: 'frontend',
+        track: matchedTrack.id === 'academy_level_00' ? 'academy' : 'frontend',
         trackTitle: matchedTrack.trackTitle,
         trackSubtitle: matchedTrack.trackSubtitle,
         trackHubUrl: matchedTrack.trackHubUrl,
