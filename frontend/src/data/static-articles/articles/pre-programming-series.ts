@@ -7,7 +7,6 @@ const SERIES_TAGS = [
   'التفكير الحاسوبي',
 ];
 
-const SERIES_COVER = '/images/articles/pre-programming-foundations.svg';
 
 export const preProgrammingArticles: StaticArticle[] = [
   {
@@ -31,7 +30,7 @@ export const preProgrammingArticles: StaticArticle[] = [
     publishedAt: '2026-12-02T09:00:00.000Z',
     updatedAt: '2026-12-02T09:00:00.000Z',
     readTimeMinutes: 5,
-    coverImage: SERIES_COVER,
+    coverImage: '/images/articles/pre-programming-readiness.svg',
     coverAlt: 'أساسيات الاستعداد لتعلم البرمجة قبل كتابة أول كود',
     isFeatured: true,
     tableOfContents: [
@@ -139,7 +138,7 @@ export const preProgrammingArticles: StaticArticle[] = [
     publishedAt: '2026-12-02T10:00:00.000Z',
     updatedAt: '2026-12-02T10:00:00.000Z',
     readTimeMinutes: 6,
-    coverImage: SERIES_COVER,
+    coverImage: '/images/articles/pre-programming-thinking.svg',
     coverAlt: 'خطوات التفكير الحاسوبي لتقسيم المشكلة قبل كتابة البرنامج',
     tableOfContents: [
       { id: 'what-is-computational-thinking', title: 'يعني إيه تفكير حاسوبي؟', level: 2 },
@@ -262,7 +261,7 @@ export const preProgrammingArticles: StaticArticle[] = [
     publishedAt: '2026-12-02T11:00:00.000Z',
     updatedAt: '2026-12-02T11:00:00.000Z',
     readTimeMinutes: 5,
-    coverImage: SERIES_COVER,
+    coverImage: '/images/articles/pre-programming-algorithms.svg',
     coverAlt: 'ترتيب خطوات الخوارزمية من المدخلات إلى النتيجة',
     tableOfContents: [
       { id: 'algorithm-definition', title: 'ما الخوارزمية؟', level: 2 },
@@ -379,7 +378,7 @@ export const preProgrammingArticles: StaticArticle[] = [
     publishedAt: '2026-12-02T12:00:00.000Z',
     updatedAt: '2026-12-02T12:00:00.000Z',
     readTimeMinutes: 6,
-    coverImage: SERIES_COVER,
+    coverImage: '/images/articles/pre-programming-pseudocode.svg',
     coverAlt: 'مخطط انسيابي وشبه كود لتصميم الحل قبل كتابة البرنامج',
     tableOfContents: [
       { id: 'why-represent-solution', title: 'لماذا نمثل الحل قبل كتابة الكود؟', level: 2 },
