@@ -105,7 +105,7 @@
       "primaryKeywordCandidate": "كيف يخزن الكمبيوتر البيانات",
       "keywordResearchStatus": "initial-candidate",
       "previousArticle": "files-folders-file-systems",
-      "nextArticle": "what-is-computer-science"
+      "nextArticle": null
     },
     {
       "articleNumber": 9,
@@ -117,7 +117,7 @@
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "how-computers-understand-information",
+      "previousArticle": null,
       "nextArticle": "what-is-programming"
     },
     {
@@ -222,123 +222,123 @@
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
       "previousArticle": "abstraction-in-computer-science",
-      "nextArticle": "how-programmers-think"
+      "nextArticle": null
     },
     {
       "articleNumber": 18,
       "levelNumber": 2,
       "levelId": "computational-thinking",
-      "title": "كيف يفكر المبرمج؟ وما الذي يميز طريقة تفكيره؟",
-      "slug": "how-programmers-think",
+      "title": "كيف تنقل طريقة التفكير الحاسوبي إلى مشكلة جديدة؟",
+      "slug": "transfer-computational-thinking",
       "status": "planned",
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "data-vs-information",
-      "nextArticle": "problem-solving-fundamentals"
+      "previousArticle": null,
+      "nextArticle": "scope-constraints-success-criteria"
     },
     {
       "articleNumber": 19,
       "levelNumber": 2,
       "levelId": "computational-thinking",
-      "title": "أساسيات حل المشكلات Problem Solving للمبتدئين",
-      "slug": "problem-solving-fundamentals",
+      "title": "كيف تحدد نطاق المشكلة والقيود ومعيار نجاح الحل؟",
+      "slug": "scope-constraints-success-criteria",
       "status": "planned",
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "how-programmers-think",
-      "nextArticle": "problem-decomposition"
+      "previousArticle": "transfer-computational-thinking",
+      "nextArticle": "decomposition-and-dependencies"
     },
     {
       "articleNumber": 20,
       "levelNumber": 2,
       "levelId": "computational-thinking",
-      "title": "كيف نقسم المشكلة الكبيرة إلى مشكلات صغيرة؟",
-      "slug": "problem-decomposition",
+      "title": "كيف ترتب المهام الصغيرة بحسب اعتمادها على بعضها؟",
+      "slug": "decomposition-and-dependencies",
       "status": "planned",
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "problem-solving-fundamentals",
-      "nextArticle": "pattern-recognition"
+      "previousArticle": "scope-constraints-success-criteria",
+      "nextArticle": "pattern-generalization-testing"
     },
     {
       "articleNumber": 21,
       "levelNumber": 2,
       "levelId": "computational-thinking",
-      "title": "ما هو Pattern Recognition؟ وكيف نكتشف الأنماط؟",
-      "slug": "pattern-recognition",
+      "title": "كيف تكتشف الأنماط وتتأكد أنها تنطبق على حالات جديدة؟",
+      "slug": "pattern-generalization-testing",
       "status": "planned",
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "problem-decomposition",
-      "nextArticle": "logical-thinking-for-beginners"
+      "previousArticle": "decomposition-and-dependencies",
+      "nextArticle": "boolean-logic-truth-tables"
     },
     {
       "articleNumber": 22,
       "levelNumber": 2,
       "levelId": "computational-thinking",
-      "title": "كيف تطور التفكير المنطقي Logical Thinking؟",
-      "slug": "logical-thinking-for-beginners",
+      "title": "ما المنطق البولياني؟ وكيف تمثل الشروط بجدول حقيقة؟",
+      "slug": "boolean-logic-truth-tables",
       "status": "planned",
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "pattern-recognition",
-      "nextArticle": "input-process-output"
+      "previousArticle": "pattern-generalization-testing",
+      "nextArticle": "data-flow-input-process-output"
     },
     {
       "articleNumber": 23,
       "levelNumber": 2,
       "levelId": "computational-thinking",
-      "title": "ما معنى Input وProcess وOutput؟ وكيف تعمل معًا؟",
-      "slug": "input-process-output",
+      "title": "كيف تتبع تدفق البيانات بين مدخلات الحل ومخرجاته؟",
+      "slug": "data-flow-input-process-output",
       "status": "planned",
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "logical-thinking-for-beginners",
-      "nextArticle": "algorithms-in-real-life"
+      "previousArticle": "boolean-logic-truth-tables",
+      "nextArticle": "trace-algorithms-edge-cases"
     },
     {
       "articleNumber": 24,
       "levelNumber": 2,
       "levelId": "computational-thinking",
-      "title": "الخوارزميات في الحياة اليومية: كيف نحول المهام إلى خطوات؟",
-      "slug": "algorithms-in-real-life",
+      "title": "كيف تتبع الخوارزمية وتختبر الحالات الحدّية؟",
+      "slug": "trace-algorithms-edge-cases",
       "status": "planned",
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "input-process-output",
-      "nextArticle": "flowcharts-for-beginners"
+      "previousArticle": "data-flow-input-process-output",
+      "nextArticle": "flowcharts-branches-validation"
     },
     {
       "articleNumber": 25,
       "levelNumber": 2,
       "levelId": "computational-thinking",
-      "title": "ما هي Flowcharts؟ وكيف نرسم مخططًا لحل المشكلات؟",
-      "slug": "flowcharts-for-beginners",
+      "title": "كيف ترسم مخططًا انسيابيًا لفروع متعددة وتحقق المدخلات؟",
+      "slug": "flowcharts-branches-validation",
       "status": "planned",
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "algorithms-in-real-life",
-      "nextArticle": "pseudocode-for-beginners"
+      "previousArticle": "trace-algorithms-edge-cases",
+      "nextArticle": "structured-pseudocode-conditions-loops"
     },
     {
       "articleNumber": 26,
       "levelNumber": 2,
       "levelId": "computational-thinking",
-      "title": "ما هو Pseudocode؟ وكيف نكتب خطوات الحل دون لغة برمجة؟",
-      "slug": "pseudocode-for-beginners",
+      "title": "كيف تكتب شبه كود واضحًا للشروط والتكرار؟",
+      "slug": "structured-pseudocode-conditions-loops",
       "status": "planned",
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "flowcharts-for-beginners",
+      "previousArticle": "flowcharts-branches-validation",
       "nextArticle": "conditions-and-decision-making"
     },
     {
@@ -351,7 +351,7 @@
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "pseudocode-for-beginners",
+      "previousArticle": "structured-pseudocode-conditions-loops",
       "nextArticle": "loops-as-a-concept"
     },
     {
@@ -378,7 +378,7 @@
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
       "previousArticle": "loops-as-a-concept",
-      "nextArticle": "what-is-the-internet"
+      "nextArticle": null
     },
     {
       "articleNumber": 30,
@@ -390,7 +390,7 @@
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "breaking-complex-problems",
+      "previousArticle": null,
       "nextArticle": "internet-vs-world-wide-web"
     },
     {
@@ -534,7 +534,7 @@
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
       "previousArticle": "what-is-an-api",
-      "nextArticle": "developer-vs-programmer-vs-software-engineer"
+      "nextArticle": null
     },
     {
       "articleNumber": 42,
@@ -546,7 +546,7 @@
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "what-is-a-database",
+      "previousArticle": null,
       "nextArticle": "what-is-an-ide"
     },
     {
@@ -664,7 +664,7 @@
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
       "previousArticle": "debugging-for-beginners",
-      "nextArticle": "what-is-artificial-intelligence"
+      "nextArticle": null
     },
     {
       "articleNumber": 52,
@@ -676,7 +676,7 @@
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "search-like-a-developer",
+      "previousArticle": null,
       "nextArticle": "ai-vs-machine-learning-vs-deep-learning"
     },
     {
@@ -807,7 +807,7 @@
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
       "previousArticle": "using-ai-without-dependence",
-      "nextArticle": "how-to-learn-programming"
+      "nextArticle": null
     },
     {
       "articleNumber": 63,
@@ -819,7 +819,7 @@
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "future-of-software-engineering",
+      "previousArticle": null,
       "nextArticle": "learning-how-to-learn"
     },
     {
@@ -937,7 +937,7 @@
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
       "previousArticle": "self-learning-vs-courses",
-      "nextArticle": "what-is-software-engineering"
+      "nextArticle": null
     },
     {
       "articleNumber": 73,
@@ -949,7 +949,7 @@
       "searchIntent": null,
       "primaryKeywordCandidate": null,
       "keywordResearchStatus": "not-started",
-      "previousArticle": "building-a-learning-routine",
+      "previousArticle": null,
       "nextArticle": "frontend-development-explained"
     },
     {

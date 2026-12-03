@@ -86,7 +86,12 @@ export const preProgrammingArticles: StaticArticle[] = [
 
 اكتب على ورقة خطوات «إرسال ملف لصديق» من فتح المجلد إلى التأكد أن الملف وصل. اجعل كل خطوة واضحة لشخص لا يرى شاشتك. لو احتجت إلى جملة مثل «اعمل المطلوب»، فهي عامة أكثر من اللازم؛ اكتب الفعل المحدد.
 
-**الخطوة التالية:** [التفكير الحاسوبي وحل المشكلات قبل كتابة الكود](/articles/computational-thinking-for-programming-beginners). وبعد إنهاء المسار، ارجع إلى [دليل تعلم البرمجة من الصفر واختيار المسار](/articles/learn-programming-from-scratch).`,
+**الخطوة التالية:** [التفكير الحاسوبي وحل المشكلات قبل كتابة الكود](/articles/computational-thinking-for-programming-beginners). وبعد إنهاء المسار، ارجع إلى [دليل تعلم البرمجة من الصفر واختيار المسار](/articles/learn-programming-from-scratch).
+
+## مصادر ومراجع إضافية
+
+- [CS50 بجامعة هارفارد: الأسئلة الشائعة والمتطلبات السابقة](https://cs50.harvard.edu/college/2026/fall/faqs/) — يوضح أن هذا المقرر التمهيدي مصمم لمن لديهم خبرة سابقة ومن لا يملكونها؛ وهو مثال على أن الخبرة السابقة ليست شرطًا عامًا للبدء، مع اختلاف متطلبات كل دورة.
+- [CS50x: وصف المقرر وأهدافه](https://cs50.harvard.edu/x/2026/) — يعرض موضوعات التفكير الحاسوبي وحل المشكلات والخوارزميات للمبتدئين.`,
     faq: [
       {
         question: 'هل أحتاج إلى جهاز كمبيوتر قبل تعلم البرمجة؟',
@@ -209,7 +214,12 @@ export const preProgrammingArticles: StaticArticle[] = [
 
 التفكير الحاسوبي عادة تتحسن بتكرارها. خذ مسألة يومية، اكتب بياناتها وخطواتها، ثم اسأل ما الحالات التي قد تغيّر القرار. في الدرس التالي سنرتب الخطوات في شكل خوارزمية ونستخدم التسلسل والشروط والتكرار.
 
-**التالي:** [الخوارزميات للمبتدئين: اكتب خطوات الحل قبل الكود](/articles/algorithms-for-beginners-before-code).`,
+**التالي:** [الخوارزميات للمبتدئين: اكتب خطوات الحل قبل الكود](/articles/algorithms-for-beginners-before-code).
+
+## مصادر ومراجع إضافية
+
+- [Code.org: درس التفكير الحاسوبي](https://studio.code.org/courses/ai-foundations-exploring-ai-and-cs-2026/units/6/lessons/2) — نشاط تعليمي عن تفكيك المشكلة والتعرف على الأنماط والتجريد وتصميم الخوارزمية.
+- [CS Unplugged: التفكير الحاسوبي دون استخدام الكمبيوتر](https://code.org/curriculum/course3/1/Teacher.pdf) — نشاط تدريبي لتطبيق مكونات التفكير الحاسوبي في حل مشكلة واحدة.`,
     faq: [
       {
         question: 'هل التفكير الحاسوبي هو نفسه البرمجة؟',
@@ -326,7 +336,12 @@ export const preProgrammingArticles: StaticArticle[] = [
 
 في الدرس التالي سنكتب الخطوات نفسها بصيغتين سهلة القراءة قبل الكود: شبه الكود والمخطط الانسيابي.
 
-**التالي:** [شبه الكود والمخططات الانسيابية للمبتدئين](/articles/pseudocode-and-flowcharts-for-beginners).`,
+**التالي:** [شبه الكود والمخططات الانسيابية للمبتدئين](/articles/pseudocode-and-flowcharts-for-beginners).
+
+## مصادر ومراجع إضافية
+
+- [CS Unplugged: الخوارزميات](https://www.csunplugged.org/en/at-a-distance/algorithms/) — نشاط يميز فكرة الخوارزمية عن البرنامج من خلال حل مشكلة خطوة خطوة.
+- [Computer Science Field Guide: الخوارزميات والبرامج والتعليمات غير الرسمية](https://www.csfieldguide.org.nz/en/chapters/algorithms/whats-the-big-picture/) — مرجع تعليمي يشرح الفرق بين تصميم الخوارزمية وتنفيذها بلغة برمجة.`,
     faq: [
       {
         question: 'هل الخوارزمية لازم تكون مكتوبة بلغة برمجة؟',
@@ -459,7 +474,12 @@ export const preProgrammingArticles: StaticArticle[] = [
 
 بعد أن تعرفت على المدخلات والقرارات وترتيب الخطوات، انتقل إلى لغة واحدة وطبّق المفاهيم نفسها عليها. لو لم تختر مسارًا بعد، ابدأ من [دليل تعلم البرمجة من الصفر](/articles/learn-programming-from-scratch)، ثم اتبع [خارطة ما قبل تعلم البرمجة](/programming/roadmap/pre-programming) للتأكد من إنجاز المراحل بالترتيب.
 
-وإذا أردت تطوير مواقع الويب، ابدأ بعد ذلك من [دروس HTML للمبتدئين](/articles/html-tutorial-for-beginners).`,
+وإذا أردت تطوير مواقع الويب، ابدأ بعد ذلك من [دروس HTML للمبتدئين](/articles/html-tutorial-for-beginners).
+
+## مصادر ومراجع إضافية
+
+- [Teach Computing: تمثيل الخوارزميات بالمخططات الانسيابية وشبه الكود](https://teachcomputing.org/courses/CO420/representing-algorithms-using-flowcharts-and-pseudocode) — مادة من المركز الوطني لتعليم الحوسبة في المملكة المتحدة حول التسلسل والاختيار والتكرار وتمثيل الحلول وتتبعها.
+- [Computer Science Field Guide: الخوارزميات وشبه الكود](https://www.csfieldguide.org.nz/en/chapters/algorithms/whats-the-big-picture/) — أمثلة تبين كيف يمكن وصف الفكرة قبل كتابتها كبرنامج بلغة محددة.`,
     faq: [
       {
         question: 'هل شبه الكود لغة برمجة؟',

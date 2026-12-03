@@ -27,15 +27,15 @@
 
 ## Level 02 — تعلم التفكير كمبرمج · 12 موضوعًا
 
-18. كيف يفكر المبرمج؟ وما الذي يميز طريقة تفكيره؟ — `how-programmers-think`
-19. أساسيات حل المشكلات Problem Solving للمبتدئين — `problem-solving-fundamentals`
-20. كيف نقسم المشكلة الكبيرة إلى مشكلات صغيرة؟ — `problem-decomposition`
-21. ما هو Pattern Recognition؟ وكيف نكتشف الأنماط؟ — `pattern-recognition`
-22. كيف تطور التفكير المنطقي Logical Thinking؟ — `logical-thinking-for-beginners`
-23. ما معنى Input وProcess وOutput؟ وكيف تعمل معًا؟ — `input-process-output`
-24. الخوارزميات في الحياة اليومية: كيف نحول المهام إلى خطوات؟ — `algorithms-in-real-life`
-25. ما هي Flowcharts؟ وكيف نرسم مخططًا لحل المشكلات؟ — `flowcharts-for-beginners`
-26. ما هو Pseudocode؟ وكيف نكتب خطوات الحل دون لغة برمجة؟ — `pseudocode-for-beginners`
+18. كيف تنقل طريقة التفكير الحاسوبي إلى مشكلة جديدة؟ — `transfer-computational-thinking`
+19. كيف تحدد نطاق المشكلة والقيود ومعيار نجاح الحل؟ — `scope-constraints-success-criteria`
+20. كيف ترتب المهام الصغيرة بحسب اعتمادها على بعضها؟ — `decomposition-and-dependencies`
+21. كيف تكتشف الأنماط وتتأكد أنها تنطبق على حالات جديدة؟ — `pattern-generalization-testing`
+22. ما المنطق البولياني؟ وكيف تمثل الشروط بجدول حقيقة؟ — `boolean-logic-truth-tables`
+23. كيف تتبع تدفق البيانات بين مدخلات الحل ومخرجاته؟ — `data-flow-input-process-output`
+24. كيف تتبع الخوارزمية وتختبر الحالات الحدّية؟ — `trace-algorithms-edge-cases`
+25. كيف ترسم مخططًا انسيابيًا لفروع متعددة وتحقق المدخلات؟ — `flowcharts-branches-validation`
+26. كيف تكتب شبه كود واضحًا للشروط والتكرار؟ — `structured-pseudocode-conditions-loops`
 27. كيف تعمل الشروط واتخاذ القرارات في البرمجة؟ — `conditions-and-decision-making`
 28. ما معنى التكرار Loops؟ وكيف نستخدمه لحل المشكلات؟ — `loops-as-a-concept`
 29. كيف تحول المشكلات المعقدة إلى خطوات منطقية؟ — `breaking-complex-problems`
@@ -111,3 +111,14 @@
 84. خريطة طريقك الأولى لدخول عالم البرمجة — `your-first-programming-roadmap`
 
 **إجمالي المنهج المخطط: 84 موضوعًا في 8 مستويات.** الموضوعات الموجودة حاليًا في الموقع تظل محتوى منفصلًا حتى مراجعة Search Intent والتداخل قبل ضمّها أو الربط إليها.
+
+### الربط مع سلسلة «ما قبل تعلم البرمجة» المنشورة
+
+السلسلة التمهيدية المكوّنة من أربعة دروس تظل مدخلًا قصيرًا مستقلًا قبل اختيار لغة البرمجة. تُستخدم صفحاتها المنشورة بدل إنشاء نسخ منافسة للمقدمات نفسها:
+
+- متطلبات البداية والاستعداد ← `before-learning-programming-prerequisites`
+- مقدمة التفكير الحاسوبي والتفكيك والأنماط والتجريد ← `computational-thinking-for-programming-beginners`
+- مقدمة الخوارزمية والتسلسل والشرط والتكرار ← `algorithms-for-beginners-before-code`
+- مقدمة شبه الكود والمخططات والتتبع ← `pseudocode-and-flowcharts-for-beginners`
+
+موضوعات Level 02 الجديدة أعلاه تتقدم إلى التطبيق والتحليل واختبار الحالات، ولا تعيد تعريف هذه المصطلحات من الصفر. قبل كتابة أي درس منها، تُراجع المقالات الموجودة في الدليل وتُربط إليها؛ لا يُنشر موضوع إضافي إلا إذا كانت له فائدة ونية بحث متميزتان فعلًا.

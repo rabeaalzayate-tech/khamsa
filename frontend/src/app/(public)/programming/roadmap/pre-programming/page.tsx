@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, CheckCircle2, Compass, Lightbulb, Route } from 'lucide-react';
 import { ArticleBreadcrumb } from '@/components/articles/ArticleBreadcrumb';
+import { PreProgrammingKnowledgeCheck } from '@/components/programming/PreProgrammingKnowledgeCheck';
 import { preProgrammingArticles } from '@/data/static-articles/articles/pre-programming-series';
 import { getSiteUrl } from '@/lib/seo/site-url';
 
@@ -148,6 +149,27 @@ export default function PreProgrammingRoadmapPage() {
         </ol>
       </section>
 
+      <section className="space-y-4 rounded-3xl border border-cyan-500/25 bg-cyan-500/5 p-6 sm:p-8" aria-labelledby="capstone-title">
+        <p className="text-xs font-bold text-cyan-300">تطبيق يجمع الدروس</p>
+        <h2 id="capstone-title" className="text-2xl font-black text-foreground">التحدي الختامي: احسب تكلفة طلب توصيل</h2>
+        <p className="leading-relaxed text-foreground-secondary">
+          صمّم حلًا يستقبل قيمة الطلب والمسافة، ويضيف رسوم توصيل ثابتة قدرها 15 جنيهًا، ثم يطبق خصمًا قدره 10% إذا بلغت قيمة الطلب 500 جنيه. اكتب المطلوب والمدخلات والناتج، وقسّم الحل، ثم رتّبه كشبه كود أو مخطط قبل كتابة أي لغة.
+        </p>
+        <details className="rounded-2xl border border-border bg-card p-4">
+          <summary className="cursor-pointer font-bold text-foreground">افتح معايير مراجعة الحل</summary>
+          <ul className="mt-3 list-inside list-disc space-y-2 text-sm leading-relaxed text-foreground-secondary">
+            <li>هل حددت قيمة الطلب والمسافة والرسوم كمدخلات، والمبلغ النهائي كناتج؟</li>
+            <li>هل جعلت شرط الخصم «أكبر من أو يساوي 500» واختبرت 499 و500 و600؟</li>
+            <li>هل تحققت من أن المسافة والقيمة ليستا سالبتين؟</li>
+            <li>هل حسبت الخصم ورسوم التوصيل مرة واحدة وبترتيب واضح؟</li>
+            <li>هل تستطيع شرح كل خطوة لشخص آخر من غير الإشارة إلى كود أو أداة؟</li>
+          </ul>
+          <p className="mt-3 text-sm leading-relaxed text-foreground-secondary">
+            مثال مراجعة: طلب بقيمة 500 ومسافة 3 كم، إذا كانت تكلفة الكيلومتر 4 جنيهات، يصبح الإجمالي بعد الخصم 450 + 15 + 12 = 477 جنيهًا. ثبّت قاعدة رسوم التوصيل في صياغة المسألة قبل اعتبار الإجابة نهائية.
+          </p>
+        </details>
+      </section>
+
       <section className="rounded-3xl border border-border bg-surface/70 p-6 sm:p-8 space-y-4">
         <h2 className="text-xl font-black text-foreground">إمتى أبدأ لغة البرمجة؟</h2>
         <p className="leading-relaxed text-foreground-secondary">
@@ -159,6 +181,8 @@ export default function PreProgrammingRoadmapPage() {
           <Link href="/articles/html-tutorial-for-beginners" className="text-sm font-bold text-primary hover:underline">ابدأ بتعلم HTML للويب</Link>
         </div>
       </section>
+
+      <PreProgrammingKnowledgeCheck />
     </main>
   );
 }
