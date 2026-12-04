@@ -73,6 +73,7 @@ publicRouter.post(
 const adminRouter = Router();
 adminRouter.use(authenticate, authorize(UserRole.ADMIN));
 adminRouter.get('/', validate({ query: listAdminOrdersQuerySchema }), StoreOrderController.listAdmin);
+adminRouter.get('/notifications', StoreOrderController.getAdminNotifications);
 adminRouter.get('/:id', validateId('id'), StoreOrderController.getAdminById);
 adminRouter.patch('/:id/status', validateId('id'), validate({ body: updateOrderStatusSchema }), StoreOrderController.updateStatus);
 adminRouter.post('/:id/notes', validateId('id'), validate({ body: updateOrderNotesSchema }), StoreOrderController.updateNotes);

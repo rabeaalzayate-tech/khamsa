@@ -665,6 +665,115 @@ export class StoreOrderService {
     return createPaginatedResult(items, total, page, limit);
   }
 
+  static async getAdminOrderNotifications(limit = 25) {
+    const safeLimit = Math.min(Math.max(limit, 1), 50);
+
+    const [newOrdersCount, awaitingPaymentReviewCount, activities] =
+      await Promise.all([
+        prisma.storeOrder.count({
+          where: {
+            paymentStatus: StorePaymentStatus.PENDING,
+            orderStatus: {
+              notIn: [StoreOrderStatus.CANCELLED, StoreOrderStatus.REFUNDED],
+            },
+          },
+        }),
+        prisma.storeOrder.count({
+          where: {
+            OR: [
+              { paymentStatus: StorePaymentStatus.UNDER_REVIEW },
+              { orderStatus: StoreOrderStatus.PAYMENT_UNDER_REVIEW },
+            ],
+            orderStatus: {
+              notIn: [StoreOrderStatus.CANCELLED, StoreOrderStatus.REFUNDED],
+            },
+          },
+        }),
+        prisma.storeOrderActivity.findMany({
+          where: {
+            action: {
+              in: [
+                'ORDER_CREATED',
+                'PAYMENT_PROOF_SUBMITTED',
+                'PAYMENT_CONFIRMED',
+                'PAYMENT_REJECTED',
+              ],
+            },
+          },
+          orderBy: { createdAt: 'desc' },
+          take: safeLimit,
+          include: {
+            order: {
+              select: {
+                id: true,
+                orderNumber: true,
+                customerName: true,
+                customerPhone: true,
+                currency: true,
+                totalMinor: true,
+                paymentStatus: true,
+                orderStatus: true,
+                payments: {
+                  orderBy: { createdAt: 'desc' },
+                  take: 1,
+                  select: { reference: true },
+                },
+              },
+            },
+          },
+        }),
+      ]);
+
+    const items = activities.map(act => {
+      const ord = act.order;
+      const isPendingAction =
+        (act.action === 'ORDER_CREATED' &&
+          ord.paymentStatus === StorePaymentStatus.PENDING &&
+          ord.orderStatus !== StoreOrderStatus.CANCELLED &&
+          ord.orderStatus !== StoreOrderStatus.REFUNDED) ||
+        (act.action === 'PAYMENT_PROOF_SUBMITTED' &&
+          (ord.paymentStatus === StorePaymentStatus.UNDER_REVIEW ||
+            ord.orderStatus === StoreOrderStatus.PAYMENT_UNDER_REVIEW));
+
+      let title = 'تحديث على طلب';
+      if (act.action === 'ORDER_CREATED') {
+        title = `طلب جديد #${ord.orderNumber}`;
+      } else if (act.action === 'PAYMENT_PROOF_SUBMITTED') {
+        title = `إثبات دفع بانتظار المراجعة #${ord.orderNumber}`;
+      } else if (act.action === 'PAYMENT_CONFIRMED') {
+        title = `تم تأكيد الدفع #${ord.orderNumber}`;
+      } else if (act.action === 'PAYMENT_REJECTED') {
+        title = `تم رفض الدفع #${ord.orderNumber}`;
+      }
+
+      return {
+        id: act.id,
+        action: act.action,
+        title,
+        orderId: ord.id,
+        orderNumber: ord.orderNumber,
+        customerName: ord.customerName,
+        customerPhone: ord.customerPhone,
+        currency: ord.currency,
+        totalMinor: ord.totalMinor,
+        paymentStatus: ord.paymentStatus,
+        orderStatus: ord.orderStatus,
+        paymentReference: ord.payments[0]?.reference ?? null,
+        isActionRequired: isPendingAction,
+        createdAt: act.createdAt,
+      };
+    });
+
+    return {
+      summary: {
+        unreadCount: newOrdersCount + awaitingPaymentReviewCount,
+        newOrdersCount,
+        awaitingPaymentReviewCount,
+      },
+      items,
+    };
+  }
+
   static async getAdminOrderById(id: string) {
     const order = await prisma.storeOrder.findUnique({
       where: { id },

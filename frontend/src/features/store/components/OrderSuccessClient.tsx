@@ -298,7 +298,8 @@ export function OrderSuccessClient({ orderNumber }: OrderSuccessClientProps) {
               </p>
             )}
             <p className="text-foreground-muted">
-              فور تأكيد الدفع من الإدارة ستصلك رسالة تأكيد وتُفتح روابط التنزيل تلقائياً في{' '}
+              فور تأكيد الدفع من الإدارة سيظهر لك إشعار التأكيد وتُفتح روابط التنزيل
+              تلقائياً داخل{' '}
               <Link href="/FiveStore/account/purchases" className="text-primary underline font-bold">
                 صفحة مشترياتك
               </Link>
@@ -317,8 +318,8 @@ export function OrderSuccessClient({ orderNumber }: OrderSuccessClientProps) {
                 هل أتممت التحويل؟ أرسل مرجع الدفع للمراجعة
               </h2>
               <p className="text-xs text-foreground-muted leading-relaxed">
-                أدخل رقم العملية أو مرجع التحويل (فودافون كاش / إنستاباي / تحويل بنكي) ليقوم
-                فريقنا بمراجعة الدفع وتفعيل تنزيلاتك في أسرع وقت.
+                فتح محادثة واتساب وحده لا يؤكد الدفع. بعد إتمام التحويل، أدخل رقم العملية أو
+                مرجع التحويل ليقوم فريقنا بمراجعة الدفع واعتماده وتفعيل مشترياتك داخل حسابك.
               </p>
             </div>
           </div>

@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   XCircle,
   Loader2,
+  MessageCircle,
 } from 'lucide-react';
 import { Input } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
@@ -24,6 +25,7 @@ import { formatMinorPrice, type StoreCurrency } from '@/features/store/store.typ
 import {
   getOrderStatusBadgeVariant,
   getPaymentStatusBadgeVariant,
+  normalizeWhatsAppNumber,
   ORDER_STATUS_LABELS,
   PAYMENT_STATUS_LABELS,
   type StoreOrderStatus,
@@ -82,6 +84,9 @@ export default function AdminStoreOrdersPage() {
         text: `تم تأكيد الدفع للطلب ${order.orderNumber} وتفعيل تنزيلات العميل بنجاح.`,
       });
       queryClient.invalidateQueries({ queryKey: ['admin', 'store', 'orders'] });
+      queryClient.invalidateQueries({
+        queryKey: ['admin', 'store', 'order-notifications'],
+      });
     },
     onError: (err: unknown) => {
       const msg =
@@ -106,6 +111,9 @@ export default function AdminStoreOrdersPage() {
         text: `تم رفض الدفع للطلب ${order.orderNumber}.`,
       });
       queryClient.invalidateQueries({ queryKey: ['admin', 'store', 'orders'] });
+      queryClient.invalidateQueries({
+        queryKey: ['admin', 'store', 'order-notifications'],
+      });
     },
     onError: (err: unknown) => {
       const msg =
@@ -354,6 +362,30 @@ export default function AdminStoreOrdersPage() {
                               </Button>
                             </>
                           )}
+                          {(() => {
+                            const waDigits = normalizeWhatsAppNumber(order.customerPhone);
+                            if (!waDigits) return null;
+                            const msg = encodeURIComponent(
+                              `مرحباً ${order.customerName}، بخصوص طلبك رقم ${order.orderNumber} في FiveCode Store:`,
+                            );
+                            return (
+                              <a
+                                href={`https://wa.me/${waDigits}?text=${msg}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title="تواصل مع العميل عبر واتساب"
+                              >
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="sm"
+                                  className="h-8 px-2 text-[11px] text-emerald-400 hover:text-emerald-300 border-emerald-500/30"
+                                >
+                                  <MessageCircle className="h-3.5 w-3.5" />
+                                </Button>
+                              </a>
+                            );
+                          })()}
                           <Link href={`/FiveStore/admin/orders/${order.id}`}>
                             <Button
                               variant="outline"

@@ -1,7 +1,7 @@
 # FiveCode Store — Complete Purchase Flow, WhatsApp Payment & Customer Purchases Report
 
 **Date:** 2026-12-04  
-**Scope:** End-to-End Shopping Cart, Checkout, WhatsApp Payment, Payment Proof Review, Order Tracking, Customer Purchases Hub, Admin Payment Review & Order SMTP Notifications  
+**Scope:** End-to-End Shopping Cart, Checkout, WhatsApp Payment, Payment Proof Review, Order Tracking, Customer Purchases Hub, Admin Payment Review & In-App Notification Architecture (NO SMTP)  
 **Status:** Verified Locally & on Isolated Staging (`u180961711_khamsa_staging`) — Ready for Controlled Release
 
 ---
@@ -36,20 +36,16 @@ FiveCode Store reuses and completes the production-hardened e-commerce architect
 ## 3. Backend Implementation Summary
 
 ### New & Updated Files
-- [order-notification.service.ts](file:///d:/khamsa/backend/src/modules/store/orders/order-notification.service.ts) — Retry-safe (2 attempts), duplicate-suppressed, HTML-escaped, PII-free structured SMTP notification service for:
-  - `ORDER_CREATED` (admin alert)
-  - `PAYMENT_PROOF_SUBMITTED` (admin review alert with reference)
-  - `PAYMENT_CONFIRMED` (customer email with link to `/FiveStore/account/purchases`)
-  - `PAYMENT_REJECTED` (customer email with reason & link to `/FiveStore/orders/track`)
+- [order-notification.service.ts](file:///d:/khamsa/backend/src/modules/store/orders/order-notification.service.ts) — **NO SMTP / Extensible Channel Architecture**: defines `OrderNotificationChannel` (`registerChannel()`) with `InAppOrderNotificationChannel` active by default. Zero `nodemailer` / email calls in the order lifecycle; future channels (WhatsApp Business API, Push, or Email) can be plugged in without changing order or payment services.
 - [order.validation.ts](file:///d:/khamsa/backend/src/modules/store/orders/order.validation.ts) — Added `submitPaymentProofSchema` (`paymentMethod?`, `reference` 3–255 chars, `notes?`) and `currency` (`EGP`/`USD`) filter in `listAdminOrdersQuerySchema`.
 - [order.service.ts](file:///d:/khamsa/backend/src/modules/store/orders/order.service.ts) — Added:
   - `submitPaymentProof(orderId, dto)` with atomic `$transaction` (`PENDING` → `UNDER_REVIEW` / `PAYMENT_UNDER_REVIEW`), blocking `PAID`, `CANCELLED`, and `REFUNDED` orders.
+  - `getAdminOrderNotifications(limit)` returning live counters (`unreadCount`, `newOrdersCount`, `awaitingPaymentReviewCount`) and structured in-app notifications whose `isActionRequired` flag automatically flips to `false` once Admin reviews the order.
   - Safe `payments` projection in `listOrdersByGuestCookies` and `getAuthorizedCustomerOrder`.
   - `currency` filter and latest `payments` summary in `listAdminOrders`.
-  - Async `orderNotificationService.notifyOrderCreated` after new checkout transactions.
   - Hardened interactive Prisma `$transaction` timeout (`maxWait: 10000, timeout: 15000`) to prevent remote MySQL `P2028` timeouts.
-- [order.controller.ts](file:///d:/khamsa/backend/src/modules/store/orders/order.controller.ts) & [order.routes.ts](file:///d:/khamsa/backend/src/modules/store/orders/order.routes.ts) — Exposed `POST /api/v1/public/store/orders/:orderNumber/payment-proof` protected by `storeCheckoutLimiter`, `verifyStoreCsrfOrigin`, `authenticateGuestOrder`, and Zod validation.
-- [payment.service.ts](file:///d:/khamsa/backend/src/modules/store/payments/payment.service.ts) — Wired `notifyPaymentConfirmed` and `notifyPaymentRejected` after atomic `$transaction` resolves, and hardened transaction timeouts (`maxWait: 10000, timeout: 15000`).
+- [order.controller.ts](file:///d:/khamsa/backend/src/modules/store/orders/order.controller.ts) & [order.routes.ts](file:///d:/khamsa/backend/src/modules/store/orders/order.routes.ts) — Exposed `POST /api/v1/public/store/orders/:orderNumber/payment-proof` and `GET /api/v1/admin/store/orders/notifications`.
+- [payment.service.ts](file:///d:/khamsa/backend/src/modules/store/payments/payment.service.ts) — Wired `orderNotificationService.notifyPaymentConfirmed` & `notifyPaymentRejected` (in-app channel) after atomic `$transaction` resolves, with `15s` transaction timeout.
 
 ---
 
@@ -64,9 +60,10 @@ FiveCode Store reuses and completes the production-hardened e-commerce architect
 - [orders/track/page.tsx](file:///d:/khamsa/frontend/src/app/FiveStore/(storefront)/orders/track/page.tsx) — Canonical order tracking route (`noindex, nofollow`, alongside `/FiveStore/order/track`).
 - [StoreHeader.tsx](file:///d:/khamsa/frontend/src/features/store/components/StoreHeader.tsx) — Added `مشترياتي وحسابي` (`/FiveStore/account/purchases`) and `تتبع طلباتي` (`/FiveStore/orders/track`) to desktop portal menu and mobile drawer.
 
-### Admin Orders Payment Review UI
-- [store-admin.api.ts](file:///d:/khamsa/frontend/src/lib/api/store-admin.api.ts) — Added `currency` filter parameter and `payments` summary to `AdminOrderSummary`.
-- [admin/orders/page.tsx](file:///d:/khamsa/frontend/src/app/FiveStore/(admin)/admin/orders/page.tsx) — Added `EGP`/`USD` currency filter, one-click `طلبات بانتظار مراجعة الدفع` toggle, latest payment reference display, and inline **Confirm** / **Reject** payment buttons with confirmation prompts and instant cache invalidation.
+### Admin Orders Payment Review & In-App Notification Center
+- [store-admin.api.ts](file:///d:/khamsa/frontend/src/lib/api/store-admin.api.ts) — Added `currency` filter parameter, `payments` summary on `AdminOrderSummary`, and `getOrderNotifications()`.
+- [AdminNotificationsBell.tsx](file:///d:/khamsa/frontend/src/features/store/components/admin/AdminNotificationsBell.tsx) & [StoreAdminShell.tsx](file:///d:/khamsa/frontend/src/features/store/components/admin/StoreAdminShell.tsx) — Live Admin Notification Bell in the top bar showing unread counters (new orders + payment proofs awaiting review), status badges (`بانتظار المراجعة` vs `تمت المراجعة`), and direct order links.
+- [admin/orders/page.tsx](file:///d:/khamsa/frontend/src/app/FiveStore/(admin)/admin/orders/page.tsx) — Added `EGP`/`USD` currency filter, one-click `طلبات بانتظار مراجعة الدفع` toggle, latest payment reference display, one-click **WhatsApp customer contact** button, and inline **Confirm** / **Reject** payment buttons that immediately refresh notifications.
 
 ---
 

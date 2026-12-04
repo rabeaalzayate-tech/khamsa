@@ -325,8 +325,8 @@ function OrderPurchaseCard({
               </p>
               {!isCancelledOrRefunded && (
                 <p className="text-foreground-muted">
-                  أكمل الدفع عبر واتساب ثم أرسل مرجع التحويل ليقوم الفريق بتأكيد الطلب
-                  وتفعيل التنزيل.
+                  أكمل الدفع عبر واتساب ثم أرسل مرجع التحويل ليقوم الفريق بمراجعة واعتماد
+                  الدفع. فتح محادثة واتساب وحده لا يُعد دليلاً على الدفع حتى موافقة الإدارة.
                 </p>
               )}
             </div>
@@ -464,10 +464,12 @@ export function CustomerPurchasesClient() {
   const stats = useMemo(() => {
     const list = orders ?? [];
     const paid = list.filter(o => o.paymentStatus === 'PAID').length;
+    const underReview = list.filter(o => o.paymentStatus === 'UNDER_REVIEW').length;
+    const failed = list.filter(o => o.paymentStatus === 'FAILED').length;
     const pending = list.filter(
       o => o.paymentStatus === 'PENDING' || o.paymentStatus === 'UNDER_REVIEW',
     ).length;
-    return { total: list.length, paid, pending };
+    return { total: list.length, paid, underReview, failed, pending };
   }, [orders]);
 
   const filteredOrders = useMemo(() => {
@@ -513,6 +515,54 @@ export function CustomerPurchasesClient() {
 
   return (
     <div className="space-y-6">
+      {/* In-App Customer Notifications */}
+      {stats.paid > 0 && (
+        <div className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5 text-xs">
+            <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
+            <div className="space-y-0.5">
+              <p className="font-black text-emerald-300 text-sm">
+                تم تأكيد الدفع بنجاح — منتجاتك جاهزة في مشترياتك
+              </p>
+              <p className="text-foreground-secondary">
+                لديك {stats.paid} طلب(ات) مؤكدة الدفع ويمكنك تنزيل ملفاتها والوصول إلى
+                تراخيصها مباشرة من هنا.
+              </p>
+            </div>
+          </div>
+          {filter !== 'PAID' && (
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => setFilter('PAID')}
+              className="font-black text-xs shrink-0"
+            >
+              عرض مشترياتي المفعّلة
+            </Button>
+          )}
+        </div>
+      )}
+
+      {stats.underReview > 0 && (
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 flex items-start gap-2.5 text-xs">
+          <Clock className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+          <p className="text-amber-200 font-bold">
+            لديك {stats.underReview} طلب(ات) قيد مراجعة الدفع حالياً. سيتحدث الإشعار هنا
+            تلقائياً وتظهر منتجاتك فور اعتماد الإدارة.
+          </p>
+        </div>
+      )}
+
+      {stats.failed > 0 && (
+        <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 flex items-start gap-2.5 text-xs">
+          <AlertCircle className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />
+          <p className="text-red-200 font-bold">
+            تعذر اعتماد الدفع لعدد {stats.failed} طلب(ات). يمكنك مراجعة حالة الطلب أدناه أو
+            التواصل معنا عبر واتساب.
+          </p>
+        </div>
+      )}
+
       {/* Quick Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="rounded-2xl border border-border bg-card p-5">

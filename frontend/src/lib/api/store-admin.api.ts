@@ -251,6 +251,32 @@ export interface AdminStoreSettings {
   isStoreAvailable: boolean;
 }
 
+export interface AdminOrderNotificationItem {
+  id: string;
+  action: 'ORDER_CREATED' | 'PAYMENT_PROOF_SUBMITTED' | 'PAYMENT_CONFIRMED' | 'PAYMENT_REJECTED' | string;
+  title: string;
+  orderId: string;
+  orderNumber: string;
+  customerName: string;
+  customerPhone: string;
+  currency: StoreCurrency;
+  totalMinor: number;
+  paymentStatus: StorePaymentStatus;
+  orderStatus: StoreOrderStatus;
+  paymentReference?: string | null;
+  isActionRequired: boolean;
+  createdAt: string;
+}
+
+export interface AdminOrderNotificationsResponse {
+  summary: {
+    unreadCount: number;
+    newOrdersCount: number;
+    awaitingPaymentReviewCount: number;
+  };
+  items: AdminOrderNotificationItem[];
+}
+
 export const storeAdminApi = {
   // Analytics & Dashboard
   getAnalytics: async (params?: {
@@ -445,6 +471,16 @@ export const storeAdminApi = {
   getOrderById: async (id: string): Promise<ApiResponse<AdminOrderDetail>> => {
     const res = await apiClient.get<ApiResponse<AdminOrderDetail>>(
       `/admin/store/orders/${id}`,
+    );
+    return res.data;
+  },
+
+  getOrderNotifications: async (
+    limit = 25,
+  ): Promise<ApiResponse<AdminOrderNotificationsResponse>> => {
+    const res = await apiClient.get<ApiResponse<AdminOrderNotificationsResponse>>(
+      '/admin/store/orders/notifications',
+      { params: { limit } },
     );
     return res.data;
   },

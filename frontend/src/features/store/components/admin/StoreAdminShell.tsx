@@ -27,6 +27,7 @@ import { useAuth } from '@/features/auth';
 import { Spinner } from '@/components/ui/Spinner';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils/cn';
+import { AdminNotificationsBell } from './AdminNotificationsBell';
 
 const ADMIN_NAV_ITEMS = [
   { label: 'نظرة عامة', href: '/FiveStore/admin', icon: LayoutDashboard, exact: true, adminOnly: true },
@@ -248,6 +249,7 @@ export function StoreAdminShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3 text-xs">
+            {isAdmin && <AdminNotificationsBell />}
             <div className="hidden sm:block text-left">
               <p className="font-bold text-white leading-tight">{user?.name}</p>
               <p className="text-[10px] font-mono text-[#00FFCC]">{user?.role}</p>

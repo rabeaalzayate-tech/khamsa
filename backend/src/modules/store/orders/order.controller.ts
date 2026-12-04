@@ -82,6 +82,13 @@ export class StoreOrderController {
     return ApiResponse.success(res, result, 'Admin orders fetched');
   });
 
+  static getAdminNotifications = asyncHandler(async (req: Request, res: Response) => {
+    const rawLimit = Number(req.query.limit ?? 25);
+    const limit = Number.isFinite(rawLimit) ? rawLimit : 25;
+    const result = await StoreOrderService.getAdminOrderNotifications(limit);
+    return ApiResponse.success(res, result, 'Admin order notifications fetched');
+  });
+
   static getAdminById = asyncHandler(async (req: Request, res: Response) => {
     const order = await StoreOrderService.getAdminOrderById(String(req.params.id));
     return ApiResponse.success(res, order, 'Admin order details fetched');
