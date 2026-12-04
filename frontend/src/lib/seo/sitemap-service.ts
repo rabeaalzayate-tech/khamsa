@@ -189,6 +189,14 @@ export async function getDynamicStoreSitemapEntries(siteUrl: string): Promise<Si
       }
     }
 
+    // FiveCode Store Policies page
+    entries.push({
+      url: `${siteUrl}/FiveStore/policies`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    });
+
     // FiveCode Software Collection canonical pages (deduplicated if also in DB)
     for (const software of getSoftwareCollectionProducts()) {
       entries.push({

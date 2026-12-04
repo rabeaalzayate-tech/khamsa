@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { getSoftwareCollectionProducts } from './software-collection.data';
 import { SoftwareQuoteModal } from './SoftwareQuoteModal';
+import { trackStoreEvent } from '../analytics/store-events';
 import type {
   SoftwareCollectionLocale,
   SoftwareCollectionProduct,
@@ -260,7 +261,17 @@ export function SoftwareCollectionSection({
                   </Link>
                   <button
                     type="button"
-                    onClick={() => setQuoteProductSlug(product.slug)}
+                    onClick={() => {
+                      setQuoteProductSlug(product.slug);
+                      trackStoreEvent('open_quote_modal', {
+                        product_slug: product.slug,
+                        product_name: product.name,
+                        product_category: product.categorySlug,
+                        commercial_model: 'ANNUAL_SAAS',
+                        source_location: 'collection_card',
+                        locale,
+                      });
+                    }}
                     className="rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white transition-colors"
                   >
                     {isAr ? 'عرض سعر' : 'Quote'}

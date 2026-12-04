@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { storeApi } from '@/lib/api/store.api';
 import { getSoftwareCollectionProducts } from './software-collection.data';
+import { trackStoreEvent } from '../analytics/store-events';
 import type {
   SoftwareCollectionLocale,
   SoftwareCollectionProduct,
@@ -226,6 +227,14 @@ export function SoftwareQuoteModal({
 
       setSubmittedQuoteNumber(response.data?.quoteNumber ?? 'SUBMITTED');
       setMessage('');
+      trackStoreEvent('submit_quote_request', {
+        product_slug: selectedProduct.slug,
+        product_name: selectedProduct.name,
+        product_category: selectedProduct.categorySlug,
+        commercial_model: preferredModel,
+        source_location: 'quote_modal',
+        locale,
+      });
     } catch (error) {
       const apiMsg =
         error instanceof Error && error.message
@@ -306,6 +315,16 @@ export function SoftwareQuoteModal({
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackStoreEvent('click_whatsapp', {
+                        product_slug: selectedProduct.slug,
+                        product_name: selectedProduct.name,
+                        product_category: selectedProduct.categorySlug,
+                        commercial_model: preferredModel,
+                        source_location: 'quote_modal_success',
+                        locale,
+                      })
+                    }
                     className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs sm:text-sm px-4 py-2.5 transition-colors"
                   >
                     <MessageCircle className="h-4 w-4" />
@@ -327,7 +346,9 @@ export function SoftwareQuoteModal({
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               {errorMessage && (
                 <div
+                  id="quote-form-error"
                   role="alert"
+                  aria-live="assertive"
                   className="flex items-start gap-2.5 rounded-2xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-xs sm:text-sm text-red-200"
                 >
                   <AlertCircle className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />
@@ -535,6 +556,16 @@ export function SoftwareQuoteModal({
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackStoreEvent('click_whatsapp', {
+                        product_slug: selectedProduct.slug,
+                        product_name: selectedProduct.name,
+                        product_category: selectedProduct.categorySlug,
+                        commercial_model: preferredModel,
+                        source_location: 'quote_modal_form',
+                        locale,
+                      })
+                    }
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 font-bold text-sm px-4 py-3 transition-colors"
                   >
                     <MessageCircle className="h-4 w-4" />

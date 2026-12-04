@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -47,6 +47,7 @@ import {
   Cloud,
 } from 'lucide-react';
 import { SoftwareQuoteModal } from './SoftwareQuoteModal';
+import { trackStoreEvent } from '../analytics/store-events';
 import type {
   SoftwareCollectionLocale,
   SoftwareCollectionProduct,
@@ -111,6 +112,19 @@ export function SoftwareProductDetailView({
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [selectedModel, setSelectedModel] =
     useState<SoftwareCommercialModel>('ANNUAL_SAAS');
+  const viewedSlugRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (viewedSlugRef.current === product.slug) return;
+    viewedSlugRef.current = product.slug;
+    trackStoreEvent('view_software_product', {
+      product_slug: product.slug,
+      product_name: product.name,
+      product_category: product.categorySlug,
+      source_location: 'product_detail_page',
+      locale,
+    });
+  }, [product.slug, product.name, product.categorySlug, locale]);
 
   const isAr = locale === 'ar';
   const dir = isAr ? 'rtl' : 'ltr';
@@ -118,9 +132,20 @@ export function SoftwareProductDetailView({
   const ActionArrow = isAr ? ArrowLeft : ArrowRight;
   const cleanWhatsapp = sanitizeWhatsapp(whatsappNumber);
 
-  const openQuoteWithModel = (model: SoftwareCommercialModel) => {
+  const openQuoteWithModel = (
+    model: SoftwareCommercialModel,
+    sourceLocation = 'product_page',
+  ) => {
     setSelectedModel(model);
     setQuoteModalOpen(true);
+    trackStoreEvent('open_quote_modal', {
+      product_slug: product.slug,
+      product_name: product.name,
+      product_category: product.categorySlug,
+      commercial_model: model,
+      source_location: sourceLocation,
+      locale,
+    });
   };
 
   const whatsappDirectUrl = cleanWhatsapp
@@ -237,7 +262,7 @@ export function SoftwareProductDetailView({
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
-                onClick={() => openQuoteWithModel('ANNUAL_SAAS')}
+                onClick={() => openQuoteWithModel('ANNUAL_SAAS', 'product_hero')}
                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${product.theme.ctaButtonClass}`}
               >
                 <span>{isAr ? 'اطلب عرض سعر الآن' : 'Request Custom Quote'}</span>
@@ -256,6 +281,15 @@ export function SoftwareProductDetailView({
                   href={whatsappDirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackStoreEvent('click_whatsapp', {
+                      product_slug: product.slug,
+                      product_name: product.name,
+                      product_category: product.categorySlug,
+                      source_location: 'product_hero',
+                      locale,
+                    })
+                  }
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 px-4 py-3.5 text-sm font-bold text-emerald-300 transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
@@ -531,7 +565,7 @@ export function SoftwareProductDetailView({
                 <div className="space-y-3 pt-4 border-t border-white/10">
                   <button
                     type="button"
-                    onClick={() => openQuoteWithModel(plan.model)}
+                    onClick={() => openQuoteWithModel(plan.model, 'pricing_card')}
                     className={`w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       plan.featured
                         ? product.theme.ctaButtonClass
@@ -649,7 +683,7 @@ export function SoftwareProductDetailView({
         <div className="flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
-            onClick={() => openQuoteWithModel('LIFETIME_SOURCE_CODE')}
+            onClick={() => openQuoteWithModel('LIFETIME_SOURCE_CODE', 'product_final_cta')}
             className="inline-flex items-center gap-2 rounded-xl bg-[#FFD400] hover:bg-[#ffdf38] text-[#0B0B0B] font-black text-sm px-6 py-3.5 transition-colors"
           >
             <span>{isAr ? 'اطلب عرض سعر مخصص' : 'Request Custom Quote'}</span>
@@ -660,6 +694,15 @@ export function SoftwareProductDetailView({
               href={whatsappDirectUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackStoreEvent('click_whatsapp', {
+                  product_slug: product.slug,
+                  product_name: product.name,
+                  product_category: product.categorySlug,
+                  source_location: 'product_final_cta',
+                  locale,
+                })
+              }
               className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 font-bold text-sm px-5 py-3.5 transition-colors"
             >
               <MessageCircle className="h-4 w-4" />

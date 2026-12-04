@@ -94,6 +94,11 @@ export function StoreFooter() {
                 سلة المشتريات
               </Link>
             </li>
+            <li>
+              <Link href="/FiveStore/policies" className="hover:text-[#FFD400]">
+                سياسات الترخيص والاسترجاع
+              </Link>
+            </li>
           </ul>
         </div>
 
