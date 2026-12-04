@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     const collectionProduct = getSoftwareCollectionProductBySlug(decodedSlug);
     if (!collectionProduct) {
       return {
-        title: 'المنتج غير موجود | FiveCode Store',
+        title: 'المنتج غير موجود',
         robots: { index: false, follow: false },
       };
     }
@@ -86,7 +86,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
-  const title = product.seo?.metaTitle || `${product.name} | FiveCode Store`;
+  const title = product.seo?.metaTitle || product.name;
   const description = product.seo?.metaDescription || product.shortDescription;
   const canonicalUrl = `${siteUrl}/FiveStore/products/${encodeURIComponent(product.slug)}`;
 

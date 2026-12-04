@@ -277,6 +277,7 @@ export function SoftwareProductDetailView({
                 alt={product.assets.alt.hero[locale]}
                 fill
                 priority
+                fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />

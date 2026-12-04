@@ -4,8 +4,9 @@ import { KeyRound } from 'lucide-react';
 import { MyLicensesClient } from '@/features/store/components/MyLicensesClient';
 
 export const metadata: Metadata = {
-  title: 'تراخيصي البرمجية | متجر خمسة برمجة',
+  title: 'تراخيصي البرمجية',
   description: 'إدارة تراخيص الأنظمة البرمجية، التفعيلات، والتحديثات في FiveCode Store.',
+  robots: { index: false, follow: false },
 };
 
 export default function MyLicensesPage() {

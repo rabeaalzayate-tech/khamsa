@@ -360,8 +360,8 @@ export const SOFTWARE_COLLECTION_PRODUCTS: SoftwareCollectionProduct[] = [
     ],
     seo: {
       title: {
-        ar: 'PharmaPro — نظام إدارة الصيدليات والمخزون ونقاط البيع | FiveCode Store',
-        en: 'PharmaPro — Pharmacy Management System | FiveCode Store',
+        ar: 'PharmaPro — نظام إدارة الصيدليات والمخزون ونقاط البيع',
+        en: 'PharmaPro — Pharmacy Management System',
       },
       description: {
         ar: 'اكتشف PharmaPro لإدارة الصيدليات: تتبع مخزون الأدوية وتواريخ الصلاحية، نقاط البيع POS، الموردين، وتقارير المبيعات بخيارات SaaS أو رخصة الكود المصدري.',
@@ -597,8 +597,8 @@ export const SOFTWARE_COLLECTION_PRODUCTS: SoftwareCollectionProduct[] = [
     ],
     seo: {
       title: {
-        ar: 'ClinicFlow — نظام إدارة العيادات والمرضى والمواعيد | FiveCode Store',
-        en: 'ClinicFlow — Clinic Management System | FiveCode Store',
+        ar: 'ClinicFlow — نظام إدارة العيادات والمرضى والمواعيد',
+        en: 'ClinicFlow — Clinic Management System',
       },
       description: {
         ar: 'تعرف على ClinicFlow لإدارة العيادات والمراكز الطبية: إدارة المرضى، جدولة المواعيد، الأطباء، السجلات، والفواتير بخيارات SaaS أو الكود المصدري.',
@@ -834,8 +834,8 @@ export const SOFTWARE_COLLECTION_PRODUCTS: SoftwareCollectionProduct[] = [
     ],
     seo: {
       title: {
-        ar: 'GymMaster — نظام إدارة الجيم والاشتراكات وحضور الأعضاء | FiveCode Store',
-        en: 'GymMaster — Gym Management System | FiveCode Store',
+        ar: 'GymMaster — نظام إدارة الجيم والاشتراكات وحضور الأعضاء',
+        en: 'GymMaster — Gym Management System',
       },
       description: {
         ar: 'اكتشف GymMaster لإدارة الصالات الرياضية ومراكز اللياقة: العضويات، تسجيل الحضور، المدربين، المدفوعات، وتنبيهات التجديد بخيارات SaaS أو الكود المصدري.',
@@ -1071,8 +1071,8 @@ export const SOFTWARE_COLLECTION_PRODUCTS: SoftwareCollectionProduct[] = [
     ],
     seo: {
       title: {
-        ar: 'AttendPro — نظام حضور الموظفين والموارد البشرية والورديات | FiveCode Store',
-        en: 'AttendPro — Employee Attendance & HR System | FiveCode Store',
+        ar: 'AttendPro — نظام حضور الموظفين والموارد البشرية والورديات',
+        en: 'AttendPro — Employee Attendance & HR System',
       },
       description: {
         ar: 'اكتشف AttendPro لإدارة حضور وانصراف الموظفين، الورديات، الغياب، الإجازات، وتقارير الموارد البشرية بخيارات SaaS أو رخصة الكود المصدري.',
@@ -1308,8 +1308,8 @@ export const SOFTWARE_COLLECTION_PRODUCTS: SoftwareCollectionProduct[] = [
     ],
     seo: {
       title: {
-        ar: 'TutorPro — نظام إدارة الدروس الخصوصية والمجموعات والطلاب | FiveCode Store',
-        en: 'TutorPro — Private Tutoring Management System | FiveCode Store',
+        ar: 'TutorPro — نظام إدارة الدروس الخصوصية والمجموعات والطلاب',
+        en: 'TutorPro — Private Tutoring Management System',
       },
       description: {
         ar: 'اكتشف TutorPro لإدارة الدروس الخصوصية والمراكز التعليمية: الطلاب، المجموعات، جدول الحصص، الحضور، المدفوعات، وتقارير التقدم بخيارات SaaS أو الكود المصدري.',
