@@ -29,7 +29,7 @@ type LoginFormData = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login, isAuthenticated, isLoading: isAuthLoading } = useAuth();
+  const { login, isAuthenticated, canAccessDashboard, isLoading: isAuthLoading } = useAuth();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -48,18 +48,20 @@ export default function LoginPage() {
   // Redirect if already logged in
   useEffect(() => {
     if (!isAuthLoading && isAuthenticated) {
-      router.replace('/dashboard');
+      router.replace(canAccessDashboard ? '/dashboard' : '/FiveStore/account/purchases');
     }
-  }, [isAuthenticated, isAuthLoading, router]);
+  }, [isAuthenticated, canAccessDashboard, isAuthLoading, router]);
 
   const onSubmit = async (data: LoginFormData) => {
     setErrorMessage(null);
     setIsSuccess(false);
 
     try {
-      await login(data);
+      const loggedInUser = await login(data);
       setIsSuccess(true);
-      router.push('/dashboard');
+      const isStaff =
+        loggedInUser?.role === 'ADMIN' || loggedInUser?.role === 'EDITOR';
+      router.push(isStaff ? '/dashboard' : '/FiveStore/account/purchases');
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         if (err.response?.status === 401) {

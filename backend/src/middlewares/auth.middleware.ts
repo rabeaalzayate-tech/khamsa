@@ -55,3 +55,49 @@ export const authenticate = async (
     next(error);
   }
 };
+
+/**
+ * Populates req.user when a valid access token (Bearer or HttpOnly cookie) is present,
+ * and continues silently when unauthenticated. Used on customer endpoints that support
+ * both logged-in user ownership (userId) and legacy guest order cookies.
+ */
+export const optionalAuthenticate = async (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+    let token: string | undefined;
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      token = authHeader.substring(7);
+    } else if (req.cookies && req.cookies.accessToken) {
+      token = req.cookies.accessToken;
+    }
+
+    if (!token) {
+      return next();
+    }
+
+    const payload = verifyAccessToken(token);
+    if (prisma?.user && typeof prisma.user.findUnique === 'function') {
+      const dbUser = await prisma.user.findUnique({
+        where: { id: payload.userId },
+        select: { id: true, role: true, isActive: true },
+      });
+      if (dbUser) {
+        if (!dbUser.isActive) {
+          return next();
+        }
+        payload.role = dbUser.role as UserRole;
+      } else if (process.env.NODE_ENV !== 'test') {
+        return next();
+      }
+    }
+
+    req.user = payload;
+    next();
+  } catch {
+    next();
+  }
+};

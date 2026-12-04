@@ -4,7 +4,13 @@ import React, { createContext, useContext, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { authApi } from '@/lib/api/auth.api';
-import { AuthContextType, LoginCredentials, User, UserRole } from './auth.types';
+import {
+  AuthContextType,
+  LoginCredentials,
+  RegisterCredentials,
+  User,
+  UserRole,
+} from './auth.types';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -31,30 +37,43 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     refetchOnWindowFocus: false,
   });
 
-  const login = useCallback(
-    async (credentials: LoginCredentials) => {
-      const res = await authApi.login(credentials);
-      if (res.data?.user) {
-        queryClient.setQueryData(['auth', 'me'], res.data.user);
-      } else {
-        const meRes = await authApi.me();
-        queryClient.setQueryData(['auth', 'me'], meRes.data);
-      }
+  const register = useCallback(
+    async (credentials: RegisterCredentials): Promise<User | null> => {
+      const res = await authApi.register(credentials);
+      const nextUser = res.data?.user ?? (await authApi.me()).data ?? null;
+      queryClient.setQueryData(['auth', 'me'], nextUser);
+      queryClient.invalidateQueries({ queryKey: ['store', 'my-orders'] });
+      return nextUser;
     },
     [queryClient],
   );
 
-  const logout = useCallback(async () => {
-    try {
-      await authApi.logout();
-    } catch {
-      // Ignore logout network errors to still clear client state
-    } finally {
-      queryClient.setQueryData(['auth', 'me'], null);
-      queryClient.removeQueries({ queryKey: ['auth'] });
-      router.push('/login');
-    }
-  }, [queryClient, router]);
+  const login = useCallback(
+    async (credentials: LoginCredentials): Promise<User | null> => {
+      const res = await authApi.login(credentials);
+      const nextUser = res.data?.user ?? (await authApi.me()).data ?? null;
+      queryClient.setQueryData(['auth', 'me'], nextUser);
+      queryClient.invalidateQueries({ queryKey: ['store', 'my-orders'] });
+      return nextUser;
+    },
+    [queryClient],
+  );
+
+  const logout = useCallback(
+    async (redirectTo = '/login') => {
+      try {
+        await authApi.logout();
+      } catch {
+        // Ignore logout network errors to still clear client state
+      } finally {
+        queryClient.setQueryData(['auth', 'me'], null);
+        queryClient.removeQueries({ queryKey: ['auth'] });
+        queryClient.invalidateQueries({ queryKey: ['store', 'my-orders'] });
+        router.push(redirectTo);
+      }
+    },
+    [queryClient, router],
+  );
 
   const refetchUser = useCallback(async () => {
     await refetch();
@@ -63,6 +82,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const isAuthenticated = Boolean(user);
   const isAdmin = user?.role === UserRole.ADMIN;
   const isEditor = user?.role === UserRole.EDITOR;
+  const isCustomer = user?.role === UserRole.CUSTOMER;
   const canAccessDashboard = isAdmin || isEditor;
 
   return (
@@ -73,7 +93,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthenticated,
         isAdmin,
         isEditor,
+        isCustomer,
         canAccessDashboard,
+        register,
         login,
         logout,
         refetchUser,

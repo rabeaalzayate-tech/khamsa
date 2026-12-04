@@ -16,7 +16,10 @@ export class StoreOrderController {
   });
 
   static checkout = asyncHandler(async (req: Request, res: Response) => {
-    const result = await StoreOrderService.createCheckoutOrder(req.body);
+    const result = await StoreOrderService.createCheckoutOrder(
+      req.body,
+      req.user?.userId,
+    );
 
     if (!result.isDuplicateReplay && result.rawAccessToken) {
       setGuestOrderCookie(
@@ -42,7 +45,7 @@ export class StoreOrderController {
   static getMyOrders = asyncHandler(async (req: Request, res: Response) => {
     const entries = extractAllGuestCookieEntries(req);
     const { orders, invalidOrderNumbers } =
-      await StoreOrderService.listOrdersByGuestCookies(entries);
+      await StoreOrderService.listOrdersByGuestCookies(entries, req.user?.userId);
 
     for (const badOrderNum of invalidOrderNumbers) {
       clearGuestOrderCookie(res, badOrderNum);

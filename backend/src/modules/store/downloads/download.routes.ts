@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { StoreDownloadController } from './download.controller';
-import { authenticate } from '../../../middlewares/auth.middleware';
+import { authenticate, optionalAuthenticate } from '../../../middlewares/auth.middleware';
 import { authorize } from '../../../middlewares/role.middleware';
 import { validate, validateId } from '../../../middlewares/validate.middleware';
 import { storeDownloadLimiter } from '../../../middlewares/rate-limiter.middleware';
@@ -23,6 +23,7 @@ publicRouter.post(
   '/list',
   storeDownloadLimiter,
   verifyStoreCsrfOrigin,
+  optionalAuthenticate,
   validate({ body: listCustomerDownloadsSchema }),
   authenticateGuestOrder,
   StoreDownloadController.listCustomerDownloads,
@@ -31,6 +32,7 @@ publicRouter.post(
   '/generate',
   storeDownloadLimiter,
   verifyStoreCsrfOrigin,
+  optionalAuthenticate,
   validate({ body: generateDownloadUrlSchema }),
   authenticateGuestOrder,
   StoreDownloadController.generateDownloadUrl,

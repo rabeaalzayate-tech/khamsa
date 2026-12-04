@@ -1,6 +1,12 @@
 import { apiClient } from '../axios/client';
 import { ApiResponse, User } from '@/types/api';
 
+export interface RegisterCredentials {
+  name: string;
+  email: string;
+  password: string;
+}
+
 export interface LoginCredentials {
   email: string;
   password: string;
@@ -12,6 +18,16 @@ export interface AuthResponseData {
 }
 
 export const authApi = {
+  register: async (
+    credentials: RegisterCredentials,
+  ): Promise<ApiResponse<AuthResponseData>> => {
+    const res = await apiClient.post<ApiResponse<AuthResponseData>>(
+      '/auth/register',
+      credentials,
+    );
+    return res.data;
+  },
+
   login: async (credentials: LoginCredentials): Promise<ApiResponse<AuthResponseData>> => {
     const res = await apiClient.post<ApiResponse<AuthResponseData>>('/auth/login', credentials);
     return res.data;

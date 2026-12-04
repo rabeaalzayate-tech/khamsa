@@ -244,7 +244,7 @@ export class StoreOrderService {
     return `${prefixPattern}${String(nextSeq).padStart(6, '0')}`;
   }
 
-  static async createCheckoutOrder(dto: CheckoutDto) {
+  static async createCheckoutOrder(dto: CheckoutDto, userId?: string) {
     const settings = await StoreSettingsService.getOrCreateSettings();
     if (!settings.isStoreAvailable) {
       throw ApiError.badRequest('The store is currently paused for maintenance');
@@ -284,6 +284,7 @@ export class StoreOrderService {
         data: {
           orderNumber,
           idempotencyKey: dto.idempotencyKey || null,
+          userId: userId || null,
           customerName: dto.customerName,
           customerEmail: dto.customerEmail.toLowerCase(),
           customerPhone: dto.customerPhone,
@@ -391,14 +392,23 @@ export class StoreOrderService {
 
   static async listOrdersByGuestCookies(
     entries: Array<{ orderNumber: string; rawToken: string }>,
+    authenticatedUserId?: string,
   ) {
-    if (entries.length === 0) {
+    if (entries.length === 0 && !authenticatedUserId) {
       return { orders: [], invalidOrderNumbers: [] as string[] };
     }
 
     const orderNumbers = entries.map(e => e.orderNumber);
+    const whereClauses: Prisma.StoreOrderWhereInput[] = [];
+    if (orderNumbers.length > 0) {
+      whereClauses.push({ orderNumber: { in: orderNumbers } });
+    }
+    if (authenticatedUserId) {
+      whereClauses.push({ userId: authenticatedUserId });
+    }
+
     const dbOrders = await prisma.storeOrder.findMany({
-      where: { orderNumber: { in: orderNumbers } },
+      where: whereClauses.length === 1 ? whereClauses[0] : { OR: whereClauses },
       orderBy: { createdAt: 'desc' },
       include: {
         items: true,
@@ -427,9 +437,34 @@ export class StoreOrderService {
       },
     });
 
+    const entryMap = new Map(entries.map(e => [e.orderNumber, e.rawToken]));
     const orderMap = new Map(dbOrders.map(o => [o.orderNumber, o]));
-    const validOrders: Array<Omit<typeof dbOrders[number], 'accessTokenHash' | 'internalNotes'>> = [];
+    const seenIds = new Set<string>();
+    const validOrders: Array<
+      Omit<(typeof dbOrders)[number], 'accessTokenHash' | 'internalNotes'>
+    > = [];
     const invalidOrderNumbers: string[] = [];
+
+    for (const order of dbOrders) {
+      const ownedByUser = Boolean(
+        authenticatedUserId && order.userId && order.userId === authenticatedUserId,
+      );
+      const cookieToken = entryMap.get(order.orderNumber);
+      const validCookie = Boolean(
+        cookieToken &&
+          !order.tokenRevokedAt &&
+          (!order.tokenExpiresAt || order.tokenExpiresAt > new Date()) &&
+          verifyGuestOrderTokenHash(cookieToken, order.accessTokenHash),
+      );
+
+      if (ownedByUser || validCookie) {
+        if (!seenIds.has(order.id)) {
+          seenIds.add(order.id);
+          const { accessTokenHash: _h, internalNotes: _n, ...safeOrder } = order;
+          validOrders.push(safeOrder);
+        }
+      }
+    }
 
     for (const entry of entries) {
       const order = orderMap.get(entry.orderNumber);
@@ -440,11 +475,7 @@ export class StoreOrderService {
         !verifyGuestOrderTokenHash(entry.rawToken, order.accessTokenHash)
       ) {
         invalidOrderNumbers.push(entry.orderNumber);
-        continue;
       }
-
-      const { accessTokenHash: _h, internalNotes: _n, ...safeOrder } = order;
-      validOrders.push(safeOrder);
     }
 
     return { orders: validOrders, invalidOrderNumbers };

@@ -436,6 +436,11 @@ const adminToken = signAccessToken({
   email: 'admin@khamsa.dev',
   role: UserRole.ADMIN,
 });
+const customerToken = signAccessToken({
+  userId: 'customer-staging-1',
+  email: 'customer@khamsa.dev',
+  role: UserRole.CUSTOMER,
+});
 
 describe('Phase 12 — Real-HTTP Store & Separate License Client Integration', () => {
   beforeEach(() => {
@@ -532,6 +537,7 @@ describe('Phase 12 — Real-HTTP Store & Separate License Client Integration', (
       const buyerAgent = request.agent(app);
       const orderARes = await buyerAgent
         .post('/api/v1/public/store/orders/checkout')
+        .set('Authorization', `Bearer ${customerToken}`)
         .set('Origin', 'http://localhost:3000')
         .send({
           customerName: 'Staging Video Buyer',
@@ -558,6 +564,7 @@ describe('Phase 12 — Real-HTTP Store & Separate License Client Integration', (
       // 3. Same customer ALSO buys Product B (Pharmacy System) in the same browser
       const orderBRes = await buyerAgent
         .post('/api/v1/public/store/orders/checkout')
+        .set('Authorization', `Bearer ${customerToken}`)
         .set('Origin', 'http://localhost:3000')
         .send({
           customerName: 'Staging Pharmacy Buyer',

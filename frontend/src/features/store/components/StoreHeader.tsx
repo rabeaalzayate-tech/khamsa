@@ -30,7 +30,7 @@ export function StoreHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const { itemCount, openDrawer } = useCart();
-  const { isAuthenticated, isAdmin } = useAuth();
+  const { user, isAuthenticated, isAdmin, logout } = useAuth();
 
   const [searchTerm, setSearchTerm] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -286,6 +286,32 @@ export function StoreHeader() {
                 role="menu"
                 className="absolute left-0 top-full mt-3 w-56 rounded-2xl border border-white/15 bg-[#12141A] p-2 shadow-2xl space-y-1 text-xs"
               >
+                {isAuthenticated && user ? (
+                  <div className="px-3 py-2 mb-1 rounded-xl bg-white/[0.04] border border-white/10">
+                    <p className="font-black text-white truncate">{user.name}</p>
+                    <p className="text-[10px] font-mono text-white/50 truncate">{user.email}</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
+                    <Link
+                      href="/FiveStore/login"
+                      role="menuitem"
+                      onClick={() => setOpenMenu(null)}
+                      className="text-center rounded-xl px-2.5 py-2 font-black bg-[#FFD400] text-[#0B0B0B] hover:bg-[#ffdf38]"
+                    >
+                      دخول
+                    </Link>
+                    <Link
+                      href="/FiveStore/register"
+                      role="menuitem"
+                      onClick={() => setOpenMenu(null)}
+                      className="text-center rounded-xl px-2.5 py-2 font-bold border border-white/15 bg-white/5 text-white hover:bg-white/10"
+                    >
+                      حساب جديد
+                    </Link>
+                  </div>
+                )}
+
                 <Link
                   href="/FiveStore/account/purchases"
                   role="menuitem"
@@ -343,6 +369,19 @@ export function StoreHeader() {
                       <ShieldCheck className="h-4 w-4" />
                       <span>إدارة المتجر</span>
                     </Link>
+                  )}
+                  {isAuthenticated && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        void logout('/FiveStore');
+                      }}
+                      className="w-full text-right rounded-xl px-3 py-2 font-bold text-red-400 hover:bg-red-500/10 cursor-pointer"
+                    >
+                      تسجيل الخروج
+                    </button>
                   )}
                   <Link
                     href="/"

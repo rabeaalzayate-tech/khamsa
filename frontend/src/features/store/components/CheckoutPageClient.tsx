@@ -23,6 +23,7 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { storeApi } from '@/lib/api/store.api';
+import { useAuth } from '@/features/auth';
 import { useCart } from '../cart/CartContext';
 import { formatMinorPrice } from '../store.types';
 import {
@@ -82,6 +83,7 @@ const COUNTRIES = [
 
 export function CheckoutPageClient() {
   const router = useRouter();
+  const { user, isAuthenticated, isLoading: isAuthLoading } = useAuth();
   const { items, isHydrated, cartCurrency, clearCart, toCheckoutPayload, notify } =
     useCart();
 
@@ -124,6 +126,7 @@ export function CheckoutPageClient() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutFormSchema),
@@ -135,6 +138,13 @@ export function CheckoutPageClient() {
       notes: '',
     },
   });
+
+  useEffect(() => {
+    if (user) {
+      setValue('customerName', user.name || '');
+      setValue('customerEmail', user.email || '');
+    }
+  }, [user, setValue]);
 
   const checkoutMutation = useMutation({
     mutationFn: async (values: CheckoutFormValues) => {
@@ -171,11 +181,48 @@ export function CheckoutPageClient() {
     },
   });
 
-  if (!isHydrated) {
+  if (!isHydrated || isAuthLoading) {
     return (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <Skeleton className="lg:col-span-7 h-96 rounded-2xl" />
         <Skeleton className="lg:col-span-5 h-80 rounded-2xl" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <div className="rounded-3xl border border-primary/30 bg-card p-8 sm:p-12 text-center space-y-5 max-w-xl mx-auto shadow-card">
+        <div className="h-14 w-14 rounded-2xl bg-primary/15 border border-primary/25 text-primary flex items-center justify-center mx-auto">
+          <ShieldCheck className="h-7 w-7" />
+        </div>
+        <div className="space-y-2">
+          <h2 className="text-xl sm:text-2xl font-black text-foreground">
+            سجّل دخولك أولاً لإتمام الشراء
+          </h2>
+          <p className="text-xs sm:text-sm text-foreground-muted leading-relaxed">
+            لإتمام الطلب وحفظ مشترياتك وروابط التنزيل وتراخيصك في حسابك بشكل دائم، يرجى
+            تسجيل الدخول أو إنشاء حساب عميل جديد (يستغرق أقل من 30 ثانية).
+          </p>
+        </div>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <Link
+            href="/FiveStore/login?redirect=/FiveStore/checkout"
+            className="w-full sm:w-auto"
+          >
+            <Button size="lg" className="w-full font-black">
+              تسجيل الدخول
+            </Button>
+          </Link>
+          <Link
+            href="/FiveStore/register?redirect=/FiveStore/checkout"
+            className="w-full sm:w-auto"
+          >
+            <Button size="lg" variant="outline" className="w-full font-bold">
+              إنشاء حساب جديد
+            </Button>
+          </Link>
+        </div>
       </div>
     );
   }

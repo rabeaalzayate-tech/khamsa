@@ -10,6 +10,7 @@ datasource db {
 enum UserRole {
   ADMIN
   EDITOR
+  CUSTOMER
 }
 
 enum ContentStatus {
@@ -42,6 +43,7 @@ model User {
   media       Media[]
   verifiedStorePayments StorePayment[]
   storeOrderActivities  StoreOrderActivity[]
+  storeOrders           StoreOrder[]
 
   @@map("users")
 }
@@ -359,6 +361,8 @@ model StoreOrder {
   id              String             @id @default(uuid())
   orderNumber     String             @unique @db.VarChar(50)
   idempotencyKey  String?            @unique @db.VarChar(120)
+  userId          String?            @db.VarChar(255)
+  user            User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
   customerName    String             @db.VarChar(255)
   customerEmail   String             @db.VarChar(255)
   customerPhone   String             @db.VarChar(50)
@@ -390,6 +394,7 @@ model StoreOrder {
   licenses           SoftwareLicense[]
   activities         StoreOrderActivity[]
 
+  @@index([userId])
   @@index([customerEmail])
   @@index([paymentStatus, orderStatus])
   @@index([createdAt])

@@ -1,6 +1,6 @@
 import { Request, Response, CookieOptions } from 'express';
 import { AuthService } from './auth.service';
-import { LoginRequestDto } from './auth.validation';
+import { LoginRequestDto, RegisterRequestDto } from './auth.validation';
 import { ApiResponse } from '../../utils/api-response';
 import { asyncHandler } from '../../utils/async-handler';
 import { env } from '../../config/env.config';
@@ -21,6 +21,24 @@ const ACCESS_TOKEN_COOKIE_OPTIONS = getCookieOptions(15 * 60 * 1000);
 const REFRESH_TOKEN_COOKIE_OPTIONS = getCookieOptions(7 * 24 * 60 * 60 * 1000);
 
 export class AuthController {
+  static register = asyncHandler(async (req: Request, res: Response) => {
+    const { user, tokens } = await AuthService.registerCustomer(
+      req.body as RegisterRequestDto,
+    );
+
+    res.cookie('accessToken', tokens.accessToken, ACCESS_TOKEN_COOKIE_OPTIONS);
+    res.cookie('refreshToken', tokens.refreshToken, REFRESH_TOKEN_COOKIE_OPTIONS);
+
+    return ApiResponse.created(
+      res,
+      {
+        user,
+        accessToken: tokens.accessToken,
+      },
+      'Account created successfully',
+    );
+  });
+
   static login = asyncHandler(async (req: Request, res: Response) => {
     const { user, tokens } = await AuthService.login(req.body as LoginRequestDto);
 

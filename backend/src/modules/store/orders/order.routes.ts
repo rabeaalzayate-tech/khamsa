@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { StoreOrderController } from './order.controller';
-import { authenticate } from '../../../middlewares/auth.middleware';
+import { authenticate, optionalAuthenticate } from '../../../middlewares/auth.middleware';
 import { authorize } from '../../../middlewares/role.middleware';
 import { validate, validateId } from '../../../middlewares/validate.middleware';
 import {
@@ -31,6 +31,7 @@ publicRouter.post(
   '/checkout',
   storeCheckoutLimiter,
   verifyStoreCsrfOrigin,
+  authenticate,
   validate({ body: checkoutSchema }),
   StoreOrderController.checkout,
 );
@@ -38,6 +39,7 @@ publicRouter.get(
   '/my-orders',
   storeTrackingLimiter,
   verifyStoreCsrfOrigin,
+  optionalAuthenticate,
   StoreOrderController.getMyOrders,
 );
 publicRouter.post(
@@ -51,6 +53,7 @@ publicRouter.get(
   '/:orderNumber',
   storeTrackingLimiter,
   verifyStoreCsrfOrigin,
+  optionalAuthenticate,
   authenticateGuestOrder,
   StoreOrderController.getAuthorizedOrder,
 );
@@ -58,6 +61,7 @@ publicRouter.post(
   '/:orderNumber/verify',
   storeTrackingLimiter,
   verifyStoreCsrfOrigin,
+  optionalAuthenticate,
   authenticateGuestOrder,
   StoreOrderController.getAuthorizedOrder,
 );
@@ -65,6 +69,7 @@ publicRouter.post(
   '/:orderNumber/payment-proof',
   storeCheckoutLimiter,
   verifyStoreCsrfOrigin,
+  optionalAuthenticate,
   authenticateGuestOrder,
   validate({ body: submitPaymentProofSchema }),
   StoreOrderController.submitPaymentProof,

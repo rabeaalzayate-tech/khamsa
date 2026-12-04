@@ -182,23 +182,34 @@ export const authenticateGuestOrder = async (
       return next(ApiError.forbidden('Order access denied or invalid cookie'));
     }
 
-    const rawToken = readGuestOrderCookie(req, orderNumber);
-    if (!rawToken || !TOKEN_FORMAT_REGEX.test(rawToken)) {
-      return next(ApiError.forbidden('Order access denied or invalid cookie'));
-    }
-
     const order = await prisma.storeOrder.findUnique({
       where: { orderNumber },
       select: {
         id: true,
         orderNumber: true,
+        userId: true,
         accessTokenHash: true,
         tokenExpiresAt: true,
         tokenRevokedAt: true,
       },
     });
 
-    if (!order || !order.accessTokenHash) {
+    if (!order) {
+      return next(ApiError.forbidden('Order access denied or invalid cookie'));
+    }
+
+    // 1. Authenticated Customer Ownership check (cross-device access for logged-in owner)
+    if (req.user?.userId && order.userId && order.userId === req.user.userId) {
+      (req as Request & { guestOrderId?: string; guestOrderNumber?: string }).guestOrderId =
+        order.id;
+      (req as Request & { guestOrderId?: string; guestOrderNumber?: string }).guestOrderNumber =
+        order.orderNumber;
+      return next();
+    }
+
+    // 2. Fallback to strict HttpOnly Guest Order Cookie verification
+    const rawToken = readGuestOrderCookie(req, orderNumber);
+    if (!rawToken || !TOKEN_FORMAT_REGEX.test(rawToken) || !order.accessTokenHash) {
       return next(ApiError.forbidden('Order access denied or invalid cookie'));
     }
 

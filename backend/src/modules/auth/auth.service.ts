@@ -6,6 +6,49 @@ import { signAccessToken, signRefreshToken, verifyRefreshToken } from '../../uti
 import { JwtPayload, UserRole } from '../../types/common.types';
 
 export class AuthService {
+  static async registerCustomer(dto: {
+    name: string;
+    email: string;
+    password: string;
+  }): Promise<{ user: Record<string, unknown>; tokens: AuthTokens }> {
+    const normalizedEmail = dto.email.trim().toLowerCase();
+    const existing = await prisma.user.findUnique({
+      where: { email: normalizedEmail },
+      select: { id: true },
+    });
+    if (existing) {
+      throw ApiError.conflict('An account with this email already exists');
+    }
+
+    const hashedPassword = await bcrypt.hash(dto.password, 12);
+    const user = await prisma.user.create({
+      data: {
+        name: dto.name.trim(),
+        email: normalizedEmail,
+        password: hashedPassword,
+        // Strictly enforce CUSTOMER role on public registration (never trust client role)
+        role: UserRole.CUSTOMER,
+        isActive: true,
+        lastLoginAt: new Date(),
+      },
+    });
+
+    const jwtPayload: JwtPayload = {
+      userId: user.id,
+      email: user.email,
+      role: UserRole.CUSTOMER,
+    };
+
+    const accessToken = signAccessToken(jwtPayload);
+    const refreshToken = signRefreshToken(jwtPayload);
+    const { password: _, ...userSafe } = user;
+
+    return {
+      user: userSafe,
+      tokens: { accessToken, refreshToken },
+    };
+  }
+
   static async login(
     dto: LoginDto,
   ): Promise<{ user: Record<string, unknown>; tokens: AuthTokens }> {

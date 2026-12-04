@@ -674,6 +674,11 @@ const editorToken = signAccessToken({
   email: 'editor@khamsa.dev',
   role: UserRole.EDITOR,
 });
+const customerToken = signAccessToken({
+  userId: 'customer-user-1',
+  email: 'customer@khamsa.dev',
+  role: UserRole.CUSTOMER,
+});
 
 describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
   beforeEach(() => {
@@ -794,6 +799,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     // Mixed currencies must fail
     const mixedRes = await request(app)
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'http://localhost:3000')
       .send({
         customerName: 'Ahmed Ali',
@@ -812,6 +818,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     const agent = request.agent(app);
     const checkoutRes = await agent
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'http://localhost:3000')
       .send({
         customerName: 'Ahmed Ali',
@@ -842,6 +849,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     // Duplicate idempotencyKey replays existing order without creating a second one
     const replayRes = await agent
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'http://localhost:3000')
       .send({
         customerName: 'Ahmed Ali',
@@ -860,6 +868,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     // Place a SECOND order in the same browser -> both orders remain accessible!
     const order2Res = await agent
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'http://localhost:3000')
       .send({
         customerName: 'Ahmed Ali',
@@ -878,6 +887,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     // CSRF Protection: untrusted Origin is rejected with 403
     const csrfBlocked = await agent
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'https://evil-attacker.example')
       .send({
         customerName: 'Ahmed Ali',
@@ -1011,6 +1021,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     const dlAgent = request.agent(app);
     const checkoutRes = await dlAgent
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'http://localhost:3000')
       .send({
         customerName: 'Sara Mohamed',
@@ -1211,6 +1222,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     // 3. Create order with formula-injection customer name and confirm payment
     const orderRes = await request(app)
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'http://localhost:3000')
       .send({
         customerName: '=CMD("calc")',
@@ -1276,6 +1288,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     const concAgent = request.agent(app);
     const orderRes = await concAgent
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'http://localhost:3000')
       .send({
         customerName: 'Concurrent User',
@@ -1348,6 +1361,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     // 1. CSRF: POST without Origin or Referer -> 403
     const missingOriginRes = await request(app)
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .send({
         customerName: 'No Origin',
         customerEmail: 'noorigin@example.com',
@@ -1361,6 +1375,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     const orderAgent = request.agent(app);
     const checkoutRes = await orderAgent
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'http://localhost:3000')
       .send({
         customerName: 'Hardened User',
@@ -1548,6 +1563,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     // CUSTOM_QUOTE product cannot be ordered via instant checkout -> 400
     const blockedCheckout = await request(app)
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'http://localhost:3000')
       .send({
         customerName: 'Quote User',
@@ -1577,6 +1593,7 @@ describe('FiveCode Store — Phase 2 Backend Core & Security', () => {
     const custAgent = request.agent(app);
     const orderRes = await custAgent
       .post('/api/v1/public/store/orders/checkout')
+      .set('Authorization', `Bearer ${customerToken}`)
       .set('Origin', 'http://localhost:3000')
       .send({
         customerName: 'Dr. Tarek',

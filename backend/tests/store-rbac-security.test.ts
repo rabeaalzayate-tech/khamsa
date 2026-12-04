@@ -43,6 +43,12 @@ vi.mock('../src/config/prisma.config', () => {
         state.users.set(where.id, updated);
         return updated;
       }),
+      create: vi.fn(async ({ data }: any) => {
+        const id = `99999999-9999-4999-8999-${String(Date.now()).slice(-12).padStart(12, '0')}`;
+        const created = { id, ...data, createdAt: new Date(), updatedAt: new Date() };
+        state.users.set(id, created);
+        return created;
+      }),
     },
     storeCategory: {
       findUnique: vi.fn(async ({ where }: any) => state.categories.get(where.id) ?? null),
@@ -742,5 +748,43 @@ describe('FiveCode Store — Complete RBAC, Ownership, IDOR & Session Security S
       body: JSON.stringify({ orderNumber: 'FC-2026-000101' }),
     });
     expect(noOriginRes.status).toBe(403);
+  });
+
+  it('9. Enforces Login-Required Checkout (401 for Guest) & Safe Customer Registration (CUSTOMER role forced, 403 on Admin)', async () => {
+    // Unauthenticated guest cannot checkout -> 401
+    const guestCheckout = await fetch(`${baseUrl}/public/store/orders/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: VALID_ORIGIN },
+      body: JSON.stringify({
+        customerName: 'Guest Buyer',
+        customerEmail: 'guest@example.com',
+        customerPhone: '+201000000111',
+        customerCountry: 'Egypt',
+        items: [{ productId: UUID_PROD, quantity: 1 }],
+      }),
+    });
+    expect(guestCheckout.status).toBe(401);
+
+    // Public registration ignores any attempted role=ADMIN and forces CUSTOMER
+    const regRes = await fetch(`${baseUrl}/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'New Normal Buyer',
+        email: 'normal.buyer@example.com',
+        password: 'BuyerPassword!2026',
+        role: 'ADMIN',
+      }),
+    });
+    expect(regRes.status).toBe(201);
+    const regJson = await regRes.json();
+    expect(regJson.data.user.role).toBe(UserRole.CUSTOMER);
+    const buyerToken = regJson.data.accessToken;
+
+    // Newly registered CUSTOMER is strictly blocked (403) from Admin endpoints
+    const adminAttempt = await fetch(`${baseUrl}/admin/store/orders`, {
+      headers: { Authorization: `Bearer ${buyerToken}` },
+    });
+    expect(adminAttempt.status).toBe(403);
   });
 });
