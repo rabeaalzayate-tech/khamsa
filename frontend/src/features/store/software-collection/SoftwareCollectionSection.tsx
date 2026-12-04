@@ -242,13 +242,25 @@ export function SoftwareCollectionSection({
 
               {/* Card Footer */}
               <div className="p-5 pt-0 space-y-3">
-                <div className="rounded-xl border border-white/10 bg-black/30 px-3 py-2 flex items-center justify-between text-[11px]">
+                <div className="rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 flex items-center justify-between gap-2 text-[11px]">
                   <span className="text-white/60">
-                    {isAr ? 'التسعير:' : 'Pricing:'}
+                    {isAr ? 'رخصة الكود (سعر الإطلاق):' : 'Source Code (Launch):'}
                   </span>
-                  <span className="font-bold text-[#FFD400]">
-                    {isAr ? 'تواصل معنا لمعرفة السعر' : 'Contact us for pricing'}
-                  </span>
+                  {product.launchPricing ? (
+                    <div className="flex items-center gap-2 font-mono">
+                      <span className="text-white/40 line-through text-[10px]">
+                        {product.launchPricing.originalAmount.toLocaleString('en-US')}
+                      </span>
+                      <span className="font-black text-[#FFD400] text-xs">
+                        {product.launchPricing.launchAmount.toLocaleString('en-US')}{' '}
+                        {isAr ? 'ج.م' : 'EGP'}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="font-bold text-[#FFD400]">
+                      {isAr ? 'تواصل معنا لمعرفة السعر' : 'Contact us for pricing'}
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2.5">
@@ -267,7 +279,7 @@ export function SoftwareCollectionSection({
                         product_slug: product.slug,
                         product_name: product.name,
                         product_category: product.categorySlug,
-                        commercial_model: 'ANNUAL_SAAS',
+                        commercial_model: 'LIFETIME_SOURCE_CODE',
                         source_location: 'collection_card',
                         locale,
                       });

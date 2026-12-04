@@ -110,6 +110,13 @@ export interface SoftwareSeoMetadata {
   keywords: string[];
 }
 
+export interface SoftwareLaunchPricing {
+  currency: 'EGP';
+  originalAmount: number;
+  launchAmount: number;
+  discountPercent: number;
+}
+
 export interface SoftwareCollectionProduct {
   id: string;
   slug: 'pharmapro' | 'clinicflow' | 'gymmaster' | 'attendpro' | 'tutorpro';
@@ -118,6 +125,7 @@ export interface SoftwareCollectionProduct {
   category: LocalizedText;
   categorySlug: string;
   availabilityStatus: 'CONCEPTUAL_PREVIEW_QUOTE_ONLY';
+  launchPricing?: SoftwareLaunchPricing;
   availabilityBadge: LocalizedText;
   tagline: LocalizedText;
   shortDescription: LocalizedText;

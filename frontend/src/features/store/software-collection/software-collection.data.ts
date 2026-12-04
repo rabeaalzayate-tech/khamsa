@@ -1,9 +1,16 @@
 import type {
   SoftwareCollectionProduct,
+  SoftwareLaunchPricing,
   SoftwarePricingOption,
 } from './software-collection.types';
 
-function createStandardPricingOptions(productName: string): SoftwarePricingOption[] {
+function createStandardPricingOptions(
+  productName: string,
+  launchPricing: SoftwareLaunchPricing,
+): SoftwarePricingOption[] {
+  const origFormatted = launchPricing.originalAmount.toLocaleString('en-US');
+  const launchFormatted = launchPricing.launchAmount.toLocaleString('en-US');
+
   return [
     {
       model: 'MONTHLY_SAAS',
@@ -17,8 +24,8 @@ function createStandardPricingOptions(productName: string): SoftwarePricingOptio
         en: 'Hosted cloud access with flexible monthly billing terms',
       },
       priceDisplay: {
-        ar: 'تواصل معنا لمعرفة السعر',
-        en: 'Contact us for pricing',
+        ar: 'قريباً — متاح عبر عرض سعر مخصص',
+        en: 'Coming soon — Custom Quote',
       },
       ctaLabel: {
         ar: 'اطلب تسعير الاشتراك الشهري',
@@ -39,17 +46,16 @@ function createStandardPricingOptions(productName: string): SoftwarePricingOptio
         },
       ],
       transparencyNote: {
-        ar: 'الاشتراك المتكرر الآلي غير مفعّل حاليًا داخل المتجر؛ يتم التسعير والاتفاق عبر طلب عرض سعر رسمي أو واتساب.',
-        en: 'Automated recurring checkout is not active yet; pricing and onboarding are confirmed via official quote or WhatsApp.',
+        ar: 'الاشتراكات الشهرية والسنوية الآلية غير مفعّلة حاليًا؛ يتم التسعير والاتفاق عبر طلب عرض سعر رسمي أو واتساب.',
+        en: 'Automated monthly/annual subscriptions are not active yet; pricing and onboarding are confirmed via official quote or WhatsApp.',
       },
     },
     {
       model: 'ANNUAL_SAAS',
       deliveryType: 'SAAS',
-      featured: true,
       badge: {
-        ar: 'الأنسب للاستقرار السنوي',
-        en: 'Best for Annual Continuity',
+        ar: 'حسب الطلب',
+        en: 'On Request',
       },
       title: {
         ar: 'اشتراك SaaS سنوي',
@@ -60,8 +66,8 @@ function createStandardPricingOptions(productName: string): SoftwarePricingOptio
         en: 'Annual hosted plan tailored for continuous business operations',
       },
       priceDisplay: {
-        ar: 'تواصل معنا لمعرفة السعر',
-        en: 'Contact us for pricing',
+        ar: 'قريباً — متاح عبر عرض سعر مخصص',
+        en: 'Coming soon — Custom Quote',
       },
       ctaLabel: {
         ar: 'اطلب تسعير الاشتراك السنوي',
@@ -82,16 +88,17 @@ function createStandardPricingOptions(productName: string): SoftwarePricingOptio
         },
       ],
       transparencyNote: {
-        ar: 'لا يوجد تحصيل تلقائي حاليًا؛ يتواصل معك فريق FiveCode لتأكيد المواصفات والسعر النهائي.',
-        en: 'No automated billing is charged online; the FiveCode team confirms specifications and final pricing directly.',
+        ar: 'لا يوجد تحصيل تلقائي للاشتراكات حاليًا؛ يتواصل معك فريق FiveCode لتأكيد المواصفات والسعر النهائي.',
+        en: 'No automated recurring billing is charged online yet; the FiveCode team confirms specifications and final pricing directly.',
       },
     },
     {
       model: 'LIFETIME_SOURCE_CODE',
       deliveryType: 'SOURCE_CODE',
+      featured: true,
       badge: {
-        ar: 'شراء لمرة واحدة',
-        en: 'One-Time Purchase',
+        ar: `سعر الإطلاق • وفر ${launchPricing.discountPercent}%`,
+        en: `Launch Price • Save ${launchPricing.discountPercent}%`,
       },
       title: {
         ar: 'رخصة الكود المصدري مدى الحياة',
@@ -102,30 +109,30 @@ function createStandardPricingOptions(productName: string): SoftwarePricingOptio
         en: 'One-time licensed acquisition for full self-hosting on your own infrastructure',
       },
       priceDisplay: {
-        ar: 'تواصل معنا لمعرفة السعر',
-        en: 'Contact us for pricing',
+        ar: `${launchFormatted} ج.م (بدلاً من ${origFormatted} ج.م)`,
+        en: `${launchFormatted} EGP (was ${origFormatted} EGP)`,
       },
       ctaLabel: {
-        ar: 'اطلب عرض سعر رخصة مدى الحياة',
-        en: 'Request Lifetime License Quote',
+        ar: 'اطلب رخصة الكود المصدري الآن',
+        en: 'Request Source Code License',
       },
       highlights: [
         {
-          ar: 'دفعة واحدة للحصول على رخصة الكود المصدري وفق نطاق الترخيص المتفق عليه',
-          en: 'One-time purchase for source-code licensing according to agreed license terms',
+          ar: `سعر إطلاق حصري لمرة واحدة (${launchFormatted} ج.م) بدلاً من ${origFormatted} ج.م`,
+          en: `One-time launch price (${launchFormatted} EGP) instead of ${origFormatted} EGP`,
         },
         {
           ar: 'إمكانية الاستضافة الذاتية (Self-Hosting) والتحكم الكامل في بياناتك وبنيتك التحتية',
           en: 'Designed for self-hosting with full control over your own servers and data',
         },
         {
-          ar: 'شروط التركيب والتخصيص والدعم الفني تُتفق عليها بوضوح قبل التسليم',
-          en: 'Installation, customization, and support conditions are agreed explicitly before delivery',
+          ar: 'تأكيد نطاق التركيب والتخصيص والتسليم كتابياً عبر عرض السعر وواتساب',
+          en: 'Installation, customization, and delivery scope confirmed via official quote & WhatsApp',
         },
       ],
       transparencyNote: {
-        ar: 'التسليم الآلي للكود أو التراخيص غير مفعّل لهذا العرض التسويقي بعد؛ يتم التنسيق وتأكيد التسليم عبر عرض السعر.',
-        en: 'Automated instant source-code delivery is not active for this catalog preview; delivery scope is confirmed via quote.',
+        ar: 'يعمل هذا النظام حالياً بنظام عرض السعر (CUSTOM_QUOTE) لتأكيد متطلبات التشغيل والتسليم قبل الدفع.',
+        en: 'Currently offered via CUSTOM_QUOTE to confirm deployment & delivery scope before payment.',
       },
     },
   ];
@@ -327,7 +334,18 @@ export const SOFTWARE_COLLECTION_PRODUCTS: SoftwareCollectionProduct[] = [
       { ar: 'لخيار الكود المصدري: بيئة استضافة ذاتية (خادم ويب + قاعدة بيانات) يتم تحديد متطلباتها الدقيقة عند التعاقد', en: 'For Source Code license: self-hosted web server and database environment specified upon contracting' },
       { ar: 'توافق أجهزة الباركود والطابعات الحرارية يُحدد ويُختبر حسب الأجهزة المستخدمة في الصيدلية', en: 'Barcode scanner and thermal printer compatibility scoped according to your pharmacy hardware' },
     ],
-    pricingOptions: createStandardPricingOptions('PharmaPro'),
+    launchPricing: {
+      currency: 'EGP',
+      originalAmount: 15000,
+      launchAmount: 12000,
+      discountPercent: 20,
+    },
+    pricingOptions: createStandardPricingOptions('PharmaPro', {
+      currency: 'EGP',
+      originalAmount: 15000,
+      launchAmount: 12000,
+      discountPercent: 20,
+    }),
     faq: [
       {
         question: { ar: 'هل يتوفر رابط تجربة حية (Live Demo) لنظام PharmaPro الآن؟', en: 'Is a live interactive demo of PharmaPro available right now?' },
@@ -571,7 +589,18 @@ export const SOFTWARE_COLLECTION_PRODUCTS: SoftwareCollectionProduct[] = [
       { ar: 'لخيار الكود المصدري: استضافة ذاتية آمنة مع قاعدة بيانات يتم توضيح متطلباتها عند الاتفاق', en: 'For Source Code license: secure self-hosted server and database stack defined upon agreement' },
       { ar: 'متطلبات الخصوصية المحلية وحفظ السجلات تُراعى وفق سياسات العيادة عند التخصيص', en: 'Local clinic privacy and record-retention policies are aligned during implementation scoping' },
     ],
-    pricingOptions: createStandardPricingOptions('ClinicFlow'),
+    launchPricing: {
+      currency: 'EGP',
+      originalAmount: 14000,
+      launchAmount: 11000,
+      discountPercent: 21,
+    },
+    pricingOptions: createStandardPricingOptions('ClinicFlow', {
+      currency: 'EGP',
+      originalAmount: 14000,
+      launchAmount: 11000,
+      discountPercent: 21,
+    }),
     faq: [
       {
         question: { ar: 'هل يمكن تشغيل ClinicFlow لعيادة متعددة الأطباء؟', en: 'Can ClinicFlow be tailored for multi-doctor clinics?' },
@@ -808,7 +837,18 @@ export const SOFTWARE_COLLECTION_PRODUCTS: SoftwareCollectionProduct[] = [
       { ar: 'لخيار الكود المصدري: خادم استضافة ذاتي وقاعدة بيانات تُحدد مواصفاتها عند التعاقد', en: 'For Source Code license: self-hosted server and database environment specified upon contracting' },
       { ar: 'التكامل مع بوابات الدخول أو قارئات QR/RFID يُقيّم كمتطلب إضافي عند طلب عرض السعر', en: 'Turnstile hardware or QR/RFID reader integrations are evaluated during quote scoping' },
     ],
-    pricingOptions: createStandardPricingOptions('GymMaster'),
+    launchPricing: {
+      currency: 'EGP',
+      originalAmount: 12000,
+      launchAmount: 9500,
+      discountPercent: 21,
+    },
+    pricingOptions: createStandardPricingOptions('GymMaster', {
+      currency: 'EGP',
+      originalAmount: 12000,
+      launchAmount: 9500,
+      discountPercent: 21,
+    }),
     faq: [
       {
         question: { ar: 'هل يدعم GymMaster تتبع انتهاء الاشتراكات وتنبيه الإدارة؟', en: 'Does GymMaster include membership expiration tracking?' },
@@ -1045,7 +1085,18 @@ export const SOFTWARE_COLLECTION_PRODUCTS: SoftwareCollectionProduct[] = [
       { ar: 'لخيار الكود المصدري: بيئة خادم وقاعدة بيانات للاستضافة الذاتية تُحدد بدقة عند التعاقد', en: 'For Source Code license: self-hosted server and database environment specified upon contracting' },
       { ar: 'التكامل مع أجهزة البصمة الخارجية يُناقش كمتطلب تخصيص حسب نوع الجهاز', en: 'External biometric hardware integration is scoped separately based on device models' },
     ],
-    pricingOptions: createStandardPricingOptions('AttendPro'),
+    launchPricing: {
+      currency: 'EGP',
+      originalAmount: 11000,
+      launchAmount: 8500,
+      discountPercent: 23,
+    },
+    pricingOptions: createStandardPricingOptions('AttendPro', {
+      currency: 'EGP',
+      originalAmount: 11000,
+      launchAmount: 8500,
+      discountPercent: 23,
+    }),
     faq: [
       {
         question: { ar: 'هل يناسب AttendPro الشركات التي تعمل بنظام الورديات؟', en: 'Is AttendPro suitable for shift-based companies?' },
@@ -1282,7 +1333,18 @@ export const SOFTWARE_COLLECTION_PRODUCTS: SoftwareCollectionProduct[] = [
       { ar: 'لخيار الكود المصدري: استضافة ذاتية وقاعدة بيانات تُحدد متطلباتها الدقيقة عند التعاقد', en: 'For Source Code license: self-hosted web and database environment defined upon contracting' },
       { ar: 'إشعارات أولياء الأمور أو التكاملات الإضافية تُناقش ضمن نطاق التخصيص في عرض السعر', en: 'Guardian notifications or custom integrations are scoped during quote consultation' },
     ],
-    pricingOptions: createStandardPricingOptions('TutorPro'),
+    launchPricing: {
+      currency: 'EGP',
+      originalAmount: 10000,
+      launchAmount: 7500,
+      discountPercent: 25,
+    },
+    pricingOptions: createStandardPricingOptions('TutorPro', {
+      currency: 'EGP',
+      originalAmount: 10000,
+      launchAmount: 7500,
+      discountPercent: 25,
+    }),
     faq: [
       {
         question: { ar: 'هل يناسب TutorPro مدرسًا واحدًا أم مراكز تعليمية فقط؟', en: 'Is TutorPro only for large centers, or does it fit solo tutors too?' },
