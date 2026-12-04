@@ -155,7 +155,7 @@ export function Header() {
     <>
       <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-2xl transition-all duration-normal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <Logo variant="icon" className="shrink-0" />
+          <Logo className="shrink-0" />
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-1 p-1.5 rounded-2xl bg-surface/90 border border-border/90 shadow-sm backdrop-blur-md">
