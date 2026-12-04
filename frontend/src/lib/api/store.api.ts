@@ -264,4 +264,6 @@ export const storeServerApi = {
     fetchStoreServer<PaginatedResult<StoreProduct>>(
       `/public/store/products${queryString ? `?${queryString}` : ''}`,
     ),
+  getPublicSettings: () =>
+    fetchStoreServer<StorePublicSettings>('/public/store/settings', 300),
 };

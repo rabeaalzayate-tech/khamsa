@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { ContentStatus, Article } from '@/types/api';
 import { getSiteUrl } from './site-url';
+import { getSoftwareCollectionProducts } from '@/features/store/software-collection/software-collection.data';
 import { STATIC_ARTICLES } from '@/data/static-articles';
 
 export type SitemapEntry = MetadataRoute.Sitemap[number];
@@ -188,10 +189,25 @@ export async function getDynamicStoreSitemapEntries(siteUrl: string): Promise<Si
       }
     }
 
+    // FiveCode Software Collection canonical pages (deduplicated if also in DB)
+    for (const software of getSoftwareCollectionProducts()) {
+      entries.push({
+        url: `${siteUrl}/FiveStore/products/${encodeURIComponent(software.slug)}`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly',
+        priority: 0.9,
+      });
+    }
+
     return entries;
   } catch (error) {
     console.warn('[sitemap] Failed to fetch dynamic store entries:', error instanceof Error ? error.message : error);
-    return [];
+    return getSoftwareCollectionProducts().map(software => ({
+      url: `${siteUrl}/FiveStore/products/${encodeURIComponent(software.slug)}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    }));
   }
 }
 

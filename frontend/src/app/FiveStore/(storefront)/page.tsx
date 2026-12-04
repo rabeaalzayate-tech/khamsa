@@ -21,6 +21,7 @@ import { storeServerApi } from '@/lib/api/store.api';
 import { getSiteUrl } from '@/lib/seo/site-url';
 import { StoreCategoryCard } from '@/features/store/components/StoreCategoryCard';
 import { StoreProductCard } from '@/features/store/components/StoreProductCard';
+import { SoftwareCollectionSection } from '@/features/store/software-collection/SoftwareCollectionSection';
 
 export const dynamic = 'force-dynamic';
 
@@ -79,12 +80,14 @@ const WHY_FIVECODE_ITEMS = [
 ];
 
 export default async function StoreHomePage() {
-  const [categories, featured, bestSellers, latestPage] = await Promise.all([
-    storeServerApi.getCategories(),
-    storeServerApi.getFeaturedProducts(6),
-    storeServerApi.getBestSellers(6),
-    storeServerApi.getProducts('limit=6&sort=newest'),
-  ]);
+  const [categories, featured, bestSellers, latestPage, publicSettings] =
+    await Promise.all([
+      storeServerApi.getCategories(),
+      storeServerApi.getFeaturedProducts(6),
+      storeServerApi.getBestSellers(6),
+      storeServerApi.getProducts('limit=6&sort=newest'),
+      storeServerApi.getPublicSettings(),
+    ]);
 
   const activeCategories = categories ?? [];
   const featuredProducts = featured ?? [];
@@ -170,6 +173,11 @@ export default async function StoreHomePage() {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+        {/* A2. FiveCode Software Collection */}
+        <SoftwareCollectionSection
+          whatsappNumber={publicSettings?.whatsappNumber ?? null}
+        />
+
         {/* B. Categories */}
         <section className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">

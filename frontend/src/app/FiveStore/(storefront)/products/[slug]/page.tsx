@@ -20,6 +20,11 @@ import { ProductPurchaseBox } from '@/features/store/components/ProductPurchaseB
 import { ProductViewTracker } from '@/features/store/components/ProductViewTracker';
 import { StoreProductCard } from '@/features/store/components/StoreProductCard';
 import { PRODUCT_TYPE_LABELS } from '@/features/store/store.types';
+import {
+  getRelatedSoftwareProducts,
+  getSoftwareCollectionProductBySlug,
+} from '@/features/store/software-collection/software-collection.data';
+import { SoftwareProductDetailView } from '@/features/store/software-collection/SoftwareProductDetailView';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,9 +39,50 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const siteUrl = getSiteUrl();
 
   if (!product || product.status !== 'PUBLISHED') {
+    const collectionProduct = getSoftwareCollectionProductBySlug(decodedSlug);
+    if (!collectionProduct) {
+      return {
+        title: 'المنتج غير موجود | FiveCode Store',
+        robots: { index: false, follow: false },
+      };
+    }
+
+    const title = collectionProduct.seo.title.ar;
+    const description = collectionProduct.seo.description.ar;
+    const canonicalUrl = `${siteUrl}/FiveStore/products/${encodeURIComponent(collectionProduct.slug)}`;
+    const ogImageUrl = `${siteUrl}${collectionProduct.assets.hero}`;
+
     return {
-      title: 'المنتج غير موجود | FiveCode Store',
-      robots: { index: false, follow: false },
+      title,
+      description,
+      keywords: collectionProduct.seo.keywords,
+      alternates: {
+        canonical: canonicalUrl,
+      },
+      robots: {
+        index: true,
+        follow: true,
+      },
+      openGraph: {
+        title,
+        description,
+        url: canonicalUrl,
+        type: 'website',
+        images: [
+          {
+            url: ogImageUrl,
+            width: 1600,
+            height: 900,
+            alt: collectionProduct.assets.alt.hero.ar,
+          },
+        ],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title,
+        description,
+        images: [ogImageUrl],
+      },
     };
   }
 
@@ -67,7 +113,73 @@ export default async function StoreProductDetailPage({ params }: ProductPageProp
   const product = await storeServerApi.getProductBySlug(decodedSlug);
 
   if (!product || product.status !== 'PUBLISHED') {
-    notFound();
+    const collectionProduct = getSoftwareCollectionProductBySlug(decodedSlug);
+    if (!collectionProduct) {
+      notFound();
+    }
+
+    const publicSettings = await storeServerApi.getPublicSettings();
+    const relatedSoftware = getRelatedSoftwareProducts(collectionProduct.slug, 3);
+    const siteUrl = getSiteUrl();
+    const canonicalUrl = `${siteUrl}/FiveStore/products/${encodeURIComponent(collectionProduct.slug)}`;
+
+    const breadcrumbJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'FiveCode Store',
+          item: `${siteUrl}/FiveStore`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Products',
+          item: `${siteUrl}/FiveStore/products`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: collectionProduct.name,
+          item: canonicalUrl,
+        },
+      ],
+    };
+
+    const softwareJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: collectionProduct.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      description: collectionProduct.seo.description.en,
+      url: canonicalUrl,
+      image: `${siteUrl}${collectionProduct.assets.hero}`,
+      brand: {
+        '@type': 'Brand',
+        name: 'FiveCode Store',
+      },
+    };
+
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+        />
+        <SoftwareProductDetailView
+          product={collectionProduct}
+          relatedProducts={relatedSoftware}
+          whatsappNumber={publicSettings?.whatsappNumber ?? null}
+        />
+      </>
+    );
   }
 
   const relatedResult = product.category?.slug
