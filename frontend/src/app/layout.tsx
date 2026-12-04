@@ -259,6 +259,7 @@ export default async function RootLayout({
           {children}
           <CookieConsent />
         </Providers>
+        {/* Vercel Web Analytics (covers educational platform + /FiveStore) */}
         <Analytics />
 
         {/* Google Tag Manager */}
