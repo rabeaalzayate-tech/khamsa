@@ -510,7 +510,7 @@ export class StoreOrderService {
       prisma.storeOrder.count({ where }),
     ]);
 
-    return createPaginatedResult(items, page, limit, total);
+    return createPaginatedResult(items, total, page, limit);
   }
 
   static async getAdminOrderById(id: string) {

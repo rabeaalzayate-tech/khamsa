@@ -67,7 +67,7 @@ export class StoreQuoteService {
       prisma.storeQuoteRequest.count({ where }),
     ]);
 
-    return createPaginatedResult(items, page, limit, total);
+    return createPaginatedResult(items, total, page, limit);
   }
 
   static async updateAdminQuote(id: string, dto: UpdateAdminQuoteDto) {

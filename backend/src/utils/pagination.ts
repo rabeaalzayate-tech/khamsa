@@ -26,16 +26,19 @@ export const createPaginatedResult = <T>(
   page: number,
   limit: number,
 ): PaginatedResult<T> => {
-  const totalPages = Math.ceil(total / limit) || 1;
+  const safeLimit = Math.max(1, limit || 10);
+  const safePage = Math.max(1, page || 1);
+  const safeTotal = Math.max(0, total || 0);
+  const totalPages = Math.ceil(safeTotal / safeLimit) || 1;
   return {
     items,
     pagination: {
-      page,
-      limit,
-      total,
+      page: safePage,
+      limit: safeLimit,
+      total: safeTotal,
       totalPages,
-      hasNextPage: page < totalPages,
-      hasPreviousPage: page > 1,
+      hasNextPage: safePage < totalPages,
+      hasPreviousPage: safePage > 1,
     },
   };
 };

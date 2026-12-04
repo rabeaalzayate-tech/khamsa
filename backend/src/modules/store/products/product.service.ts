@@ -504,7 +504,7 @@ export class StoreProductService {
     ]);
 
     const mapped = isAdmin ? items : items.map(sanitizePublicProduct);
-    return createPaginatedResult<unknown>(mapped, page, limit, total);
+    return createPaginatedResult<unknown>(mapped, total, page, limit);
   }
 
   static async getFeaturedProducts(limit = 6) {

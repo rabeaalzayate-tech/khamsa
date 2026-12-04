@@ -93,7 +93,7 @@ export class StoreCustomerService {
 
     const total = customers.length;
     const paged = customers.slice(skip, skip + limit);
-    return createPaginatedResult(paged, page, limit, total);
+    return createPaginatedResult(paged, total, page, limit);
   }
 
   static async getCustomerDetail(email: string) {

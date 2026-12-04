@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { PrivateStorageService } from '../src/modules/store/downloads/private-storage.service';
 import { assertSafeStagingEnvironment } from '../src/config/staging-safety';
+import { createPaginatedResult } from '../src/utils/pagination';
 
 describe('Phase 11.1 — Content-Disposition Security & RFC 5987 Encoding', () => {
   it('encodes Arabic filenames safely with ASCII fallback and RFC 5987 UTF-8', () => {
@@ -137,5 +138,32 @@ describe('Phase 11.1 — Staging Safety Guard Matrix', () => {
         stagingEnvironment: 'true',
       }),
     ).toThrow(/SAFETY ABORT/);
+  });
+});
+
+describe('Pagination Regression — createPaginatedResult(items, total, page, limit)', () => {
+  it('returns valid pagination metadata when total=0, page=1, limit=12', () => {
+    const res = createPaginatedResult([], 0, 1, 12);
+    expect(res.items).toEqual([]);
+    expect(res.pagination).toEqual({
+      page: 1,
+      limit: 12,
+      total: 0,
+      totalPages: 1,
+      hasNextPage: false,
+      hasPreviousPage: false,
+    });
+  });
+
+  it('calculates totalPages and hasNextPage accurately for multi-page datasets', () => {
+    const res = createPaginatedResult(['a', 'b'], 25, 2, 12);
+    expect(res.pagination).toEqual({
+      page: 2,
+      limit: 12,
+      total: 25,
+      totalPages: 3,
+      hasNextPage: true,
+      hasPreviousPage: true,
+    });
   });
 });

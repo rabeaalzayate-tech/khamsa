@@ -411,7 +411,7 @@ export class StoreDownloadService {
 
     const total = filtered.length;
     const paged = filtered.slice(skip, skip + limit);
-    return createPaginatedResult(paged, page, limit, total);
+    return createPaginatedResult(paged, total, page, limit);
   }
 
   static async getAdminEntitlementHistory(entitlementId: string) {

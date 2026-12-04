@@ -51,7 +51,7 @@ export class StorePaymentService {
       prisma.storePayment.count({ where }),
     ]);
 
-    return createPaginatedResult(items, page, limit, total);
+    return createPaginatedResult(items, total, page, limit);
   }
 
   static async confirmPayment(

@@ -604,9 +604,9 @@ export class StoreLicenseService {
         ...sanitizeLicenseRecord(lic),
         effectiveStatus: getEffectiveLicenseStatus(lic),
       })),
+      total,
       page,
       limit,
-      total,
     );
   }
 
