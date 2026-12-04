@@ -32,6 +32,7 @@ publicRouter.post(
   storeCheckoutLimiter,
   verifyStoreCsrfOrigin,
   authenticate,
+  authorize(UserRole.CUSTOMER),
   validate({ body: checkoutSchema }),
   StoreOrderController.checkout,
 );

@@ -787,4 +787,36 @@ describe('FiveCode Store — Complete RBAC, Ownership, IDOR & Session Security S
     });
     expect(adminAttempt.status).toBe(403);
   });
+
+  it('10. Blocks ADMIN and EDITOR accounts from placing customer checkout orders (403)', async () => {
+    const checkoutBody = JSON.stringify({
+      customerName: 'Staff Member',
+      customerEmail: 'admin@khamsaprogramming.com',
+      customerPhone: '+201000000112',
+      customerCountry: 'Egypt',
+      items: [{ productId: UUID_PROD, quantity: 1 }],
+    });
+
+    const adminCheckout = await fetch(`${baseUrl}/public/store/orders/checkout`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: VALID_ORIGIN,
+        Authorization: `Bearer ${adminToken}`,
+      },
+      body: checkoutBody,
+    });
+    expect(adminCheckout.status).toBe(403);
+
+    const editorCheckout = await fetch(`${baseUrl}/public/store/orders/checkout`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: VALID_ORIGIN,
+        Authorization: `Bearer ${editorToken}`,
+      },
+      body: checkoutBody,
+    });
+    expect(editorCheckout.status).toBe(403);
+  });
 });

@@ -83,7 +83,7 @@ const COUNTRIES = [
 
 export function CheckoutPageClient() {
   const router = useRouter();
-  const { user, isAuthenticated, isLoading: isAuthLoading } = useAuth();
+  const { user, isAuthenticated, canAccessDashboard, isLoading: isAuthLoading, logout } = useAuth();
   const { items, isHydrated, cartCurrency, clearCart, toCheckoutPayload, notify } =
     useCart();
 
@@ -222,6 +222,44 @@ export function CheckoutPageClient() {
               إنشاء حساب جديد
             </Button>
           </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (canAccessDashboard) {
+    return (
+      <div className="rounded-3xl border border-amber-500/35 bg-card p-8 sm:p-12 text-center space-y-5 max-w-xl mx-auto shadow-card">
+        <div className="h-14 w-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto">
+          <ShieldCheck className="h-7 w-7" />
+        </div>
+        <div className="space-y-2">
+          <h2 className="text-xl sm:text-2xl font-black text-foreground">
+            الشراء متاح لحسابات العملاء فقط
+          </h2>
+          <p className="text-xs sm:text-sm text-foreground-muted leading-relaxed">
+            أنت مسجّل الدخول حالياً بحساب إداري ({user?.role === 'ADMIN' ? 'مدير' : 'محرر'}).
+            لا يمكن إنشاء طلبات شراء من حسابات الإدارة حفاظاً على دقة تقارير المبيعات والطلبات.
+          </p>
+        </div>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <Link href="/FiveStore/admin" className="w-full sm:w-auto">
+            <Button size="lg" className="w-full font-black">
+              الانتقال إلى إدارة المتجر
+            </Button>
+          </Link>
+          <Button
+            type="button"
+            size="lg"
+            variant="outline"
+            className="w-full sm:w-auto font-bold"
+            onClick={async () => {
+              await logout();
+              router.push('/FiveStore/login?redirect=/FiveStore/checkout');
+            }}
+          >
+            تسجيل الخروج والدخول بحساب عميل
+          </Button>
         </div>
       </div>
     );
