@@ -17,7 +17,7 @@ interface StoreProductCardProps {
 export function StoreProductCard({ product }: StoreProductCardProps) {
   const { addItem, hasItem, isHydrated, openDrawer } = useCart();
   const inCart = isHydrated && hasItem(product.id);
-  const productUrl = `/FiveStore/product/${encodeURIComponent(product.slug)}`;
+  const productUrl = `/FiveStore/products/${encodeURIComponent(product.slug)}`;
   const visibleTechs = Array.isArray(product.technologies)
     ? product.technologies.slice(0, 4)
     : [];

@@ -179,7 +179,7 @@ export async function getDynamicStoreSitemapEntries(siteUrl: string): Promise<Si
         if (typeof prod.slug === 'string' && prod.slug.trim()) {
           const rawDate = prod.updatedAt || prod.publishedAt;
           entries.push({
-            url: `${siteUrl}/FiveStore/product/${encodeURIComponent(prod.slug.trim())}`,
+            url: `${siteUrl}/FiveStore/products/${encodeURIComponent(prod.slug.trim())}`,
             lastModified: rawDate ? new Date(rawDate) : new Date(),
             changeFrequency: 'weekly',
             priority: 0.9,

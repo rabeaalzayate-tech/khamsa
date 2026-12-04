@@ -118,7 +118,7 @@ export function CartDrawer() {
 
                   <div className="flex-1 min-w-0 space-y-1">
                     <Link
-                      href={`/FiveStore/product/${encodeURIComponent(item.slug)}`}
+                      href={`/FiveStore/products/${encodeURIComponent(item.slug)}`}
                       onClick={closeDrawer}
                       className="block text-xs font-black text-foreground hover:text-primary truncate"
                     >

@@ -205,7 +205,7 @@ export function CartPageClient() {
                 className="rounded-2xl border border-border bg-card p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center"
               >
                 <Link
-                  href={`/FiveStore/product/${encodeURIComponent(item.slug)}`}
+                  href={`/FiveStore/products/${encodeURIComponent(item.slug)}`}
                   className="relative h-24 w-full sm:w-32 shrink-0 rounded-xl overflow-hidden bg-surface border border-border block"
                 >
                   {item.thumbnail ? (
@@ -236,7 +236,7 @@ export function CartPageClient() {
                   </div>
 
                   <Link
-                    href={`/FiveStore/product/${encodeURIComponent(item.slug)}`}
+                    href={`/FiveStore/products/${encodeURIComponent(item.slug)}`}
                     className="block text-base font-black text-foreground hover:text-primary transition-colors truncate"
                   >
                     {item.name}
