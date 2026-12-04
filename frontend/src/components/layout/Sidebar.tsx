@@ -16,6 +16,12 @@ import {
   ShieldCheck,
   UserCircle,
   Link2,
+  Store,
+  Package,
+  FolderKanban,
+  ShoppingBag,
+  BarChart3,
+  Download,
 } from 'lucide-react';
 import { Logo } from '../shared/Logo';
 import { cn } from '@/lib/utils/cn';
@@ -33,6 +39,7 @@ const navItems = [
   { label: 'الفيديوهات', href: '/dashboard/videos', icon: Video },
   { label: 'الروابط المميزة', href: '/dashboard/featured-links', icon: Link2 },
   { label: 'الوسائط', href: '/dashboard/media', icon: ImageIcon },
+  { label: 'إدارة FiveStore', href: '/FiveStore/admin', icon: Store, adminOnly: true },
   { label: 'المستخدمون', href: '/dashboard/users', icon: Users, adminOnly: true },
   { label: 'الملف الشخصي', href: '/dashboard/profile', icon: UserCircle },
   { label: 'إعدادات المنصة', href: '/dashboard/settings', icon: Settings, adminOnly: true },

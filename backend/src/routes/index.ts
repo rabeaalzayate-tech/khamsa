@@ -20,6 +20,10 @@ import {
 } from '../modules/featured-links/featured-link.routes';
 import { backupRoutes } from '../modules/backup/backup.routes';
 import contactRoutes from '../modules/contact/contact.routes';
+import {
+  publicStoreRouter,
+  adminStoreRouter,
+} from '../modules/store/store.routes';
 import { prisma } from '../config/prisma.config';
 import { ApiResponse } from '../utils/api-response';
 
@@ -61,6 +65,7 @@ publicRouter.use('/videos', publicVideoRoutes);
 publicRouter.use('/settings', publicSettingsRoutes);
 publicRouter.use('/featured-links', publicFeaturedLinkRoutes);
 publicRouter.use('/contact', contactRoutes);
+publicRouter.use('/store', publicStoreRouter);
 router.use('/public', publicRouter);
 
 // ============================================
@@ -74,6 +79,7 @@ adminRouter.use('/featured-links', adminFeaturedLinkRoutes);
 adminRouter.use('/media', mediaRoutes);
 adminRouter.use('/settings', adminSettingsRoutes);
 adminRouter.use('/backups', backupRoutes);
+adminRouter.use('/store', adminStoreRouter);
 router.use('/admin', adminRouter);
 
 export const apiRoutes = router;

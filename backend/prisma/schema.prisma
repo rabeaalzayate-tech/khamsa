@@ -40,6 +40,8 @@ model User {
   articles    Article[]
   videos      Video[]
   media       Media[]
+  verifiedStorePayments StorePayment[]
+  storeOrderActivities  StoreOrderActivity[]
 
   @@map("users")
 }
@@ -145,4 +147,498 @@ model Settings {
   updatedAt       DateTime @updatedAt
 
   @@map("settings")
+}
+
+// ============================================
+// FiveCode Store Models
+// ============================================
+
+enum StoreCurrency {
+  EGP
+  USD
+}
+
+enum StoreProductType {
+  FRONTEND_SOURCE
+  BACKEND_SOURCE
+  FULL_STACK
+  UI_TEMPLATE
+  SCRIPT
+  STARTER_KIT
+  GRADUATION_PROJECT
+  DIGITAL_DOCUMENT
+  OTHER
+  DIGITAL_ASSET
+  SOFTWARE_SYSTEM
+  SOURCE_CODE
+  VIDEO_TEMPLATE
+  GRAPHIC_ASSET
+  MOBILE_APPLICATION
+  SAAS_STARTER_KIT
+  DIGITAL_SERVICE
+  CUSTOM_SOFTWARE
+}
+
+enum StoreDeliveryType {
+  INSTANT_DOWNLOAD
+  LICENSE_ACTIVATION
+  INSTALLATION_SERVICE
+  MANUAL_DELIVERY
+  CUSTOM_QUOTE
+}
+
+enum StoreLicenseType {
+  SINGLE_USER
+  SINGLE_DEVICE
+  SINGLE_DOMAIN
+  MULTI_DEVICE
+  MULTI_DOMAIN
+  COMMERCIAL
+  DEVELOPER
+  UNLIMITED
+}
+
+enum StoreLicenseStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+  SUSPENDED
+}
+
+enum StoreInstallationStatus {
+  NOT_REQUIRED
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum StoreQuoteStatus {
+  PENDING
+  REVIEWED
+  QUOTED
+  ACCEPTED
+  REJECTED
+  CONVERTED
+}
+
+enum StoreUpdatePolicy {
+  FREE_LIFETIME
+  FREE_FOR_DURATION
+  PAID_UPGRADE
+  NONE
+}
+
+enum StoreProductStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+  OUT_OF_STOCK
+}
+
+enum StorePaymentMethod {
+  WHATSAPP
+  MANUAL_TRANSFER
+  PAYMOB
+  STRIPE
+  PAYPAL
+}
+
+enum StorePaymentStatus {
+  PENDING
+  UNDER_REVIEW
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum StoreOrderStatus {
+  PENDING
+  AWAITING_PAYMENT
+  PAYMENT_UNDER_REVIEW
+  PROCESSING
+  COMPLETED
+  CANCELLED
+  REFUNDED
+}
+
+enum StoreCouponType {
+  PERCENTAGE
+  FIXED
+}
+
+model StoreCategory {
+  id          String          @id @default(uuid())
+  name        String          @db.VarChar(150)
+  slug        String          @unique @db.VarChar(180)
+  description String?         @db.Text
+  image       String?         @db.Text
+  parentId    String?         @db.VarChar(255)
+  parent      StoreCategory?  @relation("StoreCategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children    StoreCategory[] @relation("StoreCategoryHierarchy")
+  isActive    Boolean         @default(true)
+  sortOrder   Int             @default(0)
+  products    StoreProduct[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@index([parentId])
+  @@map("store_categories")
+}
+
+model StoreProduct {
+  id                  String             @id @default(uuid())
+  name                String             @db.VarChar(255)
+  slug                String             @unique @db.VarChar(255)
+  shortDescription    String             @db.Text
+  description         String             @db.LongText
+  categoryId          String             @db.VarChar(255)
+  category            StoreCategory      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  tags                Json
+  productType         StoreProductType   @default(FULL_STACK)
+  technologies        Json
+  programmingLanguage String?            @db.VarChar(100)
+  framework           String?            @db.VarChar(100)
+  difficultyLevel     String?            @db.VarChar(50)
+  version             String             @default("1.0.0") @db.VarChar(50)
+  thumbnail           String?            @db.Text
+  gallery             Json
+  demoUrl             String?            @db.Text
+  videoUrl            String?            @db.Text
+  currency            StoreCurrency      @default(EGP)
+  originalPriceMinor  Int
+  salePriceMinor      Int?
+  discountPercent     Int                @default(0)
+  discountEndsAt      DateTime?
+  features            Json
+  requirements        Json
+  includedFiles       Json
+  installGuide        String?            @db.LongText
+  documentation       String?            @db.LongText
+  changelog           Json?
+  faq                 Json?
+  digitalFiles        Json
+  status              StoreProductStatus @default(DRAFT)
+  isFeatured          Boolean            @default(false)
+  isBestSeller        Boolean            @default(false)
+  isNewArrival        Boolean            @default(false)
+  maxLicenses                 Int?
+  deliveryType                StoreDeliveryType       @default(INSTANT_DOWNLOAD)
+  supportedDeliveryTypes      Json?
+  licenseType                 StoreLicenseType?
+  maxActivations              Int                     @default(1)
+  licenseDurationDays         Int?
+  installationRequired        Boolean                 @default(false)
+  installationStatusDefault   StoreInstallationStatus @default(NOT_REQUIRED)
+  supportDurationDays         Int?
+  updatePolicy                StoreUpdatePolicy       @default(FREE_LIFETIME)
+  documentationUrl            String?                 @db.Text
+  productMetadata             Json?
+  salesCount                  Int                     @default(0)
+  seo                         Json?
+  publishedAt                 DateTime?
+  createdAt                   DateTime                @default(now())
+  updatedAt                   DateTime                @updatedAt
+
+  orderItems                  StoreOrderItem[]
+  downloads                   StoreDownload[]
+  licenses                    SoftwareLicense[]
+  versions                    StoreProductVersion[]
+  quoteRequests               StoreQuoteRequest[]
+
+  @@index([status, publishedAt])
+  @@index([categoryId, status])
+  @@index([isFeatured, status])
+  @@index([isBestSeller, status])
+  @@index([currency, status])
+  @@map("store_products")
+}
+
+model StoreOrder {
+  id              String             @id @default(uuid())
+  orderNumber     String             @unique @db.VarChar(50)
+  idempotencyKey  String?            @unique @db.VarChar(120)
+  customerName    String             @db.VarChar(255)
+  customerEmail   String             @db.VarChar(255)
+  customerPhone   String             @db.VarChar(50)
+  customerCountry String             @db.VarChar(100)
+  notes           String?            @db.Text
+  currency        StoreCurrency      @default(EGP)
+  subtotalMinor   Int
+  discountMinor   Int                @default(0)
+  totalMinor      Int
+  couponCode      String?            @db.VarChar(50)
+  paymentMethod   StorePaymentMethod @default(WHATSAPP)
+  paymentStatus   StorePaymentStatus @default(PENDING)
+  orderStatus     StoreOrderStatus   @default(AWAITING_PAYMENT)
+  accessTokenHash    String             @db.VarChar(255)
+  tokenCreatedAt     DateTime           @default(now())
+  tokenExpiresAt     DateTime?
+  tokenRevokedAt     DateTime?
+  tokenLastUsedAt    DateTime?
+  claimCodeHash      String?            @db.VarChar(255)
+  claimCodeExpiresAt DateTime?
+  claimCodeUsedAt    DateTime?
+  internalNotes      String?            @db.Text
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  items              StoreOrderItem[]
+  payments           StorePayment[]
+  downloads          StoreDownload[]
+  licenses           SoftwareLicense[]
+  activities         StoreOrderActivity[]
+
+  @@index([customerEmail])
+  @@index([paymentStatus, orderStatus])
+  @@index([createdAt])
+  @@index([claimCodeHash])
+  @@map("store_orders")
+}
+
+model StoreOrderItem {
+  id              String        @id @default(uuid())
+  orderId         String        @db.VarChar(255)
+  order           StoreOrder    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId       String?       @db.VarChar(255)
+  product         StoreProduct? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName     String        @db.VarChar(255)
+  productSlug     String        @db.VarChar(255)
+  productType     StoreProductType
+  thumbnail       String?       @db.Text
+  quantity        Int           @default(1)
+  unitPriceMinor  Int
+  discountMinor   Int           @default(0)
+  totalMinor      Int
+  currency             StoreCurrency
+  snapshot             Json?
+  selectedDeliveryType StoreDeliveryType?
+  installationStatus   StoreInstallationStatus @default(NOT_REQUIRED)
+  installationNotes    String?                 @db.Text
+  createdAt            DateTime                @default(now())
+  updatedAt            DateTime                @updatedAt
+
+  licenses             SoftwareLicense[]
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("store_order_items")
+}
+
+model StorePayment {
+  id           String             @id @default(uuid())
+  orderId      String             @db.VarChar(255)
+  order        StoreOrder         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  method       StorePaymentMethod @default(WHATSAPP)
+  amountMinor  Int
+  currency     StoreCurrency
+  status       StorePaymentStatus @default(PENDING)
+  reference    String?            @db.VarChar(255)
+  verifiedById String?            @db.VarChar(255)
+  verifiedBy   User?              @relation(fields: [verifiedById], references: [id], onDelete: SetNull)
+  verifiedAt   DateTime?
+  notes        String?            @db.Text
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  @@index([orderId])
+  @@index([status, createdAt])
+  @@index([verifiedById])
+  @@map("store_payments")
+}
+
+model StoreDownload {
+  id             String       @id @default(uuid())
+  orderId        String       @db.VarChar(255)
+  order          StoreOrder   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String       @db.VarChar(255)
+  product        StoreProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customerEmail  String       @db.VarChar(255)
+  files          Json
+  isActive       Boolean      @default(true)
+  downloadLimit  Int          @default(5)
+  downloadCount  Int          @default(0)
+  expiresAt      DateTime?
+  lastDownloadAt DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([orderId, productId])
+  @@index([customerEmail])
+  @@index([isActive, expiresAt])
+  @@map("store_downloads")
+}
+
+model StoreOrderActivity {
+  id         String     @id @default(uuid())
+  orderId    String     @db.VarChar(255)
+  order      StoreOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  action     String     @db.VarChar(100)
+  fromStatus String?    @db.VarChar(50)
+  toStatus   String?    @db.VarChar(50)
+  actorId    String?    @db.VarChar(255)
+  actor      User?      @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorType  String     @default("SYSTEM") @db.VarChar(30)
+  metadata   Json?
+  createdAt  DateTime   @default(now())
+
+  @@index([orderId, createdAt])
+  @@index([actorId])
+  @@map("store_order_activities")
+}
+
+model StoreSettings {
+  id                  String        @id @default(uuid())
+  storeName           String        @default("FiveCode Store") @db.VarChar(150)
+  storeDescription    String?       @db.Text
+  whatsappNumber      String        @default("") @db.VarChar(30)
+  defaultCurrency     StoreCurrency @default(EGP)
+  supportedCurrencies Json
+  storeEmail          String?       @db.VarChar(255)
+  supportInfo         String?       @db.Text
+  orderNumberPrefix   String        @default("FC") @db.VarChar(16)
+  downloadExpiryDays  Int           @default(30)
+  maxDownloadAttempts Int           @default(5)
+  isStoreAvailable    Boolean       @default(true)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@map("store_settings")
+}
+
+model StoreCoupon {
+  id             String          @id @default(uuid())
+  code           String          @unique @db.VarChar(50)
+  type           StoreCouponType @default(PERCENTAGE)
+  value          Int
+  currency       StoreCurrency?
+  minOrderMinor  Int?
+  maxUses        Int?
+  usedCount      Int             @default(0)
+  isActive       Boolean         @default(true)
+  startsAt       DateTime?
+  expiresAt      DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([isActive, expiresAt])
+  @@map("store_coupons")
+}
+
+enum StoreAnalyticsEventType {
+  PRODUCT_VIEW
+  ADD_TO_CART
+  CHECKOUT_STARTED
+  ORDER_CREATED
+  PAYMENT_CONFIRMED
+}
+
+model StoreAnalyticsEvent {
+  id        String                  @id @default(uuid())
+  eventType StoreAnalyticsEventType
+  productId String?                 @db.VarChar(255)
+  orderId   String?                 @db.VarChar(255)
+  sessionId String                  @db.VarChar(100)
+  currency  StoreCurrency?
+  createdAt DateTime                @default(now())
+
+  @@index([eventType, createdAt])
+  @@index([productId, eventType, createdAt])
+  @@index([sessionId, eventType])
+  @@map("store_analytics_events")
+}
+
+model SoftwareLicense {
+  id                 String             @id @default(uuid())
+  orderId            String             @db.VarChar(255)
+  order              StoreOrder         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderItemId        String             @unique @db.VarChar(255)
+  orderItem          StoreOrderItem     @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  productId          String             @db.VarChar(255)
+  product            StoreProduct       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customerEmail      String             @db.VarChar(255)
+  customerReference  String             @db.VarChar(255)
+  licenseKeyHash     String             @unique @db.VarChar(255)
+  licenseKeyLast4    String             @db.VarChar(16)
+  licenseType        StoreLicenseType   @default(SINGLE_DOMAIN)
+  status             StoreLicenseStatus @default(ACTIVE)
+  maxActivations     Int                @default(1)
+  currentActivations Int                @default(0)
+  issuedAt           DateTime           @default(now())
+  startsAt           DateTime           @default(now())
+  expiresAt          DateTime?
+  revokedAt          DateTime?
+  revokeReason       String?            @db.VarChar(500)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  activations        SoftwareLicenseActivation[]
+
+  @@index([orderId])
+  @@index([productId, status])
+  @@index([customerEmail])
+  @@index([status, expiresAt])
+  @@map("store_software_licenses")
+}
+
+model SoftwareLicenseActivation {
+  id                       String          @id @default(uuid())
+  licenseId                String          @db.VarChar(255)
+  license                  SoftwareLicense @relation(fields: [licenseId], references: [id], onDelete: Cascade)
+  activationIdentifierHash String          @db.VarChar(255)
+  activationLabel          String?         @db.VarChar(100)
+  activationType           String          @default("DEVICE") @db.VarChar(30)
+  status                   String          @default("ACTIVE") @db.VarChar(30)
+  activatedAt              DateTime        @default(now())
+  lastValidatedAt          DateTime        @default(now())
+  deactivatedAt            DateTime?
+
+  @@unique([licenseId, activationIdentifierHash])
+  @@index([licenseId, status])
+  @@map("store_software_license_activations")
+}
+
+model StoreProductVersion {
+  id                  String       @id @default(uuid())
+  productId           String       @db.VarChar(255)
+  product             StoreProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+  version             String       @db.VarChar(50)
+  releaseDate         DateTime     @default(now())
+  releaseNotes        String?      @db.Text
+  changelog           Json
+  files               Json
+  minimumRequirements Json?
+  isPaidUpdate        Boolean      @default(false)
+  isPublished         Boolean      @default(true)
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  @@unique([productId, version])
+  @@index([productId, isPublished, releaseDate])
+  @@map("store_product_versions")
+}
+
+model StoreQuoteRequest {
+  id                String           @id @default(uuid())
+  quoteNumber       String           @unique @db.VarChar(50)
+  productId         String?          @db.VarChar(255)
+  product           StoreProduct?    @relation(fields: [productId], references: [id], onDelete: SetNull)
+  customerName      String           @db.VarChar(255)
+  customerEmail     String           @db.VarChar(255)
+  customerPhone     String           @db.VarChar(50)
+  customerCountry   String           @db.VarChar(100)
+  requirements      String           @db.Text
+  budgetRange       String?          @db.VarChar(100)
+  status            StoreQuoteStatus @default(PENDING)
+  quotedAmountMinor Int?
+  quotedCurrency    StoreCurrency?
+  adminNotes        String?          @db.Text
+  convertedOrderId  String?          @db.VarChar(255)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@index([status, createdAt])
+  @@index([customerEmail])
+  @@map("store_quote_requests")
 }

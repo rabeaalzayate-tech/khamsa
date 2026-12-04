@@ -4,10 +4,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Home, BookOpen, Video, Info, Mail, Sparkles, Layers, Link2, Code2, GraduationCap, ChevronDown, Compass } from 'lucide-react';
+import { Menu, X, Home, BookOpen, Video, Info, Mail, Sparkles, Layers, Link2, Code2, GraduationCap, ChevronDown, Compass, Store, ShoppingCart } from 'lucide-react';
 import { Logo } from '../shared/Logo';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { Button } from '../ui/Button';
+import { useCart } from '@/features/store/cart/CartContext';
+import { CartDrawer } from '@/features/store/components/CartDrawer';
 import {
   FacebookIcon,
   TikTokIcon,
@@ -24,6 +26,7 @@ export function Header() {
   const desktopDocumentationMenuRef = useRef<HTMLDivElement>(null);
   const tabletDocumentationMenuRef = useRef<HTMLDivElement>(null);
   const mobileDocumentationMenuRef = useRef<HTMLDivElement>(null);
+  const { itemCount, isHydrated, openDrawer } = useCart();
 
   useEffect(() => {
     setMounted(true);
@@ -78,6 +81,7 @@ export function Header() {
   const navLinks = [
     { label: 'الرئيسية', href: '/', icon: Home },
     { label: 'الأكاديمية', href: '/academy', icon: GraduationCap },
+    { label: 'FiveStore', href: '/FiveStore', icon: Store },
     { label: 'المقالات', href: '/articles', icon: BookOpen },
     { label: 'الفيديوهات', href: '/videos', icon: Video },
     { label: 'دليل الروابط', href: '/links', icon: Link2 },
@@ -215,6 +219,19 @@ export function Header() {
 
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-3">
+            <button
+              type="button"
+              onClick={openDrawer}
+              aria-label="فتح سلة المشتريات"
+              className="relative p-2.5 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-primary/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              {isHydrated && itemCount > 0 && (
+                <span className="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono font-black flex items-center justify-center">
+                  {itemCount}
+                </span>
+              )}
+            </button>
             <ThemeToggle />
             <Link href="/frontend">
               <Button size="sm" className="font-black bg-primary text-primary-foreground hover:bg-primary-hover shadow-md shadow-primary/20 gap-1.5 px-4 py-2 rounded-xl text-xs">
@@ -257,6 +274,19 @@ export function Header() {
             <ThemeToggle variant="compact" />
             <button
               type="button"
+              onClick={openDrawer}
+              aria-label="فتح سلة المشتريات"
+              className="relative p-2.5 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-primary/40 transition-colors"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              {isHydrated && itemCount > 0 && (
+                <span className="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono font-black flex items-center justify-center">
+                  {itemCount}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
               onClick={() => setMobileMenuOpen(true)}
               className="p-2.5 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-primary/40 focus:outline-none transition-colors"
               aria-label="فتح القائمة الجانبية"
@@ -266,9 +296,35 @@ export function Header() {
             </button>
           </div>
 
-          {/* Mobile Actions: ThemeToggle + Hamburger Button */}
+          {/* Mobile Actions: Cart + ThemeToggle + Hamburger Button */}
           <div className="flex md:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={openDrawer}
+              aria-label="فتح سلة المشتريات"
+              className="relative p-2 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-primary/40 transition-colors"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              {isHydrated && itemCount > 0 && (
+                <span className="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono font-black flex items-center justify-center">
+                  {itemCount}
+                </span>
+              )}
+            </button>
             <ThemeToggle variant="compact" />
+            <button
+              type="button"
+              onClick={openDrawer}
+              aria-label="فتح سلة المشتريات"
+              className="relative p-2.5 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-primary/40 transition-colors"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              {isHydrated && itemCount > 0 && (
+                <span className="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono font-black flex items-center justify-center">
+                  {itemCount}
+                </span>
+              )}
+            </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -467,6 +523,7 @@ export function Header() {
         </div>,
         document.body
       )}
+      <CartDrawer />
     </>
   );
 }

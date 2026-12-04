@@ -5,7 +5,7 @@ import {
   DeleteObjectCommand,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { r2Client, R2_CONFIG } from '../../config/r2.config';
+import { r2CmsClient, R2_CONFIG } from '../../config/r2.config';
 import { prisma } from '../../config/prisma.config';
 import { ListMediaQueryDto, PresignedUrlDto } from './media.validation';
 import { PaginatedResult } from '../../types/common.types';
@@ -48,7 +48,7 @@ export class MediaService {
     });
 
     try {
-      await r2Client.send(command);
+      await r2CmsClient.send(command);
     } catch (error) {
       const errorMsg = error instanceof Error ? error.message : String(error);
       console.error('Cloudflare R2 Upload Error:', errorMsg);
@@ -91,7 +91,7 @@ export class MediaService {
 
     try {
       // Presigned URL valid for 15 minutes (900s)
-      const uploadUrl = await getSignedUrl(r2Client, command, { expiresIn: 900 });
+      const uploadUrl = await getSignedUrl(r2CmsClient, command, { expiresIn: 900 });
       const publicUrl = `${R2_CONFIG.publicUrl}/${key}`;
 
       return {
@@ -157,7 +157,7 @@ export class MediaService {
     });
 
     try {
-      await r2Client.send(command);
+      await r2CmsClient.send(command);
     } catch (error) {
       console.warn(`Failed to delete object '${media.key}' from R2:`, error);
     }

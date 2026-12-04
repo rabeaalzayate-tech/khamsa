@@ -61,6 +61,51 @@ const nextConfig: NextConfig = {
         destination: '/dashboard/:path*',
         permanent: false,
       },
+      {
+        source: '/store',
+        destination: '/FiveStore',
+        permanent: false,
+      },
+      {
+        source: '/store/:path*',
+        destination: '/FiveStore/:path*',
+        permanent: false,
+      },
+      {
+        source: '/cart',
+        destination: '/FiveStore/cart',
+        permanent: false,
+      },
+      {
+        source: '/checkout',
+        destination: '/FiveStore/checkout',
+        permanent: false,
+      },
+      {
+        source: '/my-downloads',
+        destination: '/FiveStore/my-downloads',
+        permanent: false,
+      },
+      {
+        source: '/my-licenses',
+        destination: '/FiveStore/my-licenses',
+        permanent: false,
+      },
+      {
+        source: '/order/:path*',
+        destination: '/FiveStore/order/:path*',
+        permanent: false,
+      },
+      {
+        source: '/dashboard/store',
+        destination: '/FiveStore/admin',
+        permanent: false,
+      },
+      {
+        source: '/dashboard/store/:path*',
+        destination: '/FiveStore/admin/:path*',
+        permanent: false,
+      },
     ];
   },
   async headers() {

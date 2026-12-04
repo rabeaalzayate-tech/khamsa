@@ -1,4 +1,5 @@
-import express, { Application, Request, Response } from 'express';
+import express, { Application, NextFunction, Request, Response } from 'express';
+import crypto from 'crypto';
 import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
@@ -11,6 +12,7 @@ import { apiRoutes } from './routes';
 import { apiLimiter } from './middlewares/rate-limiter.middleware';
 import { notFoundHandler } from './middlewares/not-found.middleware';
 import { errorHandler } from './middlewares/error.middleware';
+import { ApiError } from './utils/api-error';
 import { ApiResponse } from './utils/api-response';
 
 export const createApp = (): Application => {
@@ -18,6 +20,18 @@ export const createApp = (): Application => {
 
   // Trust reverse proxy (Cloudflare, Nginx, etc.)
   app.set('trust proxy', 1);
+
+  // Request ID tracing (never logs secrets or tokens)
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    const incomingId = req.headers['x-request-id'];
+    const requestId =
+      typeof incomingId === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(incomingId)
+        ? incomingId
+        : crypto.randomUUID();
+    (req as Request & { requestId?: string }).requestId = requestId;
+    res.setHeader('X-Request-Id', requestId);
+    next();
+  });
 
   // Security headers
   app.use(
@@ -27,20 +41,19 @@ export const createApp = (): Application => {
     }),
   );
 
-  // CORS configuration
-  const allowedOrigins = getAllowedOrigins();
+  // CORS configuration (never allow wildcard '*' when credentials: true)
+  const allowedOrigins = getAllowedOrigins().filter(o => o !== '*');
   app.use(
     cors({
       origin: (origin, callback) => {
         if (
           !origin ||
           allowedOrigins.includes(origin) ||
-          allowedOrigins.includes('*') ||
-          origin.endsWith('.vercel.app')
+          (env.NODE_ENV !== 'production' && origin.endsWith('.vercel.app'))
         ) {
           callback(null, true);
         } else {
-          callback(new Error(`CORS origin '${origin}' not allowed`));
+          callback(ApiError.forbidden(`CORS origin '${origin}' not allowed`));
         }
       },
       credentials: true,

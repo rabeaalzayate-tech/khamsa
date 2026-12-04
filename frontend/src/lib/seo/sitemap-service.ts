@@ -51,6 +51,8 @@ export function getStaticSitemapEntries(siteUrl: string): SitemapEntry[] {
     { path: '/frontend/react', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/articles', changeFrequency: 'daily', priority: 0.9 },
     { path: '/videos', changeFrequency: 'daily', priority: 0.9 },
+    { path: '/FiveStore', changeFrequency: 'daily', priority: 0.9 },
+    { path: '/FiveStore/products', changeFrequency: 'daily', priority: 0.9 },
     { path: '/about', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/contact', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/privacy-policy', changeFrequency: 'monthly', priority: 0.6 },
@@ -130,22 +132,88 @@ export async function getDynamicArticleSitemapEntries(siteUrl: string): Promise<
 }
 
 /**
+ * 4. Dynamic FiveCode Store Categories & Published Products
+ */
+export async function getDynamicStoreSitemapEntries(siteUrl: string): Promise<SitemapEntry[]> {
+  try {
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL ||
+      (process.env.NODE_ENV === 'production' || process.env.VERCEL
+        ? 'https://api.khamsaprogramming.com/api/v1'
+        : 'http://localhost:5000/api/v1');
+
+    const [catRes, prodRes] = await Promise.all([
+      fetch(`${apiUrl}/public/store/categories`, {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+      }),
+      fetch(`${apiUrl}/public/store/products?limit=1000`, {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+      }),
+    ]);
+
+    const entries: SitemapEntry[] = [];
+
+    if (catRes.ok) {
+      const catJson = (await catRes.json()) as {
+        data?: Array<{ slug?: string; updatedAt?: string }>;
+      };
+      for (const cat of catJson?.data ?? []) {
+        if (typeof cat.slug === 'string' && cat.slug.trim()) {
+          entries.push({
+            url: `${siteUrl}/FiveStore/category/${encodeURIComponent(cat.slug.trim())}`,
+            lastModified: cat.updatedAt ? new Date(cat.updatedAt) : new Date(),
+            changeFrequency: 'weekly',
+            priority: 0.8,
+          });
+        }
+      }
+    }
+
+    if (prodRes.ok) {
+      const prodJson = (await prodRes.json()) as {
+        data?: { items?: Array<{ slug?: string; updatedAt?: string; publishedAt?: string }> };
+      };
+      for (const prod of prodJson?.data?.items ?? []) {
+        if (typeof prod.slug === 'string' && prod.slug.trim()) {
+          const rawDate = prod.updatedAt || prod.publishedAt;
+          entries.push({
+            url: `${siteUrl}/FiveStore/product/${encodeURIComponent(prod.slug.trim())}`,
+            lastModified: rawDate ? new Date(rawDate) : new Date(),
+            changeFrequency: 'weekly',
+            priority: 0.9,
+          });
+        }
+      }
+    }
+
+    return entries;
+  } catch (error) {
+    console.warn('[sitemap] Failed to fetch dynamic store entries:', error instanceof Error ? error.message : error);
+    return [];
+  }
+}
+
+/**
  * Master Sitemap Builder
  * Combines all static, educational, and dynamic resources.
  */
 export async function buildDynamicSitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
 
-  const [staticPages, staticArticles, dynamicArticles] = await Promise.all([
+  const [staticPages, staticArticles, dynamicArticles, dynamicStore] = await Promise.all([
     Promise.resolve(getStaticSitemapEntries(siteUrl)),
     Promise.resolve(getStaticArticleSitemapEntries(siteUrl)),
     getDynamicArticleSitemapEntries(siteUrl).catch(() => [] as SitemapEntry[]),
+    getDynamicStoreSitemapEntries(siteUrl).catch(() => [] as SitemapEntry[]),
   ]);
 
   const allEntries: SitemapEntry[] = [
     ...staticPages,
     ...staticArticles,
     ...dynamicArticles,
+    ...dynamicStore,
   ];
 
   // URL Validation and Deduplication
