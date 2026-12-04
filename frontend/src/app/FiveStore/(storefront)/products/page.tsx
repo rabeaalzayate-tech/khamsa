@@ -3,7 +3,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronLeft, Store } from 'lucide-react';
 import { getSiteUrl } from '@/lib/seo/site-url';
+import { storeServerApi } from '@/lib/api/store.api';
 import { StoreCatalogExplorer } from '@/features/store/components/StoreCatalogExplorer';
+import { SoftwareCollectionSection } from '@/features/store/software-collection/SoftwareCollectionSection';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = getSiteUrl();
@@ -17,7 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function StoreProductsPage() {
+export default async function StoreProductsPage() {
+  const publicSettings = await storeServerApi.getPublicSettings();
+
   return (
     <div className="min-h-screen bg-background text-foreground" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -51,6 +57,11 @@ export default function StoreProductsPage() {
             لاحتياجك.
           </p>
         </header>
+
+        <SoftwareCollectionSection
+          enableFilter
+          whatsappNumber={publicSettings?.whatsappNumber ?? null}
+        />
 
         <StoreCatalogExplorer />
       </div>
