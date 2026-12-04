@@ -314,19 +314,6 @@ export function Header() {
             <ThemeToggle variant="compact" />
             <button
               type="button"
-              onClick={openDrawer}
-              aria-label="فتح سلة المشتريات"
-              className="relative p-2.5 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-primary/40 transition-colors"
-            >
-              <ShoppingCart className="h-4 w-4" />
-              {isHydrated && itemCount > 0 && (
-                <span className="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono font-black flex items-center justify-center">
-                  {itemCount}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
               onClick={() => setMobileMenuOpen(true)}
               className="p-2 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-primary/40 focus:outline-none transition-colors"
               aria-label="فتح القائمة الجانبية"
