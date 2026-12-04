@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   Code2,
-  Sparkles,
   Flame,
   Clock,
   ShieldCheck,
@@ -102,7 +101,6 @@ export default async function StoreHomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
               <Badge variant="gold" size="md" className="font-mono">
-                <Sparkles className="h-3.5 w-3.5" />
                 <span>FiveCode Store — مشاريع حقيقية.. كود جاهز.. تعلم أسرع</span>
               </Badge>
 
@@ -218,7 +216,7 @@ export default async function StoreHomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-primary text-xs font-black">
-                <Sparkles className="h-4 w-4" />
+                <Layers className="h-4 w-4" />
                 <span>مختارات FiveCode</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-foreground">

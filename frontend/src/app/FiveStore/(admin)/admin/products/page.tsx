@@ -13,7 +13,6 @@ import {
   Code2,
   CheckCircle2,
   Archive,
-  Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -236,7 +235,6 @@ export default function AdminStoreProductsPage() {
               }
               className="gap-1.5 text-xs"
             >
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
               <span>تمييز</span>
             </Button>
           </div>

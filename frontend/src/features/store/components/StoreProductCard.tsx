@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Code2, Sparkles, ArrowLeft, Layers, ShoppingCart, Check } from 'lucide-react';
+import { Code2, ArrowLeft, Layers, ShoppingCart, Check } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { ProductPrice } from './ProductPrice';
@@ -67,7 +67,6 @@ export function StoreProductCard({ product }: StoreProductCardProps) {
 
           {product.isFeatured && (
             <Badge variant="gold" size="sm" className="backdrop-blur-md bg-background/85">
-              <Sparkles className="h-3 w-3" />
               <span>مميز</span>
             </Badge>
           )}

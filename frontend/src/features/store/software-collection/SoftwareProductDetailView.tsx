@@ -39,7 +39,6 @@ import {
   ScanBarcode,
   ShieldAlert,
   ShoppingBag,
-  Sparkles,
   Stethoscope,
   Truck,
   UserCheck,
@@ -200,7 +199,6 @@ export function SoftwareProductDetailView({
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${product.theme.badgeClass}`}
               >
-                <Sparkles className="h-3.5 w-3.5" />
                 <span>{product.category[locale]}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/80">

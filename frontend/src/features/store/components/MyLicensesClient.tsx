@@ -10,7 +10,6 @@ import {
   Check,
   Copy,
   FileText,
-  Sparkles,
   Laptop,
   ShoppingBag,
 } from 'lucide-react';
@@ -343,7 +342,6 @@ export function MyLicensesClient() {
                 )}
                 {hasNewVersion && lic.latestVersion && (
                   <span className="inline-flex items-center gap-1.5 font-bold text-emerald-400">
-                    <Sparkles className="h-3.5 w-3.5" />
                     <span>
                       يتوفر تحديث v{lic.latestVersion.version}{' '}
                       {lic.latestVersion.updateEligible ? '(متاح لك)' : '(ترقية مدفوعة)'}

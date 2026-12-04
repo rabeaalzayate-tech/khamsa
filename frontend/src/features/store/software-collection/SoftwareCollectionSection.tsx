@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   Globe,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import { getSoftwareCollectionProducts } from './software-collection.data';
 import { SoftwareQuoteModal } from './SoftwareQuoteModal';
@@ -67,7 +66,6 @@ export function SoftwareCollectionSection({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#FFD400]/35 bg-[#FFD400]/10 px-3.5 py-1 text-xs font-black text-[#FFD400]">
-            <Sparkles className="h-3.5 w-3.5" />
             <span>FiveCode Software Collection</span>
           </div>
 
