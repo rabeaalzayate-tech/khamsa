@@ -4,10 +4,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Home, BookOpen, Video, Info, Mail, Sparkles, Layers, Link2, Code2, GraduationCap, ChevronDown, Compass, Store, ShoppingCart } from 'lucide-react';
+import { Menu, X, Home, BookOpen, Video, Info, Mail, Sparkles, Layers, Link2, Code2, GraduationCap, ChevronDown, Compass, Store, ShoppingCart, ShieldCheck } from 'lucide-react';
 import { Logo } from '../shared/Logo';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { Button } from '../ui/Button';
+import { useAuth } from '@/features/auth';
 import { useCart } from '@/features/store/cart/CartContext';
 import { CartDrawer } from '@/features/store/components/CartDrawer';
 import {
@@ -26,6 +27,7 @@ export function Header() {
   const desktopDocumentationMenuRef = useRef<HTMLDivElement>(null);
   const tabletDocumentationMenuRef = useRef<HTMLDivElement>(null);
   const mobileDocumentationMenuRef = useRef<HTMLDivElement>(null);
+  const { isAuthenticated, canAccessDashboard } = useAuth();
   const { itemCount, isHydrated, openDrawer } = useCart();
 
   useEffect(() => {
@@ -233,12 +235,21 @@ export function Header() {
               )}
             </button>
             <ThemeToggle />
-            <Link href="/frontend">
-              <Button size="sm" className="font-black bg-primary text-primary-foreground hover:bg-primary-hover shadow-md shadow-primary/20 gap-1.5 px-4 py-2 rounded-xl text-xs">
-                <Code2 className="h-4 w-4" />
-                <span>ابدأ التعلم</span>
-              </Button>
-            </Link>
+            {isAuthenticated && canAccessDashboard ? (
+              <Link href="/dashboard">
+                <Button size="sm" className="font-black bg-primary text-primary-foreground hover:bg-primary-hover shadow-md shadow-primary/20 gap-1.5 px-4 py-2 rounded-xl text-xs">
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>لوحة التحكم</span>
+                </Button>
+              </Link>
+            ) : (
+              <Link href="/frontend">
+                <Button size="sm" className="font-black bg-primary text-primary-foreground hover:bg-primary-hover shadow-md shadow-primary/20 gap-1.5 px-4 py-2 rounded-xl text-xs">
+                  <Code2 className="h-4 w-4" />
+                  <span>ابدأ التعلم</span>
+                </Button>
+              </Link>
+            )}
           </div>
 
           {/* Tablet Navigation fallback (md to lg) */}
@@ -272,6 +283,15 @@ export function Header() {
               )}
             </div>
             <ThemeToggle variant="compact" />
+            {isAuthenticated && canAccessDashboard && (
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-xs font-black text-primary-foreground hover:bg-primary-hover transition-colors"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>لوحة التحكم</span>
+              </Link>
+            )}
             <button
               type="button"
               onClick={openDrawer}
@@ -355,6 +375,16 @@ export function Header() {
 
               {/* Navigation Links */}
               <div className="p-4 space-y-1.5">
+                {isAuthenticated && canAccessDashboard && (
+                  <Link
+                    href="/dashboard"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="mb-2 flex items-center justify-center gap-2 rounded-xl bg-primary px-3.5 py-2.5 text-sm font-black text-primary-foreground hover:bg-primary-hover transition-colors"
+                  >
+                    <ShieldCheck className="h-4 w-4" />
+                    <span>لوحة التحكم</span>
+                  </Link>
+                )}
                 <div className="px-3 py-1.5 text-[11px] font-black text-foreground-muted uppercase tracking-wider flex items-center gap-1.5">
                   <Layers className="h-3.5 w-3.5 text-primary" />
                   <span>أقسام المنصة</span>

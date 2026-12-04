@@ -30,7 +30,7 @@ export function StoreHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const { itemCount, openDrawer } = useCart();
-  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { user, isAuthenticated, isAdmin, canAccessDashboard, logout } = useAuth();
 
   const [searchTerm, setSearchTerm] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -257,143 +257,131 @@ export function StoreHeader() {
             </button>
           </form>
 
-          {/* Customer Portal & Admin Dropdown */}
+          {/* Role-Aware Portal / Login / Store Admin CTA */}
           <div className="relative hidden sm:block">
-            <button
-              type="button"
-              onClick={() => setOpenMenu(prev => (prev === 'portal' ? null : 'portal'))}
-              aria-expanded={openMenu === 'portal'}
-              aria-haspopup="menu"
-              className={cn(
-                'inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition-colors cursor-pointer whitespace-nowrap',
-                isPortalActive || openMenu === 'portal'
-                  ? 'border-[#FFD400]/40 bg-[#FFD400]/10 text-[#FFD400]'
-                  : 'border-white/15 bg-white/5 text-white/85 hover:text-white hover:bg-white/10',
-              )}
-            >
-              <UserCircle2 className="h-4 w-4" />
-              <span>بوابة العميل</span>
-              <ChevronDown
-                className={cn(
-                  'h-3.5 w-3.5 transition-transform',
-                  openMenu === 'portal' && 'rotate-180',
-                )}
-              />
-            </button>
-
-            {openMenu === 'portal' && (
-              <div
-                role="menu"
-                className="absolute left-0 top-full mt-3 w-56 rounded-2xl border border-white/15 bg-[#12141A] p-2 shadow-2xl space-y-1 text-xs"
+            {!isAuthenticated ? (
+              <Link
+                href="/FiveStore/login"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 hover:border-[#FFD400]/40 text-xs font-bold text-white transition-colors whitespace-nowrap"
               >
-                {isAuthenticated && user ? (
-                  <div className="px-3 py-2 mb-1 rounded-xl bg-white/[0.04] border border-white/10">
-                    <p className="font-black text-white truncate">{user.name}</p>
-                    <p className="text-[10px] font-mono text-white/50 truncate">{user.email}</p>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-2 gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
-                    <Link
-                      href="/FiveStore/login"
-                      role="menuitem"
-                      onClick={() => setOpenMenu(null)}
-                      className="text-center rounded-xl px-2.5 py-2 font-black bg-[#FFD400] text-[#0B0B0B] hover:bg-[#ffdf38]"
-                    >
-                      دخول
-                    </Link>
-                    <Link
-                      href="/FiveStore/register"
-                      role="menuitem"
-                      onClick={() => setOpenMenu(null)}
-                      className="text-center rounded-xl px-2.5 py-2 font-bold border border-white/15 bg-white/5 text-white hover:bg-white/10"
-                    >
-                      حساب جديد
-                    </Link>
-                  </div>
-                )}
+                <UserCircle2 className="h-4 w-4 text-[#FFD400]" />
+                <span>تسجيل الدخول</span>
+              </Link>
+            ) : canAccessDashboard ? (
+              <Link
+                href="/FiveStore/admin"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#FFD400]/40 bg-[#FFD400]/10 hover:bg-[#FFD400]/20 text-xs font-black text-[#FFD400] transition-colors whitespace-nowrap"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                <span>إدارة المتجر</span>
+              </Link>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setOpenMenu(prev => (prev === 'portal' ? null : 'portal'))}
+                  aria-expanded={openMenu === 'portal'}
+                  aria-haspopup="menu"
+                  className={cn(
+                    'inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition-colors cursor-pointer whitespace-nowrap',
+                    isPortalActive || openMenu === 'portal'
+                      ? 'border-[#FFD400]/40 bg-[#FFD400]/10 text-[#FFD400]'
+                      : 'border-white/15 bg-white/5 text-white/85 hover:text-white hover:bg-white/10',
+                  )}
+                >
+                  <UserCircle2 className="h-4 w-4" />
+                  <span>بوابة العميل</span>
+                  <ChevronDown
+                    className={cn(
+                      'h-3.5 w-3.5 transition-transform',
+                      openMenu === 'portal' && 'rotate-180',
+                    )}
+                  />
+                </button>
 
-                <Link
-                  href="/FiveStore/account/purchases"
-                  role="menuitem"
-                  onClick={() => setOpenMenu(null)}
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-black text-[#FFD400] bg-[#FFD400]/10 hover:bg-[#FFD400]/15"
-                >
-                  <UserCircle2 className="h-4 w-4 text-[#FFD400]" />
-                  <span>مشترياتي وحسابي</span>
-                </Link>
-                <Link
-                  href="/FiveStore/orders/track"
-                  role="menuitem"
-                  onClick={() => setOpenMenu(null)}
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-white/85 hover:bg-white/5 hover:text-white"
-                >
-                  <Package className="h-4 w-4 text-[#FFD400]" />
-                  <span>تتبع طلباتي</span>
-                </Link>
-                <Link
-                  href="/FiveStore/my-licenses"
-                  role="menuitem"
-                  onClick={() => setOpenMenu(null)}
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-white/85 hover:bg-white/5 hover:text-white"
-                >
-                  <KeyRound className="h-4 w-4 text-[#00FFCC]" />
-                  <span>تراخيصي البرمجية</span>
-                </Link>
-                <Link
-                  href="/FiveStore/my-downloads"
-                  role="menuitem"
-                  onClick={() => setOpenMenu(null)}
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-white/85 hover:bg-white/5 hover:text-white"
-                >
-                  <Download className="h-4 w-4 text-[#FFD400]" />
-                  <span>مكتبة التنزيلات</span>
-                </Link>
-                <Link
-                  href="/FiveStore/policies"
-                  role="menuitem"
-                  onClick={() => setOpenMenu(null)}
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-white/85 hover:bg-white/5 hover:text-white"
-                >
-                  <FileText className="h-4 w-4 text-white/60" />
-                  <span>سياسات المتجر</span>
-                </Link>
+                {openMenu === 'portal' && (
+                  <div
+                    role="menu"
+                    className="absolute left-0 top-full mt-3 w-56 rounded-2xl border border-white/15 bg-[#12141A] p-2 shadow-2xl space-y-1 text-xs"
+                  >
+                    {user && (
+                      <div className="px-3 py-2 mb-1 rounded-xl bg-white/[0.04] border border-white/10">
+                        <p className="font-black text-white truncate">{user.name}</p>
+                        <p className="text-[10px] font-mono text-white/50 truncate">{user.email}</p>
+                      </div>
+                    )}
 
-                <div className="pt-1.5 mt-1.5 border-t border-white/10 space-y-1">
-                  {isAuthenticated && isAdmin && (
                     <Link
-                      href="/FiveStore/admin"
+                      href="/FiveStore/account/purchases"
                       role="menuitem"
                       onClick={() => setOpenMenu(null)}
                       className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-black text-[#FFD400] bg-[#FFD400]/10 hover:bg-[#FFD400]/15"
                     >
-                      <ShieldCheck className="h-4 w-4" />
-                      <span>إدارة المتجر</span>
+                      <UserCircle2 className="h-4 w-4 text-[#FFD400]" />
+                      <span>مشترياتي وحسابي</span>
                     </Link>
-                  )}
-                  {isAuthenticated && (
-                    <button
-                      type="button"
+                    <Link
+                      href="/FiveStore/orders/track"
                       role="menuitem"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        void logout('/FiveStore');
-                      }}
-                      className="w-full text-right rounded-xl px-3 py-2 font-bold text-red-400 hover:bg-red-500/10 cursor-pointer"
+                      onClick={() => setOpenMenu(null)}
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-white/85 hover:bg-white/5 hover:text-white"
                     >
-                      تسجيل الخروج
-                    </button>
-                  )}
-                  <Link
-                    href="/"
-                    role="menuitem"
-                    onClick={() => setOpenMenu(null)}
-                    className="flex items-center justify-between rounded-xl px-3 py-2 font-semibold text-white/65 hover:bg-white/5 hover:text-[#00FFCC]"
-                  >
-                    <span>الموقع التعليمي</span>
-                    <ArrowUpLeft className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
+                      <Package className="h-4 w-4 text-[#FFD400]" />
+                      <span>تتبع طلباتي</span>
+                    </Link>
+                    <Link
+                      href="/FiveStore/my-licenses"
+                      role="menuitem"
+                      onClick={() => setOpenMenu(null)}
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-white/85 hover:bg-white/5 hover:text-white"
+                    >
+                      <KeyRound className="h-4 w-4 text-[#00FFCC]" />
+                      <span>تراخيصي البرمجية</span>
+                    </Link>
+                    <Link
+                      href="/FiveStore/my-downloads"
+                      role="menuitem"
+                      onClick={() => setOpenMenu(null)}
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-white/85 hover:bg-white/5 hover:text-white"
+                    >
+                      <Download className="h-4 w-4 text-[#FFD400]" />
+                      <span>مكتبة التنزيلات</span>
+                    </Link>
+                    <Link
+                      href="/FiveStore/policies"
+                      role="menuitem"
+                      onClick={() => setOpenMenu(null)}
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-white/85 hover:bg-white/5 hover:text-white"
+                    >
+                      <FileText className="h-4 w-4 text-white/60" />
+                      <span>سياسات المتجر</span>
+                    </Link>
+
+                    <div className="pt-1.5 mt-1.5 border-t border-white/10 space-y-1">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setOpenMenu(null);
+                          void logout('/FiveStore');
+                        }}
+                        className="w-full text-right rounded-xl px-3 py-2 font-bold text-red-400 hover:bg-red-500/10 cursor-pointer"
+                      >
+                        تسجيل الخروج
+                      </button>
+                      <Link
+                        href="/"
+                        role="menuitem"
+                        onClick={() => setOpenMenu(null)}
+                        className="flex items-center justify-between rounded-xl px-3 py-2 font-semibold text-white/65 hover:bg-white/5 hover:text-[#00FFCC]"
+                      >
+                        <span>الموقع التعليمي</span>
+                        <ArrowUpLeft className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </>
             )}
           </div>
 
@@ -514,42 +502,70 @@ export function StoreHeader() {
             </div>
           </div>
 
-          {/* Customer Portal */}
+          {/* Mobile Role-Aware Account / Login / Admin Section */}
           <div className="pt-3 border-t border-white/10 space-y-2.5">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-bold">
+            {!isAuthenticated ? (
+              <div className="grid grid-cols-2 gap-2 text-center text-xs font-bold">
+                <Link
+                  href="/FiveStore/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2.5 rounded-xl bg-[#FFD400] text-[#0B0B0B] font-black"
+                >
+                  تسجيل الدخول
+                </Link>
+                <Link
+                  href="/FiveStore/register"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2.5 rounded-xl bg-white/5 border border-white/15 text-white"
+                >
+                  إنشاء حساب
+                </Link>
+              </div>
+            ) : canAccessDashboard ? (
               <Link
-                href="/FiveStore/account/purchases"
+                href="/FiveStore/admin"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-[#FFD400]/10 border border-[#FFD400]/30 text-[#FFD400] flex flex-col items-center gap-1"
+                className="w-full py-2.5 rounded-xl bg-[#FFD400]/15 border border-[#FFD400]/40 text-[#FFD400] font-black text-xs flex items-center justify-center gap-2"
               >
-                <UserCircle2 className="h-4 w-4 text-[#FFD400]" />
-                <span>مشترياتي</span>
+                <ShieldCheck className="h-4 w-4" />
+                <span>إدارة المتجر</span>
               </Link>
-              <Link
-                href="/FiveStore/orders/track"
-                onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center gap-1"
-              >
-                <Package className="h-4 w-4 text-[#FFD400]" />
-                <span>تتبع الطلب</span>
-              </Link>
-              <Link
-                href="/FiveStore/my-licenses"
-                onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center gap-1"
-              >
-                <KeyRound className="h-4 w-4 text-[#00FFCC]" />
-                <span>تراخيصي</span>
-              </Link>
-              <Link
-                href="/FiveStore/my-downloads"
-                onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center gap-1"
-              >
-                <Download className="h-4 w-4 text-[#FFD400]" />
-                <span>التنزيلات</span>
-              </Link>
-            </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-bold">
+                <Link
+                  href="/FiveStore/account/purchases"
+                  onClick={() => setMobileOpen(false)}
+                  className="p-2.5 rounded-xl bg-[#FFD400]/10 border border-[#FFD400]/30 text-[#FFD400] flex flex-col items-center gap-1"
+                >
+                  <UserCircle2 className="h-4 w-4 text-[#FFD400]" />
+                  <span>مشترياتي</span>
+                </Link>
+                <Link
+                  href="/FiveStore/orders/track"
+                  onClick={() => setMobileOpen(false)}
+                  className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center gap-1"
+                >
+                  <Package className="h-4 w-4 text-[#FFD400]" />
+                  <span>تتبع الطلب</span>
+                </Link>
+                <Link
+                  href="/FiveStore/my-licenses"
+                  onClick={() => setMobileOpen(false)}
+                  className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center gap-1"
+                >
+                  <KeyRound className="h-4 w-4 text-[#00FFCC]" />
+                  <span>تراخيصي</span>
+                </Link>
+                <Link
+                  href="/FiveStore/my-downloads"
+                  onClick={() => setMobileOpen(false)}
+                  className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center gap-1"
+                >
+                  <Download className="h-4 w-4 text-[#FFD400]" />
+                  <span>التنزيلات</span>
+                </Link>
+              </div>
+            )}
 
             <div className="flex items-center justify-between gap-2 pt-1 text-xs">
               <Link

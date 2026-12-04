@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useAuth } from '@/features/auth';
 import {
   ShoppingBag,
   Download,
@@ -435,7 +437,15 @@ function OrderPurchaseCard({
 }
 
 export function CustomerPurchasesClient() {
+  const router = useRouter();
+  const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
   const [filter, setFilter] = useState<FilterTab>('ALL');
+
+  useEffect(() => {
+    if (!isAuthLoading && !isAuthenticated) {
+      router.replace('/FiveStore/login?redirect=/FiveStore/account/purchases');
+    }
+  }, [isAuthLoading, isAuthenticated, router]);
 
   const { data: settings } = useQuery({
     queryKey: ['store', 'public-settings'],
@@ -458,6 +468,7 @@ export function CustomerPurchasesClient() {
       const res = await storeApi.getMyOrders();
       return res.data ?? [];
     },
+    enabled: isAuthenticated,
     retry: false,
   });
 
@@ -483,7 +494,7 @@ export function CustomerPurchasesClient() {
     return list;
   }, [orders, filter]);
 
-  if (isLoading) {
+  if (isAuthLoading || !isAuthenticated || isLoading) {
     return (
       <div className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

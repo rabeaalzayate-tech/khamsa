@@ -32,8 +32,9 @@ function getSafeRedirect(raw: string | null): string {
 export function StoreAuthForm({ mode }: StoreAuthFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTarget = getSafeRedirect(searchParams.get('redirect'));
-  const { login, register, isAuthenticated, isLoading } = useAuth();
+  const rawRedirect = searchParams.get('redirect');
+  const redirectTarget = getSafeRedirect(rawRedirect);
+  const { login, register, isAuthenticated, canAccessDashboard, isLoading } = useAuth();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -44,9 +45,13 @@ export function StoreAuthForm({ mode }: StoreAuthFormProps) {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      router.replace(redirectTarget);
+      if (canAccessDashboard && !rawRedirect) {
+        router.replace('/FiveStore/admin');
+      } else {
+        router.replace(redirectTarget);
+      }
     }
-  }, [isAuthenticated, isLoading, redirectTarget, router]);
+  }, [isAuthenticated, canAccessDashboard, isLoading, rawRedirect, redirectTarget, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,13 +80,16 @@ export function StoreAuthForm({ mode }: StoreAuthFormProps) {
           email: email.trim(),
           password,
         });
+        router.push(redirectTarget);
       } else {
-        await login({
+        const loggedInUser = await login({
           email: email.trim(),
           password,
         });
+        const isStaff =
+          loggedInUser?.role === 'ADMIN' || loggedInUser?.role === 'EDITOR';
+        router.push(isStaff && !rawRedirect ? '/FiveStore/admin' : redirectTarget);
       }
-      router.push(redirectTarget);
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         const status = err.response?.status;
