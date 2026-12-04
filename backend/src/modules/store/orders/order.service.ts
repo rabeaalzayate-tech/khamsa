@@ -23,11 +23,13 @@ import {
 import {
   CheckoutDto,
   ListAdminOrdersQueryDto,
+  SubmitPaymentProofDto,
   TokenLifecycleDto,
   UpdateInstallationStatusDto,
   UpdateOrderStatusDto,
   ValidateOrderDto,
 } from './order.validation';
+import { orderNotificationService } from './order-notification.service';
 
 const ALLOWED_ORDER_TRANSITIONS: Record<StoreOrderStatus, StoreOrderStatus[]> = {
   [StoreOrderStatus.PENDING]: [
@@ -357,9 +359,26 @@ export class StoreOrderService {
       });
 
       return order;
-    });
+    }, { maxWait: 10000, timeout: 15000 });
 
     const { accessTokenHash: _hidden, ...safeOrder } = createdOrder;
+
+    void orderNotificationService.notifyOrderCreated({
+      orderNumber: createdOrder.orderNumber,
+      customerName: createdOrder.customerName,
+      customerEmail: createdOrder.customerEmail,
+      customerPhone: createdOrder.customerPhone,
+      customerCountry: createdOrder.customerCountry,
+      currency: createdOrder.currency,
+      totalMinor: createdOrder.totalMinor,
+      paymentMethod: createdOrder.paymentMethod,
+      items: createdOrder.items.map(i => ({
+        productName: i.productName,
+        quantity: i.quantity,
+        totalMinor: i.totalMinor,
+      })),
+      createdAt: createdOrder.createdAt,
+    });
 
     return {
       order: safeOrder,
@@ -383,6 +402,18 @@ export class StoreOrderService {
       orderBy: { createdAt: 'desc' },
       include: {
         items: true,
+        payments: {
+          orderBy: { createdAt: 'desc' },
+          select: {
+            id: true,
+            method: true,
+            status: true,
+            reference: true,
+            notes: true,
+            verifiedAt: true,
+            createdAt: true,
+          },
+        },
         downloads: {
           select: {
             id: true,
@@ -424,6 +455,18 @@ export class StoreOrderService {
       where: { id: orderId },
       include: {
         items: true,
+        payments: {
+          orderBy: { createdAt: 'desc' },
+          select: {
+            id: true,
+            method: true,
+            status: true,
+            reference: true,
+            notes: true,
+            verifiedAt: true,
+            createdAt: true,
+          },
+        },
         activities: {
           orderBy: { createdAt: 'asc' },
           select: {
@@ -455,6 +498,102 @@ export class StoreOrderService {
     return safeOrder;
   }
 
+  static async submitPaymentProof(orderId: string, dto: SubmitPaymentProofDto) {
+    const order = await prisma.storeOrder.findUnique({
+      where: { id: orderId },
+      include: {
+        payments: {
+          orderBy: { createdAt: 'desc' },
+          take: 1,
+        },
+      },
+    });
+
+    if (!order) {
+      throw ApiError.notFound('Order not found');
+    }
+
+    if (order.paymentStatus === StorePaymentStatus.PAID) {
+      throw ApiError.conflict('Order payment is already confirmed');
+    }
+
+    if (
+      order.orderStatus === StoreOrderStatus.CANCELLED ||
+      order.orderStatus === StoreOrderStatus.REFUNDED
+    ) {
+      throw ApiError.badRequest(
+        `Cannot submit payment proof for an order in ${order.orderStatus} status`,
+      );
+    }
+
+    const resolvedMethod =
+      dto.paymentMethod ?? (order.paymentMethod as StorePaymentMethod);
+
+    await prisma.$transaction(async tx => {
+      const latestPayment = order.payments[0];
+      if (latestPayment) {
+        await tx.storePayment.update({
+          where: { id: latestPayment.id },
+          data: {
+            method: resolvedMethod,
+            status: StorePaymentStatus.UNDER_REVIEW,
+            reference: dto.reference,
+            notes: dto.notes ?? latestPayment.notes ?? null,
+          },
+        });
+      } else {
+        await tx.storePayment.create({
+          data: {
+            orderId: order.id,
+            method: resolvedMethod,
+            amountMinor: order.totalMinor,
+            currency: order.currency,
+            status: StorePaymentStatus.UNDER_REVIEW,
+            reference: dto.reference,
+            notes: dto.notes ?? null,
+          },
+        });
+      }
+
+      await tx.storeOrder.update({
+        where: { id: order.id },
+        data: {
+          paymentMethod: resolvedMethod,
+          paymentStatus: StorePaymentStatus.UNDER_REVIEW,
+          orderStatus: StoreOrderStatus.PAYMENT_UNDER_REVIEW,
+        },
+      });
+
+      await tx.storeOrderActivity.create({
+        data: {
+          orderId: order.id,
+          action: 'PAYMENT_PROOF_SUBMITTED',
+          fromStatus: order.orderStatus,
+          toStatus: StoreOrderStatus.PAYMENT_UNDER_REVIEW,
+          actorType: 'CUSTOMER',
+          metadata: {
+            paymentMethod: resolvedMethod,
+            reference: dto.reference,
+          },
+        },
+      });
+    }, { maxWait: 10000, timeout: 15000 });
+
+    void orderNotificationService.notifyPaymentProofSubmitted({
+      orderNumber: order.orderNumber,
+      customerName: order.customerName,
+      customerEmail: order.customerEmail,
+      customerPhone: order.customerPhone,
+      customerCountry: order.customerCountry,
+      currency: order.currency,
+      totalMinor: order.totalMinor,
+      paymentMethod: resolvedMethod,
+      paymentReference: dto.reference,
+    });
+
+    return this.getAuthorizedCustomerOrder(orderId);
+  }
+
   static async listAdminOrders(query: ListAdminOrdersQueryDto) {
     const { page, limit, skip } = getPaginationOptions({
       page: query.page,
@@ -462,6 +601,7 @@ export class StoreOrderService {
     });
 
     const where: Prisma.StoreOrderWhereInput = {};
+    if (query.currency) where.currency = query.currency;
     if (query.orderStatus) where.orderStatus = query.orderStatus;
     if (query.paymentStatus) where.paymentStatus = query.paymentStatus;
     if (query.paymentMethod) where.paymentMethod = query.paymentMethod;
@@ -504,6 +644,18 @@ export class StoreOrderService {
           orderStatus: true,
           createdAt: true,
           updatedAt: true,
+          payments: {
+            orderBy: { createdAt: 'desc' },
+            take: 1,
+            select: {
+              id: true,
+              method: true,
+              status: true,
+              reference: true,
+              notes: true,
+              createdAt: true,
+            },
+          },
           _count: { select: { items: true } },
         },
       }),

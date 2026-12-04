@@ -2,8 +2,15 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useQuery } from '@tanstack/react-query';
-import { Search, Eye, ShoppingBag } from 'lucide-react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  Search,
+  Eye,
+  ShoppingBag,
+  CheckCircle2,
+  XCircle,
+  Loader2,
+} from 'lucide-react';
 import { Input } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -12,8 +19,8 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { AdminOnlyGuard } from '@/features/store/components/admin/AdminOnlyGuard';
-import { storeAdminApi } from '@/lib/api/store-admin.api';
-import { formatMinorPrice } from '@/features/store/store.types';
+import { storeAdminApi, type AdminOrderSummary } from '@/lib/api/store-admin.api';
+import { formatMinorPrice, type StoreCurrency } from '@/features/store/store.types';
 import {
   getOrderStatusBadgeVariant,
   getPaymentStatusBadgeVariant,
@@ -24,10 +31,17 @@ import {
 } from '@/features/store/orders/order.utils';
 
 export default function AdminStoreOrdersPage() {
+  const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
+  const [currency, setCurrency] = useState<StoreCurrency | ''>('');
   const [orderStatus, setOrderStatus] = useState<StoreOrderStatus | ''>('');
   const [paymentStatus, setPaymentStatus] = useState<StorePaymentStatus | ''>('');
+  const [actionMessage, setActionMessage] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
+  const [busyOrderId, setBusyOrderId] = useState<string | null>(null);
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: [
@@ -36,6 +50,7 @@ export default function AdminStoreOrdersPage() {
       'orders',
       page,
       search,
+      currency,
       orderStatus,
       paymentStatus,
     ],
@@ -45,11 +60,83 @@ export default function AdminStoreOrdersPage() {
           page,
           limit: 20,
           search: search.trim() || undefined,
+          currency: currency || undefined,
           orderStatus: orderStatus || undefined,
           paymentStatus: paymentStatus || undefined,
         })
       ).data,
   });
+
+  const confirmMutation = useMutation({
+    mutationFn: async (order: AdminOrderSummary) => {
+      setBusyOrderId(order.id);
+      const ref = order.payments?.[0]?.reference ?? undefined;
+      return storeAdminApi.confirmPayment(order.id, {
+        reference: ref,
+        notes: 'Confirmed from admin orders table',
+      });
+    },
+    onSuccess: (_res, order) => {
+      setActionMessage({
+        type: 'success',
+        text: `تم تأكيد الدفع للطلب ${order.orderNumber} وتفعيل تنزيلات العميل بنجاح.`,
+      });
+      queryClient.invalidateQueries({ queryKey: ['admin', 'store', 'orders'] });
+    },
+    onError: (err: unknown) => {
+      const msg =
+        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
+        'تعذر تأكيد الدفع.';
+      setActionMessage({ type: 'error', text: msg });
+    },
+    onSettled: () => setBusyOrderId(null),
+  });
+
+  const rejectMutation = useMutation({
+    mutationFn: async ({ order, reason }: { order: AdminOrderSummary; reason: string }) => {
+      setBusyOrderId(order.id);
+      return storeAdminApi.rejectPayment(order.id, {
+        reference: order.payments?.[0]?.reference ?? undefined,
+        notes: reason,
+      });
+    },
+    onSuccess: (_res, { order }) => {
+      setActionMessage({
+        type: 'success',
+        text: `تم رفض الدفع للطلب ${order.orderNumber}.`,
+      });
+      queryClient.invalidateQueries({ queryKey: ['admin', 'store', 'orders'] });
+    },
+    onError: (err: unknown) => {
+      const msg =
+        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
+        'تعذر رفض الدفع.';
+      setActionMessage({ type: 'error', text: msg });
+    },
+    onSettled: () => setBusyOrderId(null),
+  });
+
+  const handleQuickConfirm = (order: AdminOrderSummary) => {
+    const refText = order.payments?.[0]?.reference
+      ? `\nمرجع التحويل: ${order.payments[0].reference}`
+      : '';
+    const ok = window.confirm(
+      `تأكيد الدفع للطلب ${order.orderNumber} (${formatMinorPrice(order.totalMinor, order.currency)})؟${refText}\nسيتم فتح التنزيلات والتراخيص للعميل فوراً.`,
+    );
+    if (!ok) return;
+    setActionMessage(null);
+    confirmMutation.mutate(order);
+  };
+
+  const handleQuickReject = (order: AdminOrderSummary) => {
+    const reason = window.prompt(
+      `أدخل سبب رفض الدفع للطلب ${order.orderNumber}:`,
+      'لم يتم التحقق من التحويل',
+    );
+    if (!reason || !reason.trim()) return;
+    setActionMessage(null);
+    rejectMutation.mutate({ order, reason: reason.trim() });
+  };
 
   const orders = data?.items ?? [];
   const pagination = data?.pagination;
@@ -57,15 +144,43 @@ export default function AdminStoreOrdersPage() {
   return (
     <AdminOnlyGuard>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-black text-foreground">إدارة الطلبات</h1>
-          <p className="text-xs sm:text-sm text-foreground-muted">
-            مراجعة الطلبات وتأكيد المدفوعات ومتابعة حالات التسليم.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-black text-foreground">إدارة الطلبات</h1>
+            <p className="text-xs sm:text-sm text-foreground-muted">
+              مراجعة الطلبات، فحص مراجع التحويل، وتأكيد أو رفض المدفوعات وتفعيل التسليم.
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant={paymentStatus === 'UNDER_REVIEW' ? 'primary' : 'outline'}
+            size="sm"
+            onClick={() => {
+              setPaymentStatus(prev => (prev === 'UNDER_REVIEW' ? '' : 'UNDER_REVIEW'));
+              setPage(1);
+            }}
+            className="text-xs font-bold"
+          >
+            {paymentStatus === 'UNDER_REVIEW'
+              ? 'عرض جميع الطلبات'
+              : 'طلبات بانتظار مراجعة الدفع'}
+          </Button>
         </div>
 
+        {actionMessage && (
+          <div
+            className={`rounded-2xl border p-3.5 text-xs font-bold ${
+              actionMessage.type === 'success'
+                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                : 'border-red-500/30 bg-red-500/10 text-red-300'
+            }`}
+          >
+            {actionMessage.text}
+          </div>
+        )}
+
         {/* Filters */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 rounded-2xl border border-border bg-card p-4">
+        <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 rounded-2xl border border-border bg-card p-4">
           <div className="relative sm:col-span-2">
             <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-foreground-muted" />
             <Input
@@ -78,6 +193,20 @@ export default function AdminStoreOrdersPage() {
               className="pr-9"
             />
           </div>
+
+          <select
+            aria-label="تصفية حسب العملة"
+            value={currency}
+            onChange={e => {
+              setCurrency(e.target.value as StoreCurrency | '');
+              setPage(1);
+            }}
+            className="rounded-xl border border-input bg-surface px-3 py-2 text-xs font-bold"
+          >
+            <option value="">كل العملات (EGP / USD)</option>
+            <option value="EGP">جنيه مصري (EGP)</option>
+            <option value="USD">دولار أمريكي (USD)</option>
+          </select>
 
           <select
             aria-label="تصفية حسب حالة الدفع"
@@ -134,59 +263,112 @@ export default function AdminStoreOrdersPage() {
                   <th className="p-3">العميل</th>
                   <th className="p-3">واتساب</th>
                   <th className="p-3">الإجمالي</th>
-                  <th className="p-3">الدفع</th>
+                  <th className="p-3">الدفع والمرجع</th>
                   <th className="p-3">حالة الطلب</th>
                   <th className="p-3">التاريخ</th>
-                  <th className="p-3">عرض</th>
+                  <th className="p-3">إجراءات</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60">
-                {orders.map(order => (
-                  <tr key={order.id} className="hover:bg-surface/40">
-                    <td className="p-3 font-mono font-bold text-primary">
-                      {order.orderNumber}
-                    </td>
-                    <td className="p-3">
-                      <p className="font-bold text-foreground">{order.customerName}</p>
-                      <p className="text-[11px] text-foreground-muted font-mono">
-                        {order.customerEmail}
-                      </p>
-                    </td>
-                    <td className="p-3 font-mono" dir="ltr">
-                      {order.customerPhone}
-                    </td>
-                    <td className="p-3 font-mono font-bold">
-                      {formatMinorPrice(order.totalMinor, order.currency)}
-                    </td>
-                    <td className="p-3">
-                      <Badge
-                        variant={getPaymentStatusBadgeVariant(order.paymentStatus)}
-                        size="sm"
-                      >
-                        {PAYMENT_STATUS_LABELS[order.paymentStatus]}
-                      </Badge>
-                    </td>
-                    <td className="p-3">
-                      <Badge
-                        variant={getOrderStatusBadgeVariant(order.orderStatus)}
-                        size="sm"
-                      >
-                        {ORDER_STATUS_LABELS[order.orderStatus]}
-                      </Badge>
-                    </td>
-                    <td className="p-3 font-mono text-foreground-muted">
-                      {new Date(order.createdAt).toLocaleDateString('ar-EG')}
-                    </td>
-                    <td className="p-3">
-                      <Link href={`/FiveStore/admin/orders/${order.id}`}>
-                        <Button variant="outline" size="sm" className="gap-1.5 text-xs">
-                          <Eye className="h-3.5 w-3.5" />
-                          <span>التفاصيل</span>
-                        </Button>
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
+                {orders.map(order => {
+                  const latestPayment = order.payments?.[0];
+                  const canReviewPayment =
+                    order.paymentStatus !== 'PAID' &&
+                    order.orderStatus !== 'CANCELLED' &&
+                    order.orderStatus !== 'REFUNDED';
+                  const isBusy = busyOrderId === order.id;
+
+                  return (
+                    <tr key={order.id} className="hover:bg-surface/40">
+                      <td className="p-3 font-mono font-bold text-primary">
+                        {order.orderNumber}
+                      </td>
+                      <td className="p-3">
+                        <p className="font-bold text-foreground">{order.customerName}</p>
+                        <p className="text-[11px] text-foreground-muted font-mono">
+                          {order.customerEmail}
+                        </p>
+                      </td>
+                      <td className="p-3 font-mono" dir="ltr">
+                        {order.customerPhone}
+                      </td>
+                      <td className="p-3 font-mono font-bold">
+                        {formatMinorPrice(order.totalMinor, order.currency)}
+                      </td>
+                      <td className="p-3 space-y-1">
+                        <Badge
+                          variant={getPaymentStatusBadgeVariant(order.paymentStatus)}
+                          size="sm"
+                        >
+                          {PAYMENT_STATUS_LABELS[order.paymentStatus]}
+                        </Badge>
+                        {latestPayment?.reference && (
+                          <p
+                            className="text-[10px] font-mono text-foreground-muted truncate max-w-[140px]"
+                            title={latestPayment.reference}
+                          >
+                            Ref: {latestPayment.reference}
+                          </p>
+                        )}
+                      </td>
+                      <td className="p-3">
+                        <Badge
+                          variant={getOrderStatusBadgeVariant(order.orderStatus)}
+                          size="sm"
+                        >
+                          {ORDER_STATUS_LABELS[order.orderStatus]}
+                        </Badge>
+                      </td>
+                      <td className="p-3 font-mono text-foreground-muted">
+                        {new Date(order.createdAt).toLocaleDateString('ar-EG')}
+                      </td>
+                      <td className="p-3">
+                        <div className="flex items-center gap-1.5">
+                          {canReviewPayment && (
+                            <>
+                              <Button
+                                type="button"
+                                size="sm"
+                                disabled={isBusy}
+                                onClick={() => handleQuickConfirm(order)}
+                                title="تأكيد الدفع وتفعيل التنزيلات"
+                                className="h-8 px-2.5 gap-1 text-[11px] font-black bg-emerald-600 hover:bg-emerald-500 text-white"
+                              >
+                                {isBusy ? (
+                                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                ) : (
+                                  <CheckCircle2 className="h-3.5 w-3.5" />
+                                )}
+                                <span>تأكيد</span>
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                disabled={isBusy}
+                                onClick={() => handleQuickReject(order)}
+                                title="رفض الدفع"
+                                className="h-8 px-2 text-[11px] text-red-400 hover:text-red-300 border-red-500/30"
+                              >
+                                <XCircle className="h-3.5 w-3.5" />
+                              </Button>
+                            </>
+                          )}
+                          <Link href={`/FiveStore/admin/orders/${order.id}`}>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="h-8 gap-1 text-[11px]"
+                            >
+                              <Eye className="h-3.5 w-3.5" />
+                              <span>التفاصيل</span>
+                            </Button>
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

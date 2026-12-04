@@ -16,6 +16,7 @@ import type {
   CheckoutSubmitPayload,
   CheckoutSubmitResponse,
   CustomerOrder,
+  StorePaymentMethod,
 } from '@/features/store/orders/order.utils';
 
 export const storeApi = {
@@ -108,6 +109,21 @@ export const storeApi = {
   ): Promise<ApiResponse<CustomerOrder>> => {
     const res = await apiClient.get<ApiResponse<CustomerOrder>>(
       `/public/store/orders/${encodeURIComponent(orderNumber)}`,
+    );
+    return res.data;
+  },
+
+  submitPaymentProof: async (
+    orderNumber: string,
+    payload: {
+      paymentMethod?: StorePaymentMethod;
+      reference: string;
+      notes?: string;
+    },
+  ): Promise<ApiResponse<CustomerOrder>> => {
+    const res = await apiClient.post<ApiResponse<CustomerOrder>>(
+      `/public/store/orders/${encodeURIComponent(orderNumber)}/payment-proof`,
+      payload,
     );
     return res.data;
   },

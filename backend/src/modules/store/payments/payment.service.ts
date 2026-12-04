@@ -4,6 +4,7 @@ import { ApiError } from '../../../utils/api-error';
 import { createPaginatedResult, getPaginationOptions } from '../../../utils/pagination';
 import { StoreSettingsService } from '../store-settings/store-settings.service';
 import { StoreLicenseService } from '../licenses/license.service';
+import { orderNotificationService } from '../orders/order-notification.service';
 import {
   StoreDeliveryType,
   StoreInstallationStatus,
@@ -96,7 +97,7 @@ export class StorePaymentService {
       Date.now() + settings.downloadExpiryDays * 24 * 60 * 60 * 1000,
     );
 
-    return prisma.$transaction(async tx => {
+    const result = await prisma.$transaction(async tx => {
       const latestPayment = order.payments[0];
       if (latestPayment) {
         await tx.storePayment.update({
@@ -254,7 +255,21 @@ export class StorePaymentService {
         ...updatedOrder,
         issuedLicensesCount: issuedLicenses.length,
       };
+    }, { maxWait: 10000, timeout: 15000 });
+
+    void orderNotificationService.notifyPaymentConfirmed({
+      orderNumber: order.orderNumber,
+      customerName: order.customerName,
+      customerEmail: order.customerEmail,
+      customerPhone: order.customerPhone,
+      customerCountry: order.customerCountry,
+      currency: order.currency,
+      totalMinor: order.totalMinor,
+      paymentMethod: order.paymentMethod,
+      paymentReference: dto.reference ?? order.payments[0]?.reference ?? null,
     });
+
+    return result;
   }
 
   static async rejectPayment(
@@ -280,7 +295,7 @@ export class StorePaymentService {
       throw ApiError.badRequest('Cannot reject an already confirmed payment');
     }
 
-    return prisma.$transaction(async tx => {
+    const updatedOrder = await prisma.$transaction(async tx => {
       const latestPayment = order.payments[0];
       if (latestPayment) {
         await tx.storePayment.update({
@@ -319,6 +334,21 @@ export class StorePaymentService {
       });
 
       return updatedOrder;
+    }, { maxWait: 10000, timeout: 15000 });
+
+    void orderNotificationService.notifyPaymentRejected({
+      orderNumber: order.orderNumber,
+      customerName: order.customerName,
+      customerEmail: order.customerEmail,
+      customerPhone: order.customerPhone,
+      customerCountry: order.customerCountry,
+      currency: order.currency,
+      totalMinor: order.totalMinor,
+      paymentMethod: order.paymentMethod,
+      paymentReference: dto.reference ?? order.payments[0]?.reference ?? null,
+      reason: dto.notes ?? null,
     });
+
+    return updatedOrder;
   }
 }

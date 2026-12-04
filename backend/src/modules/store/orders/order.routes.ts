@@ -17,6 +17,7 @@ import {
   checkoutSchema,
   claimGuestTokenSchema,
   listAdminOrdersQuerySchema,
+  submitPaymentProofSchema,
   tokenLifecycleSchema,
   updateInstallationStatusSchema,
   updateOrderNotesSchema,
@@ -59,6 +60,14 @@ publicRouter.post(
   verifyStoreCsrfOrigin,
   authenticateGuestOrder,
   StoreOrderController.getAuthorizedOrder,
+);
+publicRouter.post(
+  '/:orderNumber/payment-proof',
+  storeCheckoutLimiter,
+  verifyStoreCsrfOrigin,
+  authenticateGuestOrder,
+  validate({ body: submitPaymentProofSchema }),
+  StoreOrderController.submitPaymentProof,
 );
 
 const adminRouter = Router();

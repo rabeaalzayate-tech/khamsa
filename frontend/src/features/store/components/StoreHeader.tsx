@@ -80,7 +80,9 @@ export function StoreHeader() {
     pathname.startsWith('/FiveStore/products/') && pathname !== '/FiveStore/products';
   const isPoliciesActive = pathname === '/FiveStore/policies';
   const isPortalActive =
+    pathname.startsWith('/FiveStore/account') ||
     pathname.startsWith('/FiveStore/order') ||
+    pathname.startsWith('/FiveStore/orders') ||
     pathname.startsWith('/FiveStore/my-licenses') ||
     pathname.startsWith('/FiveStore/my-downloads');
 
@@ -285,7 +287,16 @@ export function StoreHeader() {
                 className="absolute left-0 top-full mt-3 w-56 rounded-2xl border border-white/15 bg-[#12141A] p-2 shadow-2xl space-y-1 text-xs"
               >
                 <Link
-                  href="/FiveStore/order/track"
+                  href="/FiveStore/account/purchases"
+                  role="menuitem"
+                  onClick={() => setOpenMenu(null)}
+                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-black text-[#FFD400] bg-[#FFD400]/10 hover:bg-[#FFD400]/15"
+                >
+                  <UserCircle2 className="h-4 w-4 text-[#FFD400]" />
+                  <span>مشترياتي وحسابي</span>
+                </Link>
+                <Link
+                  href="/FiveStore/orders/track"
                   role="menuitem"
                   onClick={() => setOpenMenu(null)}
                   className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-white/85 hover:bg-white/5 hover:text-white"
@@ -466,14 +477,22 @@ export function StoreHeader() {
 
           {/* Customer Portal */}
           <div className="pt-3 border-t border-white/10 space-y-2.5">
-            <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-bold">
               <Link
-                href="/FiveStore/order/track"
+                href="/FiveStore/account/purchases"
+                onClick={() => setMobileOpen(false)}
+                className="p-2.5 rounded-xl bg-[#FFD400]/10 border border-[#FFD400]/30 text-[#FFD400] flex flex-col items-center gap-1"
+              >
+                <UserCircle2 className="h-4 w-4 text-[#FFD400]" />
+                <span>مشترياتي</span>
+              </Link>
+              <Link
+                href="/FiveStore/orders/track"
                 onClick={() => setMobileOpen(false)}
                 className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center gap-1"
               >
                 <Package className="h-4 w-4 text-[#FFD400]" />
-                <span>طلباتي</span>
+                <span>تتبع الطلب</span>
               </Link>
               <Link
                 href="/FiveStore/my-licenses"

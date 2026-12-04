@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   CheckCircle2,
   Copy,
@@ -12,6 +12,9 @@ import {
   AlertTriangle,
   Lock,
   ExternalLink,
+  Upload,
+  Clock,
+  ShoppingBag,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -32,8 +35,35 @@ interface OrderSuccessClientProps {
 }
 
 export function OrderSuccessClient({ orderNumber }: OrderSuccessClientProps) {
+  const queryClient = useQueryClient();
   const [copiedOrderNum, setCopiedOrderNum] = useState(false);
   const [copiedWaMsg, setCopiedWaMsg] = useState(false);
+  const [proofRef, setProofRef] = useState('');
+  const [proofNotes, setProofNotes] = useState('');
+  const [proofFeedback, setProofFeedback] = useState<string | null>(null);
+  const [proofError, setProofError] = useState<string | null>(null);
+
+  const proofMutation = useMutation({
+    mutationFn: () =>
+      storeApi.submitPaymentProof(orderNumber, {
+        reference: proofRef.trim(),
+        notes: proofNotes.trim() || undefined,
+      }),
+    onSuccess: () => {
+      setProofError(null);
+      setProofFeedback('تم استلام بيانات التحويل بنجاح، وطلبك الآن قيد المراجعة من الإدارة.');
+      setProofRef('');
+      setProofNotes('');
+      queryClient.invalidateQueries({ queryKey: ['store', 'order-success', orderNumber] });
+      queryClient.invalidateQueries({ queryKey: ['store', 'my-orders'] });
+    },
+    onError: (err: unknown) => {
+      const msg =
+        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
+        'تعذر إرسال إثبات الدفع. تأكد من إدخال رقم مرجع التحويل بشكل صحيح.';
+      setProofError(msg);
+    },
+  });
 
   const { data: settings } = useQuery({
     queryKey: ['store', 'public-settings'],
@@ -233,6 +263,116 @@ export function OrderSuccessClient({ orderNumber }: OrderSuccessClientProps) {
           </div>
         </details>
       </div>
+
+      {/* Payment Proof Submission / Review Status */}
+      {order.paymentStatus === 'PAID' ? (
+        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-sm font-black text-emerald-300">
+              تم تأكيد الدفع بنجاح — مشترياتك جاهزة الآن
+            </p>
+            <p className="text-xs text-foreground-secondary">
+              يمكنك الدخول إلى صفحة مشترياتك لتنزيل الملفات وإدارة التراخيص فوراً.
+            </p>
+          </div>
+          <Link href="/FiveStore/account/purchases">
+            <Button size="sm" className="font-black gap-1.5">
+              <ShoppingBag className="h-4 w-4" />
+              <span>افتح مشترياتي</span>
+            </Button>
+          </Link>
+        </div>
+      ) : order.paymentStatus === 'UNDER_REVIEW' ? (
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 flex items-start gap-3">
+          <Clock className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+          <div className="space-y-1 text-xs">
+            <p className="font-black text-amber-300 text-sm">
+              تم إرسال إثبات الدفع — جاري المراجعة من الإدارة
+            </p>
+            {order.payments?.[0]?.reference && (
+              <p className="text-foreground-secondary">
+                مرجع التحويل المسجل:{' '}
+                <span className="font-mono font-bold text-foreground">
+                  {order.payments[0].reference}
+                </span>
+              </p>
+            )}
+            <p className="text-foreground-muted">
+              فور تأكيد الدفع من الإدارة ستصلك رسالة تأكيد وتُفتح روابط التنزيل تلقائياً في{' '}
+              <Link href="/FiveStore/account/purchases" className="text-primary underline font-bold">
+                صفحة مشترياتك
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-border bg-card p-6 space-y-4">
+          <div className="flex items-start gap-3">
+            <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center shrink-0">
+              <Upload className="h-5 w-5" />
+            </div>
+            <div className="space-y-1">
+              <h2 className="text-base font-black text-foreground">
+                هل أتممت التحويل؟ أرسل مرجع الدفع للمراجعة
+              </h2>
+              <p className="text-xs text-foreground-muted leading-relaxed">
+                أدخل رقم العملية أو مرجع التحويل (فودافون كاش / إنستاباي / تحويل بنكي) ليقوم
+                فريقنا بمراجعة الدفع وتفعيل تنزيلاتك في أسرع وقت.
+              </p>
+            </div>
+          </div>
+
+          {proofFeedback && (
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300 font-bold">
+              {proofFeedback}
+            </div>
+          )}
+          {proofError && (
+            <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300 font-bold">
+              {proofError}
+            </div>
+          )}
+
+          <form
+            onSubmit={e => {
+              e.preventDefault();
+              if (proofRef.trim().length < 3) {
+                setProofError('يرجى إدخال مرجع التحويل (3 أحرف على الأقل).');
+                return;
+              }
+              proofMutation.mutate();
+            }}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+          >
+            <input
+              type="text"
+              value={proofRef}
+              onChange={e => setProofRef(e.target.value)}
+              placeholder="رقم العملية / مرجع التحويل..."
+              required
+              minLength={3}
+              maxLength={255}
+              className="h-10 rounded-xl bg-surface border border-border px-3 text-xs text-foreground focus:outline-none focus:border-primary"
+            />
+            <input
+              type="text"
+              value={proofNotes}
+              onChange={e => setProofNotes(e.target.value)}
+              placeholder="ملاحظة إضافية (اختياري)..."
+              maxLength={1000}
+              className="h-10 rounded-xl bg-surface border border-border px-3 text-xs text-foreground focus:outline-none focus:border-primary"
+            />
+            <Button
+              type="submit"
+              disabled={proofMutation.isPending}
+              className="h-10 font-black text-xs"
+            >
+              {proofMutation.isPending ? 'جاري الإرسال...' : 'إرسال للمراجعة'}
+            </Button>
+          </form>
+        </div>
+      )}
 
       {/* Order Details Card */}
       <div className="rounded-2xl border border-border bg-card p-6 space-y-5">

@@ -57,6 +57,12 @@ export class StoreOrderController {
     return ApiResponse.success(res, order, 'Order access verified');
   });
 
+  static submitPaymentProof = asyncHandler(async (req: Request, res: Response) => {
+    const guestOrderId = (req as Request & { guestOrderId?: string }).guestOrderId!;
+    const updated = await StoreOrderService.submitPaymentProof(guestOrderId, req.body);
+    return ApiResponse.success(res, updated, 'Payment proof submitted for admin review');
+  });
+
   static claimToken = asyncHandler(async (req: Request, res: Response) => {
     const { orderNumber, rawAccessToken, tokenExpiresAt } =
       await StoreOrderService.claimGuestToken(req.body.claimCode);

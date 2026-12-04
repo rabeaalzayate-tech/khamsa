@@ -49,6 +49,14 @@ export interface AdminOrderSummary {
   orderStatus: StoreOrderStatus;
   createdAt: string;
   updatedAt: string;
+  payments?: Array<{
+    id: string;
+    method: StorePaymentMethod;
+    status: StorePaymentStatus;
+    reference?: string | null;
+    notes?: string | null;
+    createdAt: string;
+  }>;
   _count?: { items: number };
 }
 
@@ -422,6 +430,7 @@ export const storeAdminApi = {
     page?: number;
     limit?: number;
     search?: string;
+    currency?: StoreCurrency;
     orderStatus?: StoreOrderStatus;
     paymentStatus?: StorePaymentStatus;
     paymentMethod?: StorePaymentMethod;

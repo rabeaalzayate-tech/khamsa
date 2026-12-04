@@ -45,6 +45,25 @@ export interface CustomerOrderActivity {
   createdAt: string;
 }
 
+export interface CustomerOrderPayment {
+  id: string;
+  method: StorePaymentMethod;
+  status: StorePaymentStatus;
+  reference?: string | null;
+  notes?: string | null;
+  verifiedAt?: string | null;
+  createdAt: string;
+}
+
+export interface CustomerOrderDownloadSummary {
+  id: string;
+  productId: string;
+  isActive: boolean;
+  downloadCount: number;
+  downloadLimit: number;
+  expiresAt?: string | null;
+}
+
 export interface CustomerOrder {
   id: string;
   orderNumber: string;
@@ -63,6 +82,8 @@ export interface CustomerOrder {
   createdAt: string;
   updatedAt: string;
   items: CustomerOrderItem[];
+  payments?: CustomerOrderPayment[];
+  downloads?: CustomerOrderDownloadSummary[];
   activities?: CustomerOrderActivity[];
 }
 
