@@ -44,12 +44,19 @@ export class StoreProductController {
   });
 
   static create = asyncHandler(async (req: Request, res: Response) => {
-    const product = await StoreProductService.createProduct(req.body);
+    const product = await StoreProductService.createProduct(
+      req.body,
+      req.user!.role,
+    );
     return ApiResponse.created(res, product, 'Store product created');
   });
 
   static update = asyncHandler(async (req: Request, res: Response) => {
-    const product = await StoreProductService.updateProduct(String(req.params.id), req.body);
+    const product = await StoreProductService.updateProduct(
+      String(req.params.id),
+      req.body,
+      req.user!.role,
+    );
     return ApiResponse.success(res, product, 'Store product updated');
   });
 

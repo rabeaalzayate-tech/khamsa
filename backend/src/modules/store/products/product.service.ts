@@ -1,6 +1,7 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '../../../config/prisma.config';
 import { ApiError } from '../../../utils/api-error';
+import { UserRole } from '../../../types/common.types';
 import { createPaginatedResult, getPaginationOptions } from '../../../utils/pagination';
 import { getUniqueStoreSlug } from '../store-slug.util';
 import {
@@ -40,7 +41,20 @@ function sanitizePublicProduct<T extends { digitalFiles?: unknown }>(product: T)
 }
 
 export class StoreProductService {
-  static async createProduct(data: CreateProductDto) {
+  static async createProduct(
+    data: CreateProductDto,
+    actorRole: UserRole = UserRole.ADMIN,
+  ) {
+    if (
+      actorRole !== UserRole.ADMIN &&
+      data.status &&
+      data.status !== StoreProductStatus.DRAFT
+    ) {
+      throw ApiError.forbidden(
+        'Only administrators can create products with PUBLISHED or ARCHIVED status',
+      );
+    }
+
     const category = await prisma.storeCategory.findUnique({
       where: { id: data.categoryId },
       select: { id: true },
@@ -119,10 +133,44 @@ export class StoreProductService {
     });
   }
 
-  static async updateProduct(id: string, data: UpdateProductDto) {
+  static async updateProduct(
+    id: string,
+    data: UpdateProductDto,
+    actorRole: UserRole = UserRole.ADMIN,
+  ) {
     const existing = await prisma.storeProduct.findUnique({ where: { id } });
     if (!existing) {
       throw ApiError.notFound('Store product not found');
+    }
+
+    if (actorRole !== UserRole.ADMIN) {
+      if (
+        data.status !== undefined &&
+        data.status !== (existing.status as StoreProductStatus)
+      ) {
+        throw ApiError.forbidden(
+          'Only administrators can change product publish or archive status',
+        );
+      }
+
+      const financialFieldChanged =
+        (data.originalPriceMinor !== undefined &&
+          data.originalPriceMinor !== existing.originalPriceMinor) ||
+        (data.salePriceMinor !== undefined &&
+          data.salePriceMinor !== existing.salePriceMinor) ||
+        (data.currency !== undefined && data.currency !== existing.currency) ||
+        (data.maxLicenses !== undefined &&
+          data.maxLicenses !== existing.maxLicenses) ||
+        (data.discountEndsAt !== undefined &&
+          (data.discountEndsAt
+            ? new Date(data.discountEndsAt).getTime()
+            : null) !== (existing.discountEndsAt ? existing.discountEndsAt.getTime() : null));
+
+      if (financialFieldChanged) {
+        throw ApiError.forbidden(
+          'Only administrators can modify product pricing, currency, or licensing limits',
+        );
+      }
     }
 
     if (data.categoryId) {

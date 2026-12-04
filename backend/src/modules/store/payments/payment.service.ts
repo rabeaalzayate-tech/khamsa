@@ -92,6 +92,17 @@ export class StorePaymentService {
       );
     }
 
+    const latestPaymentRecord = order.payments[0];
+    if (
+      latestPaymentRecord &&
+      (latestPaymentRecord.amountMinor !== order.totalMinor ||
+        latestPaymentRecord.currency !== order.currency)
+    ) {
+      throw ApiError.badRequest(
+        'Payment amount or currency does not match the order total',
+      );
+    }
+
     const settings = await StoreSettingsService.getOrCreateSettings();
     const expiresAt = new Date(
       Date.now() + settings.downloadExpiryDays * 24 * 60 * 60 * 1000,
