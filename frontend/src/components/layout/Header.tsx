@@ -4,13 +4,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Home, BookOpen, Video, Info, Mail, Sparkles, Layers, Link2, Code2, GraduationCap, ChevronDown, Compass, Store, ShoppingCart, ShieldCheck } from 'lucide-react';
+import { Menu, X, Home, BookOpen, Video, Info, Mail, Sparkles, Layers, Link2, Code2, GraduationCap, ChevronDown, Compass, Store, ShieldCheck } from 'lucide-react';
 import { Logo } from '../shared/Logo';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { Button } from '../ui/Button';
 import { useAuth } from '@/features/auth';
-import { useCart } from '@/features/store/cart/CartContext';
-import { CartDrawer } from '@/features/store/components/CartDrawer';
 import {
   FacebookIcon,
   TikTokIcon,
@@ -28,7 +26,6 @@ export function Header() {
   const tabletDocumentationMenuRef = useRef<HTMLDivElement>(null);
   const mobileDocumentationMenuRef = useRef<HTMLDivElement>(null);
   const { isAuthenticated, canAccessDashboard } = useAuth();
-  const { itemCount, isHydrated, openDrawer } = useCart();
 
   useEffect(() => {
     setMounted(true);
@@ -161,7 +158,7 @@ export function Header() {
           <Logo />
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1.5 p-1.5 rounded-2xl bg-surface/90 border border-border/90 shadow-sm backdrop-blur-md">
+          <nav className="hidden xl:flex items-center gap-1 p-1.5 rounded-2xl bg-surface/90 border border-border/90 shadow-sm backdrop-blur-md">
             {navLinks.map((link, index) => {
               const isActive =
                 link.href === '/'
@@ -179,7 +176,7 @@ export function Header() {
                         aria-expanded={documentationMenuOpen}
                         aria-controls="desktop-documentation-menu"
                         className={cn(
-                          'relative px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-fast flex items-center gap-1.5',
+                          'relative px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-fast flex items-center gap-1.5',
                           isDocumentationActive || documentationMenuOpen
                             ? 'bg-primary text-primary-foreground shadow-sm font-black'
                             : 'text-foreground-secondary hover:text-foreground hover:bg-surface-hover',
@@ -203,7 +200,7 @@ export function Header() {
                   <Link
                     href={link.href}
                     className={cn(
-                      'relative px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-fast flex items-center gap-1.5',
+                      'relative px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-fast flex items-center gap-1.5',
                       isActive
                         ? 'bg-primary text-primary-foreground shadow-sm font-black'
                         : 'text-foreground-secondary hover:text-foreground hover:bg-surface-hover',
@@ -220,31 +217,18 @@ export function Header() {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-3">
-            <button
-              type="button"
-              onClick={openDrawer}
-              aria-label="فتح سلة المشتريات"
-              className="relative p-2.5 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-primary/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <ShoppingCart className="h-4 w-4" />
-              {isHydrated && itemCount > 0 && (
-                <span className="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono font-black flex items-center justify-center">
-                  {itemCount}
-                </span>
-              )}
-            </button>
+          <div className="hidden xl:flex items-center gap-2.5 shrink-0">
             <ThemeToggle />
             {isAuthenticated && canAccessDashboard ? (
               <Link href="/dashboard">
-                <Button size="sm" className="font-black bg-primary text-primary-foreground hover:bg-primary-hover shadow-md shadow-primary/20 gap-1.5 px-4 py-2 rounded-xl text-xs">
+                <Button size="sm" className="font-black whitespace-nowrap bg-primary text-primary-foreground hover:bg-primary-hover shadow-md shadow-primary/20 gap-1.5 px-4 py-2 rounded-xl text-xs">
                   <ShieldCheck className="h-4 w-4" />
                   <span>لوحة التحكم</span>
                 </Button>
               </Link>
             ) : (
               <Link href="/frontend">
-                <Button size="sm" className="font-black bg-primary text-primary-foreground hover:bg-primary-hover shadow-md shadow-primary/20 gap-1.5 px-4 py-2 rounded-xl text-xs">
+                <Button size="sm" className="font-black whitespace-nowrap bg-primary text-primary-foreground hover:bg-primary-hover shadow-md shadow-primary/20 gap-1.5 px-4 py-2 rounded-xl text-xs">
                   <Code2 className="h-4 w-4" />
                   <span>ابدأ التعلم</span>
                 </Button>
@@ -252,8 +236,8 @@ export function Header() {
             )}
           </div>
 
-          {/* Tablet Navigation fallback (md to lg) */}
-          <div className="hidden md:flex lg:hidden items-center gap-2">
+          {/* Tablet Navigation fallback (md to xl) */}
+          <div className="hidden md:flex xl:hidden items-center gap-2">
             <div className="relative" ref={tabletDocumentationMenuRef}>
               <button
                 type="button"
@@ -286,25 +270,12 @@ export function Header() {
             {isAuthenticated && canAccessDashboard && (
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-xs font-black text-primary-foreground hover:bg-primary-hover transition-colors"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-3 py-2 text-xs font-black text-primary-foreground hover:bg-primary-hover transition-colors"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>لوحة التحكم</span>
               </Link>
             )}
-            <button
-              type="button"
-              onClick={openDrawer}
-              aria-label="فتح سلة المشتريات"
-              className="relative p-2.5 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-primary/40 transition-colors"
-            >
-              <ShoppingCart className="h-4 w-4" />
-              {isHydrated && itemCount > 0 && (
-                <span className="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono font-black flex items-center justify-center">
-                  {itemCount}
-                </span>
-              )}
-            </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -316,21 +287,8 @@ export function Header() {
             </button>
           </div>
 
-          {/* Mobile Actions: Cart + ThemeToggle + Hamburger Button */}
+          {/* Mobile Actions: ThemeToggle + Hamburger Button */}
           <div className="flex md:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={openDrawer}
-              aria-label="فتح سلة المشتريات"
-              className="relative p-2 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-hover hover:border-primary/40 transition-colors"
-            >
-              <ShoppingCart className="h-4 w-4" />
-              {isHydrated && itemCount > 0 && (
-                <span className="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono font-black flex items-center justify-center">
-                  {itemCount}
-                </span>
-              )}
-            </button>
             <ThemeToggle variant="compact" />
             <button
               type="button"
@@ -540,7 +498,6 @@ export function Header() {
         </div>,
         document.body
       )}
-      <CartDrawer />
     </>
   );
 }
