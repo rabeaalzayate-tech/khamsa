@@ -8,6 +8,7 @@ const articlesRoot = resolve(repositoryRoot, 'docs/project-2050/articles');
 const manifestPath = resolve(repositoryRoot, 'docs/project-2050/curriculum.json');
 const outputDir = resolve(scriptDirectory, '../src/data/static-articles/articles');
 const coversDir = resolve(scriptDirectory, '../public/images/articles');
+const logoBase64 = readFileSync(resolve(scriptDirectory, '../public/icon.png')).toString('base64');
 
 mkdirSync(coversDir, { recursive: true });
 
@@ -127,12 +128,10 @@ function generateCoverSvg({ slug, title, metaDescription, levelNumber, articleNu
   <path d="M40 125H1160" stroke="#FFFFFF" stroke-opacity="0.08"/>
 
   <!-- Brand Header -->
-  <g transform="translate(1065 52)">
-    <rect width="20" height="20" rx="5" fill="#FFC107"/>
-    <rect x="25" width="20" height="20" rx="5" fill="#FFC107" opacity="0.78"/>
-    <rect y="25" width="20" height="20" rx="5" fill="#FFC107" opacity="0.55"/>
-    <rect x="25" y="25" width="20" height="20" rx="5" fill="#FFC107" opacity="0.35"/>
-    <text x="-18" y="31" fill="#FFFFFF" font-family="Cairo, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end">خمسة برمجة بالبلدي</text>
+  <g transform="translate(1058 46)">
+    <rect width="54" height="54" rx="14" fill="#0B1220" stroke="#FFC107" stroke-opacity="0.45" stroke-width="1.5"/>
+    <image href="data:image/png;base64,${logoBase64}" x="3" y="3" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+    <text x="-16" y="34" fill="#FFFFFF" font-family="Cairo, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end">خمسة برمجة بالبلدي</text>
   </g>
   <rect x="70" y="56" width="175" height="36" rx="18" fill="${meta.accent}" fill-opacity="0.14" stroke="${meta.accent}" stroke-opacity="0.45"/>
   <text x="157" y="80" fill="${meta.accent}" font-family="monospace" font-size="16" font-weight="700" text-anchor="middle">LESSON #${lessonPad}</text>
