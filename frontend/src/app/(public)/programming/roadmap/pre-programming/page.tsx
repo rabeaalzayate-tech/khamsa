@@ -15,6 +15,10 @@ import {
 } from 'lucide-react';
 import { ArticleBreadcrumb } from '@/components/articles/ArticleBreadcrumb';
 import { PreProgrammingKnowledgeCheck } from '@/components/programming/PreProgrammingKnowledgeCheck';
+import {
+  PreProgrammingRoadmapTree,
+  type RoadmapTreeStage,
+} from '@/components/programming/PreProgrammingRoadmapTree';
 import { academyLevels } from '@/data/academy';
 import { preProgrammingArticles } from '@/data/static-articles/articles/pre-programming-series';
 import { getSiteUrl } from '@/lib/seo/site-url';
@@ -83,6 +87,49 @@ export default function PreProgrammingRoadmapPage() {
     (sum, level) => sum + level.articles.length,
     0,
   );
+
+  const stageStyles = [
+    { accent: 'text-amber-300', borderAccent: 'border-amber-400/70', badgeBg: 'bg-amber-500/15' },
+    { accent: 'text-sky-300', borderAccent: 'border-sky-400/70', badgeBg: 'bg-sky-500/15' },
+    { accent: 'text-violet-300', borderAccent: 'border-violet-400/70', badgeBg: 'bg-violet-500/15' },
+    { accent: 'text-emerald-300', borderAccent: 'border-emerald-400/70', badgeBg: 'bg-emerald-500/15' },
+    { accent: 'text-orange-300', borderAccent: 'border-orange-400/70', badgeBg: 'bg-orange-500/15' },
+    { accent: 'text-pink-300', borderAccent: 'border-pink-400/70', badgeBg: 'bg-pink-500/15' },
+    { accent: 'text-teal-300', borderAccent: 'border-teal-400/70', badgeBg: 'bg-teal-500/15' },
+    { accent: 'text-yellow-300', borderAccent: 'border-yellow-400/70', badgeBg: 'bg-yellow-500/15' },
+  ];
+
+  const roadmapTreeStages: RoadmapTreeStage[] = [
+    {
+      id: 'pre-programming-intro',
+      eyebrow: 'التمهيد',
+      title: 'سلسلة ما قبل تعلم البرمجة',
+      href: '#series-lessons',
+      accent: 'text-amber-300',
+      borderAccent: 'border-amber-400',
+      badgeBg: 'bg-amber-500/20',
+      lessons: preProgrammingArticles.map((article, index) => ({
+        slug: article.slug,
+        title: article.title,
+        numberLabel: `T0${index + 1}`,
+      })),
+    },
+    ...academyLevels.map((level, idx) => {
+      const style = stageStyles[idx % stageStyles.length];
+      return {
+        id: level.id,
+        eyebrow: level.eyebrow,
+        title: level.title,
+        href: `/academy/levels/${level.slug}`,
+        ...style,
+        lessons: level.articles.map(article => ({
+          slug: article.slug,
+          title: article.title,
+          numberLabel: String(article.articleNumber).padStart(2, '0'),
+        })),
+      };
+    }),
+  ];
 
   const allRoadmapItems = [
     ...preProgrammingArticles.map(article => ({
@@ -186,6 +233,9 @@ export default function PreProgrammingRoadmapPage() {
           </div>
         </div>
       </section>
+
+      {/* Interactive roadmap.sh-style Visual Tree */}
+      <PreProgrammingRoadmapTree stages={roadmapTreeStages} />
 
       {/* Connected Visual Milestones Roadmap */}
       <section className="space-y-5" aria-labelledby="roadmap-stages">
