@@ -78,9 +78,33 @@ export default function FrontendRoadmapPage() {
 
   const frontendTreeStages: RoadmapTreeStage[] = [
     {
+      id: 'fe-internet-networking',
+      eyebrow: 'المرحلة 00',
+      title: 'الإنترنت والشبكات وبروتوكولات الويب (Networking)',
+      href: '/academy/levels/internet-explained',
+      accent: 'text-emerald-300',
+      borderAccent: 'border-emerald-400/80',
+      badgeBg: 'bg-emerald-500/15',
+      lessons: pickBySlugs(
+        [
+          'what-is-the-internet',
+          'internet-vs-world-wide-web',
+          'how-websites-work',
+          'client-vs-server',
+          'ip-address-explained',
+          'dns-explained',
+          'http-vs-https',
+          'what-happens-when-you-open-a-website',
+          'domain-names-explained',
+          'web-hosting-explained',
+        ],
+        'NET',
+      ),
+    },
+    {
       id: 'fe-html',
       eyebrow: 'المرحلة 01',
-      title: 'HTML5 وهيكل الويب',
+      title: 'HTML5 وهيكل الويب وWAI-ARIA',
       href: '/frontend/html',
       accent: 'text-orange-300',
       borderAccent: 'border-orange-400/70',
@@ -93,7 +117,7 @@ export default function FrontendRoadmapPage() {
     {
       id: 'fe-css',
       eyebrow: 'المرحلة 02',
-      title: 'CSS3 والتنسيق المتجاوب',
+      title: 'CSS3 والتنسيق المتجاوب (Flexbox & Grid)',
       href: '/frontend/css',
       accent: 'text-sky-300',
       borderAccent: 'border-sky-400/70',
@@ -132,7 +156,7 @@ export default function FrontendRoadmapPage() {
     {
       id: 'fe-js-core',
       eyebrow: 'المرحلة 05',
-      title: 'JavaScript الحديثة وإصلاح الأخطاء',
+      title: 'JavaScript الحديثة وAPIs وإصلاح الأخطاء',
       href: '/frontend/javascript',
       accent: 'text-amber-300',
       borderAccent: 'border-amber-400/80',
@@ -143,6 +167,7 @@ export default function FrontendRoadmapPage() {
           'modern-javascript-comprehensive-guide-es6-async',
           'javascript-debugging-errors-guide',
           'what-is-an-api',
+          'graphql-vs-rest-apis-architectural-comparison-practical-guide',
         ],
         'JS',
       ),
@@ -160,28 +185,37 @@ export default function FrontendRoadmapPage() {
     {
       id: 'fe-git-github',
       eyebrow: 'المرحلة 07',
-      title: 'Git و GitHub وسير العمل الاحترافي',
+      title: 'الطرفية (Terminal) وGit وGitHub وسير العمل',
       href: '/frontend/git',
       accent: 'text-emerald-300',
       borderAccent: 'border-emerald-400/70',
       badgeBg: 'bg-emerald-500/15',
       lessons: [
-        ...pickBySlugs(['git-github-practical-guide', 'professional-git-github-branching-strategies-cicd'], 'G'),
-        ...pickByPrefix('git-docs-', 'G', 3),
+        ...pickBySlugs(
+          [
+            'what-is-a-terminal',
+            'cli-vs-gui',
+            'git-and-github-explained',
+            'git-github-practical-guide',
+            'professional-git-github-branching-strategies-cicd',
+          ],
+          'G',
+        ),
+        ...pickByPrefix('git-docs-', 'GIT', 1),
         ...pickByPrefix('github-docs-', 'GH', 1),
       ],
     },
     {
       id: 'fe-pkg-managers',
       eyebrow: 'المرحلة 08',
-      title: 'إدارة الحزم (NPM & Yarn Modern)',
+      title: 'إدارة الحزم وأدوات البناء (NPM & Yarn Modern)',
       href: '/frontend/npm',
       accent: 'text-rose-300',
       borderAccent: 'border-rose-400/70',
       badgeBg: 'bg-rose-500/15',
       lessons: [
-        ...pickByPrefix('npm-docs-', 'N', 1),
-        ...pickByPrefix('yarn-docs-', 'Y', 1),
+        ...pickByPrefix('npm-docs-', 'NPM', 1),
+        ...pickByPrefix('yarn-docs-', 'YRN', 1),
       ],
     },
     {
@@ -207,7 +241,7 @@ export default function FrontendRoadmapPage() {
     {
       id: 'fe-nextjs-prod',
       eyebrow: 'المرحلة 10',
-      title: 'Next.js وهندسة الإنتاج والأداء والأمان',
+      title: 'Next.js والأداء والأمان والمصادقة والنشر',
       href: '/articles/nextjs-app-router-engineering-guide-production-performance',
       accent: 'text-teal-300',
       borderAccent: 'border-teal-400/70',
@@ -219,10 +253,11 @@ export default function FrontendRoadmapPage() {
           'web-performance-core-web-vitals-speed-optimization',
           'complete-software-testing-guide-unit-integration-e2e',
           'web-security-developer-guide-owasp-top-10',
+          'authentication-authorization-jwt-sessions-oauth2-rbac',
           'clean-software-engineering-solid-principles-design-patterns',
           'web-deployment-free-guide',
         ],
-        'S',
+        'PRO',
       ),
     },
   ];
@@ -342,7 +377,7 @@ export default function FrontendRoadmapPage() {
         storageKey="khamsa_frontend_roadmap_tree_done_v1"
         heading={`شجرة خارطة طريق الفرونت إند التفاعلية (${totalTreeNodes} درسًا ومشروعًا)`}
         subtitle="اتبع العمود الرئيسي من HTML5 وCSS3 إلى JavaScript وReact 19 وNext.js. اضغط على أي درس أو مشروع للفتح مباشرة، وعلى الدائرة لتسجيل إنجازك على جهازك."
-        startLabel="نقطة البداية: HTML5 & CSS3"
+        startLabel="نقطة البداية: الإنترنت والشبكات (Networking) → HTML5"
         finishTitle="خط النهاية: مهندس Frontend جاهز لسوق العمل!"
         finishLinks={[
           { label: 'ابدأ مشروع التخرج ←', href: '/frontend/javascript/final-project', colorClass: 'text-amber-300' },
