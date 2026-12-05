@@ -17,6 +17,7 @@ export interface RoadmapTreeLesson {
   slug: string;
   title: string;
   numberLabel: string;
+  href?: string;
 }
 
 export interface RoadmapTreeStage {
@@ -30,20 +31,51 @@ export interface RoadmapTreeStage {
   lessons: RoadmapTreeLesson[];
 }
 
-interface PreProgrammingRoadmapTreeProps {
-  stages: RoadmapTreeStage[];
+export interface RoadmapFinishLink {
+  label: string;
+  href: string;
+  colorClass?: string;
 }
 
-const STORAGE_KEY = 'khamsa_pre_programming_roadmap_done_v1';
+interface PreProgrammingRoadmapTreeProps {
+  stages: RoadmapTreeStage[];
+  storageKey?: string;
+  heading?: string;
+  subtitle?: string;
+  startLabel?: string;
+  finishTitle?: string;
+  finishLinks?: RoadmapFinishLink[];
+}
 
-export function PreProgrammingRoadmapTree({ stages }: PreProgrammingRoadmapTreeProps) {
+const DEFAULT_STORAGE_KEY = 'khamsa_pre_programming_roadmap_done_v1';
+
+export function PreProgrammingRoadmapTree({
+  stages,
+  storageKey = DEFAULT_STORAGE_KEY,
+  heading,
+  subtitle = 'اتبع العمود الرئيسي من فوق لتحت. اضغط على اسم أي درس لقراءته مباشرة، واضغط على الدائرة بجانبه لتعليمه كـ «منجز ✓» (يُحفظ تقدمك تلقائيًا على جهازك).',
+  startLabel = 'نقطة البداية: من الصفر التام',
+  finishTitle = 'خط النهاية: جاهز لأول لغة برمجة ومشروعك الأول!',
+  finishLinks = [
+    {
+      label: 'اختر أول لغة برمجة ←',
+      href: '/articles/choose-your-first-programming-language',
+      colorClass: 'text-amber-300',
+    },
+    {
+      label: 'انتقل لخارطة الفرونت إند ←',
+      href: '/frontend/roadmap',
+      colorClass: 'text-cyan-300',
+    },
+  ],
+}: PreProgrammingRoadmapTreeProps) {
   const [completed, setCompleted] = useState<Record<string, boolean>>({});
   const [filter, setFilter] = useState<'all' | 'todo' | 'done'>('all');
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
+      const saved = window.localStorage.getItem(storageKey);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === 'object') {
@@ -55,12 +87,12 @@ export function PreProgrammingRoadmapTree({ stages }: PreProgrammingRoadmapTreeP
     } finally {
       setHydrated(true);
     }
-  }, []);
+  }, [storageKey]);
 
   const persist = (next: Record<string, boolean>) => {
     setCompleted(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      window.localStorage.setItem(storageKey, JSON.stringify(next));
     } catch {
       // Ignore storage write errors
     }
@@ -116,10 +148,10 @@ export function PreProgrammingRoadmapTree({ stages }: PreProgrammingRoadmapTreeP
               <span>شجرة تفاعلية على طريقة roadmap.sh</span>
             </div>
             <h2 id="interactive-roadmap-tree" className="text-2xl sm:text-3xl font-black text-foreground">
-              خريطة شجرة مسار ما قبل تعلم البرمجة ({totalLessons} درسًا)
+              {heading || `خريطة شجرة مسار ما قبل تعلم البرمجة (${totalLessons} درسًا)`}
             </h2>
             <p className="max-w-2xl text-sm leading-relaxed text-foreground-secondary">
-              اتبع العمود الرئيسي من فوق لتحت. اضغط على اسم أي درس لقراءته مباشرة، واضغط على الدائرة بجانبه لتعليمه كـ «منجز ✓» (يُحفظ تقدمك تلقائيًا على جهازك).
+              {subtitle}
             </p>
           </div>
 
@@ -194,7 +226,7 @@ export function PreProgrammingRoadmapTree({ stages }: PreProgrammingRoadmapTreeP
         <div className="relative z-10 mb-8 flex justify-start pr-0 lg:justify-center">
           <div className="inline-flex items-center gap-2 rounded-2xl border-2 border-amber-400 bg-amber-500/15 px-5 py-2.5 text-sm font-black text-amber-300 shadow-lg">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
-            <span>نقطة البداية: من الصفر التام</span>
+            <span>{startLabel}</span>
           </div>
         </div>
 
@@ -245,7 +277,7 @@ export function PreProgrammingRoadmapTree({ stages }: PreProgrammingRoadmapTreeP
                   </button>
 
                   <Link
-                    href={`/articles/${lesson.slug}`}
+                    href={lesson.href || `/articles/${lesson.slug}`}
                     className="group flex min-w-0 flex-1 items-center justify-between gap-2"
                   >
                     <span className="min-w-0 text-xs sm:text-[13px] font-bold leading-snug">
@@ -342,19 +374,20 @@ export function PreProgrammingRoadmapTree({ stages }: PreProgrammingRoadmapTreeP
           <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-emerald-400/70 bg-emerald-500/10 px-6 py-4 text-center shadow-lg">
             <div className="inline-flex items-center gap-2 text-sm sm:text-base font-black text-emerald-300">
               <Trophy className="h-5 w-5" aria-hidden="true" />
-              <span>خط النهاية: جاهز لأول لغة برمجة ومشروعك الأول!</span>
+              <span>{finishTitle}</span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
-              <Link
-                href="/articles/choose-your-first-programming-language"
-                className="text-amber-300 hover:underline"
-              >
-                اختر أول لغة برمجة ←
-              </Link>
-              <span className="text-foreground-muted">•</span>
-              <Link href="/frontend/roadmap" className="text-cyan-300 hover:underline">
-                انتقل لخارطة الفرونت إند ←
-              </Link>
+              {finishLinks.map((link, idx) => (
+                <React.Fragment key={link.href}>
+                  {idx > 0 && <span className="text-foreground-muted">•</span>}
+                  <Link
+                    href={link.href}
+                    className={`${link.colorClass || 'text-amber-300'} hover:underline`}
+                  >
+                    {link.label}
+                  </Link>
+                </React.Fragment>
+              ))}
             </div>
           </div>
         </div>

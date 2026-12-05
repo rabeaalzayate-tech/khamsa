@@ -16,6 +16,12 @@ import {
 import { ArticleBreadcrumb } from '@/components/articles/ArticleBreadcrumb';
 import { FrontendRoadmapContainer } from '@/components/frontend/FrontendRoadmapContainer';
 import { FrontendProgressOverview } from '@/components/frontend/FrontendProgressOverview';
+import {
+  PreProgrammingRoadmapTree,
+  type RoadmapTreeLesson,
+  type RoadmapTreeStage,
+} from '@/components/programming/PreProgrammingRoadmapTree';
+import { STATIC_ARTICLES } from '@/data/static-articles';
 import { Button } from '@/components/ui/Button';
 import { getSiteUrl } from '@/lib/seo/site-url';
 
@@ -38,6 +44,191 @@ export const metadata: Metadata = {
 };
 
 export default function FrontendRoadmapPage() {
+  const articleMap = new Map(STATIC_ARTICLES.map(a => [a.slug, a]));
+
+  const pickBySlugs = (slugs: string[], prefix: string): RoadmapTreeLesson[] =>
+    slugs
+      .map(slug => articleMap.get(slug))
+      .filter((a): a is NonNullable<typeof a> => Boolean(a))
+      .map((a, idx) => ({
+        slug: a.slug,
+        title: a.title,
+        numberLabel: `${prefix}${String(idx + 1).padStart(2, '0')}`,
+      }));
+
+  const pickByPrefix = (slugPrefix: string, labelPrefix: string, startAt = 1): RoadmapTreeLesson[] =>
+    STATIC_ARTICLES.filter(a => a.slug.startsWith(slugPrefix)).map((a, idx) => ({
+      slug: a.slug,
+      title: a.title,
+      numberLabel: `${labelPrefix}${String(startAt + idx).padStart(2, '0')}`,
+    }));
+
+  const jsProjects: RoadmapTreeLesson[] = [
+    { slug: 'js-proj-calculator', title: 'مشروع الآلة الحاسبة (Calculator)', numberLabel: 'P01', href: '/frontend/javascript/calculator' },
+    { slug: 'js-proj-guessing', title: 'لعبة تخمين الرقم (Guessing Game)', numberLabel: 'P02', href: '/frontend/javascript/guessing-game' },
+    { slug: 'js-proj-todo', title: 'تطبيق إدارة المهام (To-Do List)', numberLabel: 'P03', href: '/frontend/javascript/todo-list' },
+    { slug: 'js-proj-quiz', title: 'تطبيق الاختبارات التفاعلي (Quiz App)', numberLabel: 'P04', href: '/frontend/javascript/quiz' },
+    { slug: 'js-proj-weather', title: 'تطبيق الطقس المباشر (Weather API)', numberLabel: 'P05', href: '/frontend/javascript/weather' },
+    { slug: 'js-proj-expense', title: 'متتبع المصاريف (Expense Tracker)', numberLabel: 'P06', href: '/frontend/javascript/expense-tracker' },
+    { slug: 'js-proj-cart', title: 'عربة التسوق (Shopping Cart)', numberLabel: 'P07', href: '/frontend/javascript/shopping-cart' },
+    { slug: 'js-proj-github', title: 'باحث حسابات GitHub (GitHub Finder)', numberLabel: 'P08', href: '/frontend/javascript/github-finder' },
+    { slug: 'js-proj-dashboard', title: 'لوحة تحكم تفاعلية (Dashboard)', numberLabel: 'P09', href: '/frontend/javascript/dashboard' },
+    { slug: 'js-proj-final', title: 'مشروع التخرج الشامل (Final Project)', numberLabel: 'P10', href: '/frontend/javascript/final-project' },
+  ];
+
+  const frontendTreeStages: RoadmapTreeStage[] = [
+    {
+      id: 'fe-html',
+      eyebrow: 'المرحلة 01',
+      title: 'HTML5 وهيكل الويب',
+      href: '/frontend/html',
+      accent: 'text-orange-300',
+      borderAccent: 'border-orange-400/70',
+      badgeBg: 'bg-orange-500/15',
+      lessons: [
+        ...pickBySlugs(['html-tutorial-for-beginners', 'html-basic-tags-guide', 'advanced-html-tags-guide'], 'H'),
+        ...pickByPrefix('html-docs-', 'H', 4),
+      ],
+    },
+    {
+      id: 'fe-css',
+      eyebrow: 'المرحلة 02',
+      title: 'CSS3 والتنسيق المتجاوب',
+      href: '/frontend/css',
+      accent: 'text-sky-300',
+      borderAccent: 'border-sky-400/70',
+      badgeBg: 'bg-sky-500/15',
+      lessons: [
+        ...pickBySlugs(['css-tutorial-for-beginners'], 'C'),
+        ...pickByPrefix('css-docs-', 'C', 2),
+      ],
+    },
+    {
+      id: 'fe-tailwind',
+      eyebrow: 'المرحلة 03',
+      title: 'Tailwind CSS v4 والتصميم الحديث',
+      href: '/frontend/tailwind',
+      accent: 'text-cyan-300',
+      borderAccent: 'border-cyan-400/70',
+      badgeBg: 'bg-cyan-500/15',
+      lessons: [
+        ...pickBySlugs(['modern-css-mastery-tailwind-design-systems-responsive-ui'], 'T'),
+        ...pickByPrefix('tailwind-docs-', 'T', 2),
+      ],
+    },
+    {
+      id: 'fe-ui-libs',
+      eyebrow: 'المرحلة 04',
+      title: 'مكتبات الواجهات (Bootstrap 5 & MUI)',
+      href: '/frontend/bootstrap',
+      accent: 'text-violet-300',
+      borderAccent: 'border-violet-400/70',
+      badgeBg: 'bg-violet-500/15',
+      lessons: [
+        ...pickByPrefix('bootstrap-docs-', 'B', 1),
+        ...pickByPrefix('mui-docs-', 'M', 1),
+      ],
+    },
+    {
+      id: 'fe-js-core',
+      eyebrow: 'المرحلة 05',
+      title: 'JavaScript الحديثة وإصلاح الأخطاء',
+      href: '/frontend/javascript',
+      accent: 'text-amber-300',
+      borderAccent: 'border-amber-400/80',
+      badgeBg: 'bg-amber-500/15',
+      lessons: pickBySlugs(
+        [
+          'javascript-tutorial-for-beginners',
+          'modern-javascript-comprehensive-guide-es6-async',
+          'javascript-debugging-errors-guide',
+          'what-is-an-api',
+        ],
+        'JS',
+      ),
+    },
+    {
+      id: 'fe-js-projects',
+      eyebrow: 'المرحلة 06',
+      title: '10 مشاريع JavaScript تطبيقية',
+      href: '/frontend/javascript',
+      accent: 'text-yellow-300',
+      borderAccent: 'border-yellow-400/70',
+      badgeBg: 'bg-yellow-500/15',
+      lessons: jsProjects,
+    },
+    {
+      id: 'fe-git-github',
+      eyebrow: 'المرحلة 07',
+      title: 'Git و GitHub وسير العمل الاحترافي',
+      href: '/frontend/git',
+      accent: 'text-emerald-300',
+      borderAccent: 'border-emerald-400/70',
+      badgeBg: 'bg-emerald-500/15',
+      lessons: [
+        ...pickBySlugs(['git-github-practical-guide', 'professional-git-github-branching-strategies-cicd'], 'G'),
+        ...pickByPrefix('git-docs-', 'G', 3),
+        ...pickByPrefix('github-docs-', 'GH', 1),
+      ],
+    },
+    {
+      id: 'fe-pkg-managers',
+      eyebrow: 'المرحلة 08',
+      title: 'إدارة الحزم (NPM & Yarn Modern)',
+      href: '/frontend/npm',
+      accent: 'text-rose-300',
+      borderAccent: 'border-rose-400/70',
+      badgeBg: 'bg-rose-500/15',
+      lessons: [
+        ...pickByPrefix('npm-docs-', 'N', 1),
+        ...pickByPrefix('yarn-docs-', 'Y', 1),
+      ],
+    },
+    {
+      id: 'fe-react-ts',
+      eyebrow: 'المرحلة 09',
+      title: 'TypeScript و React 19 المتقدمة',
+      href: '/frontend/react',
+      accent: 'text-sky-300',
+      borderAccent: 'border-sky-400',
+      badgeBg: 'bg-sky-500/20',
+      lessons: [
+        ...pickBySlugs(
+          [
+            'comprehensive-typescript-guide-types-generics-patterns',
+            'react-hooks-beginners-guide',
+            'react-19-architecture-server-components-advanced-hooks',
+          ],
+          'R',
+        ),
+        ...pickByPrefix('react-docs-', 'R', 4),
+      ],
+    },
+    {
+      id: 'fe-nextjs-prod',
+      eyebrow: 'المرحلة 10',
+      title: 'Next.js وهندسة الإنتاج والأداء والأمان',
+      href: '/articles/nextjs-app-router-engineering-guide-production-performance',
+      accent: 'text-teal-300',
+      borderAccent: 'border-teal-400/70',
+      badgeBg: 'bg-teal-500/15',
+      lessons: pickBySlugs(
+        [
+          'nextjs-app-router-engineering-guide-production-performance',
+          'modern-frontend-architecture-state-management-component-design',
+          'web-performance-core-web-vitals-speed-optimization',
+          'complete-software-testing-guide-unit-integration-e2e',
+          'web-security-developer-guide-owasp-top-10',
+          'clean-software-engineering-solid-principles-design-patterns',
+          'web-deployment-free-guide',
+        ],
+        'S',
+      ),
+    },
+  ];
+
+  const totalTreeNodes = frontendTreeStages.reduce((sum, st) => sum + st.lessons.length, 0);
+
   return (
     <div className="space-y-12 pb-16" dir="rtl">
       {/* Top Breadcrumb */}
@@ -144,6 +335,20 @@ export default function FrontendRoadmapPage() {
 
       {/* Global Learning Progress Overview */}
       <FrontendProgressOverview totalLessons={152} totalProjects={10} />
+
+      {/* Interactive roadmap.sh-style Visual Tree for Frontend */}
+      <PreProgrammingRoadmapTree
+        stages={frontendTreeStages}
+        storageKey="khamsa_frontend_roadmap_tree_done_v1"
+        heading={`شجرة خارطة طريق الفرونت إند التفاعلية (${totalTreeNodes} درسًا ومشروعًا)`}
+        subtitle="اتبع العمود الرئيسي من HTML5 وCSS3 إلى JavaScript وReact 19 وNext.js. اضغط على أي درس أو مشروع للفتح مباشرة، وعلى الدائرة لتسجيل إنجازك على جهازك."
+        startLabel="نقطة البداية: HTML5 & CSS3"
+        finishTitle="خط النهاية: مهندس Frontend جاهز لسوق العمل!"
+        finishLinks={[
+          { label: 'ابدأ مشروع التخرج ←', href: '/frontend/javascript/final-project', colorClass: 'text-amber-300' },
+          { label: 'الأكاديمية التأسيسية ←', href: '/academy', colorClass: 'text-cyan-300' },
+        ]}
+      />
 
       {/* The Complete Roadmap Container (Diagram View + Detailed Tree) */}
       <FrontendRoadmapContainer />
