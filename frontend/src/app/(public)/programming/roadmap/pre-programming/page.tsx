@@ -58,7 +58,7 @@ export default function PreProgrammingRoadmapPage() {
     <main className="space-y-10 pb-16" dir="rtl">
       <ArticleBreadcrumb
         items={[
-          { label: 'قسم الفرونت إند', href: '/frontend' },
+          { label: 'الأكاديمية', href: '/academy' },
           { label: 'ما قبل تعلم البرمجة' },
         ]}
       />

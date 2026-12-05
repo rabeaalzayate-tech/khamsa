@@ -3,6 +3,7 @@ import { ContentStatus, Article } from '@/types/api';
 import { getSiteUrl } from './site-url';
 import { getSoftwareCollectionProducts } from '@/features/store/software-collection/software-collection.data';
 import { STATIC_ARTICLES } from '@/data/static-articles';
+import { academyLevels } from '@/data/academy';
 
 export type SitemapEntry = MetadataRoute.Sitemap[number];
 
@@ -62,7 +63,15 @@ export function getStaticSitemapEntries(siteUrl: string): SitemapEntry[] {
     { path: '/disclaimer', changeFrequency: 'monthly', priority: 0.6 },
   ];
 
-  return staticDefinitions.map(def => ({
+  const publishedAcademyLevels = academyLevels
+    .filter(level => level.articles.some(article => article.status === 'published'))
+    .map(level => ({
+      path: `/academy/levels/${level.slug}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.85,
+    }));
+
+  return [...staticDefinitions, ...publishedAcademyLevels].map(def => ({
     url: `${siteUrl}${def.path}`,
     changeFrequency: def.changeFrequency,
     priority: def.priority,

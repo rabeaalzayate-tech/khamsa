@@ -17,11 +17,13 @@ export async function generateMetadata({ params }: LevelPageProps): Promise<Meta
   const level = getAcademyLevel(levelSlug);
   if (!level) return { title: 'المستوى غير موجود' };
 
+  const hasPublishedArticles = level.articles.some(article => article.status === 'published');
+
   return {
     title: `${level.title} | أكاديمية خمسة برمجة`,
     description: level.description,
     alternates: { canonical: `${getSiteUrl()}/academy/levels/${level.slug}` },
-    robots: { index: false, follow: true },
+    robots: { index: hasPublishedArticles, follow: true },
   };
 }
 
@@ -86,7 +88,9 @@ export default async function AcademyLevelPage({ params }: LevelPageProps) {
               موضوعات المستوى
             </h2>
             <p className="text-sm leading-relaxed text-foreground-secondary">
-              افتح الدروس المنشورة للقراءة. بقية العناوين توضّح ترتيب المنهج الجاري إعداده.
+              {level.articles.every(article => article.status === 'published')
+                ? 'جميع دروس هذا المستوى منشورة وجاهزة للقراءة بالترتيب مع التمارين واختبارات المعرفة.'
+                : 'افتح الدروس المنشورة للقراءة. بقية العناوين توضّح ترتيب المنهج الجاري إعداده.'}
             </p>
           </div>
           <ol className="space-y-2">

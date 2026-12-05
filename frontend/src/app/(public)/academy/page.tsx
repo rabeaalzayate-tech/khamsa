@@ -91,7 +91,7 @@ export default function AcademyPage() {
           <p className="text-xs font-mono font-bold text-primary">خريطة التعلّم</p>
           <h2 id="academy-levels" className="text-2xl font-black text-foreground sm:text-3xl">ثمانية مستويات من الصفر إلى اختيار المسار</h2>
           <p className="max-w-3xl text-sm leading-relaxed text-foreground-secondary sm:text-base">
-            اقرأ المستويات بالترتيب أو افتح وصف أي مرحلة لتعرف ما الذي ستتعلمه. يضم المنهج 84 موضوعًا؛ نُشرت أول ثمانية دروس بعد إعدادها ومراجعتها، وما زالت المستويات الأخرى قيد التطوير.
+            اقرأ المستويات بالترتيب أو افتح أي مستوى للبدء مباشرة. يضم المنهج 84 درسًا تفصيليًا منشورًا بالكامل عبر 8 مستويات، بالعامية المصرية مع أمثلة وتمارين واختبارات ومراجع موثقة.
           </p>
         </div>
         <ol className="grid gap-4 md:grid-cols-2">
@@ -128,7 +128,7 @@ export default function AcademyPage() {
           أين وصلت الدروس؟
         </h2>
         <p className="max-w-3xl text-sm leading-relaxed text-foreground-secondary sm:text-base">
-          اكتملت الدفعة الأولى ونُشرت مقالاتها الثمانية في المستوى التمهيدي. نعدّ بقية الدروس على مراحل، وستظهر في صفحات المستوى بحالتها الفعلية حتى لا تصادف صفحات درس فارغة أو روابط معطلة.
+          اكتملت جميع المستويات الثمانية ونُشرت الـ 84 درسًا بالكامل، بالإضافة إلى المسار التمهيدي «ما قبل تعلم البرمجة» بـ 4 دروس وتحدٍ عملي وتقييم ذاتي تفاعلي. ابدأ من أول درس وتقدّم بالترتيب.
         </p>
         <Link href={`/articles/${academyLevels[0].articles[0].slug}`} className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
           ابدأ بأول درس في الأكاديمية <ArrowLeft className="h-4 w-4" aria-hidden="true" />
