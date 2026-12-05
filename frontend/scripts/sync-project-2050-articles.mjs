@@ -14,14 +14,14 @@ mkdirSync(coversDir, { recursive: true });
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 
 const LEVEL_META = {
-  0: { nameAr: 'المستوى 00 • افهم العالم الرقمي', accent: '#FFC107', tag: 'أساسيات التقنية' },
-  1: { nameAr: 'المستوى 01 • أساسيات علوم الكمبيوتر', accent: '#38BDF8', tag: 'علوم الكمبيوتر' },
-  2: { nameAr: 'المستوى 02 • تعلم التفكير كمبرمج', accent: '#A78BFA', tag: 'التفكير الحاسوبي' },
-  3: { nameAr: 'المستوى 03 • افهم الإنترنت والعالم المتصل', accent: '#34D399', tag: 'الإنترنت والشبكات' },
-  4: { nameAr: 'المستوى 04 • جهّز نفسك كـ Developer', accent: '#FB923C', tag: 'أدوات المطور' },
-  5: { nameAr: 'المستوى 05 • الذكاء الاصطناعي ومستقبل البرمجة', accent: '#F472B6', tag: 'الذكاء الاصطناعي' },
-  6: { nameAr: 'المستوى 06 • عقلية المطور والتعلم الذاتي', accent: '#2DD4BF', tag: 'التعلم الذاتي' },
-  7: { nameAr: 'المستوى 07 • اختار مستقبلك التقني', accent: '#FBBF24', tag: 'مسارات البرمجة' },
+  0: { nameAr: 'افهم العالم الرقمي', eyebrow: 'المستوى 00 | افهم العالم الرقمي', accent: '#FFC107', secondary: '#38BDF8', tag: 'أساسيات التقنية', codeLabel: 'DIGITAL WORLD', cardSub: 'التكنولوجيا • الكمبيوتر • البيانات' },
+  1: { nameAr: 'أساسيات علوم الكمبيوتر', eyebrow: 'المستوى 01 | أساسيات علوم الكمبيوتر', accent: '#38BDF8', secondary: '#FFC107', tag: 'علوم الكمبيوتر', codeLabel: 'CS FOUNDATIONS', cardSub: 'البرمجة • الباينري • الخوارزميات' },
+  2: { nameAr: 'تعلم التفكير كمبرمج', eyebrow: 'المستوى 02 | تعلم التفكير كمبرمج', accent: '#A78BFA', secondary: '#38BDF8', tag: 'التفكير الحاسوبي', codeLabel: 'PROBLEM SOLVING', cardSub: 'التفكيك • المنطق • شبه الكود' },
+  3: { nameAr: 'افهم الإنترنت والعالم المتصل', eyebrow: 'المستوى 03 | افهم الإنترنت والعالم المتصل', accent: '#34D399', secondary: '#38BDF8', tag: 'الإنترنت والشبكات', codeLabel: 'HOW WEB WORKS', cardSub: 'الشبكات • DNS • HTTP • API' },
+  4: { nameAr: 'جهّز نفسك كـ Developer', eyebrow: 'المستوى 04 | جهّز نفسك كـ Developer', accent: '#FB923C', secondary: '#FFC107', tag: 'أدوات المطور', codeLabel: 'DEV TOOLKIT', cardSub: 'IDE • Terminal • Git • Debugging' },
+  5: { nameAr: 'الذكاء الاصطناعي ومستقبل البرمجة', eyebrow: 'المستوى 05 | الذكاء الاصطناعي ومستقبل البرمجة', accent: '#F472B6', secondary: '#A78BFA', tag: 'الذكاء الاصطناعي', codeLabel: 'AI & LLMs', cardSub: 'الذكاء الاصطناعي • Prompting • المستقبل' },
+  6: { nameAr: 'عقلية المطور والتعلم الذاتي', eyebrow: 'المستوى 06 | عقلية المطور والتعلم الذاتي', accent: '#2DD4BF', secondary: '#FFC107', tag: 'التعلم الذاتي', codeLabel: 'DEV MINDSET', cardSub: 'التعلم الذاتي • البحث • الروتين' },
+  7: { nameAr: 'اختار مستقبلك التقني', eyebrow: 'المستوى 07 | اختار مستقبلك التقني', accent: '#FBBF24', secondary: '#34D399', tag: 'مسارات البرمجة', codeLabel: 'TECH CAREERS', cardSub: 'التخصصات • اللغات • خريطة الطريق' },
 };
 
 function getFrontmatterValue(frontmatter, key) {
@@ -57,62 +57,111 @@ function escapeXml(text) {
     .replace(/'/g, '&apos;');
 }
 
-function wrapArabicTitle(title, maxCharsPerLine = 32) {
-  const words = title.split(/\s+/u);
+function wrapArabicText(text, maxCharsPerLine = 26, maxLines = 3) {
+  const words = text.split(/\s+/u);
   const lines = [];
   let current = '';
   for (const word of words) {
     if ((current + ' ' + word).trim().length > maxCharsPerLine && current) {
       lines.push(current.trim());
       current = word;
+      if (lines.length === maxLines - 1) continue;
     } else {
       current = (current + ' ' + word).trim();
     }
   }
   if (current) lines.push(current.trim());
-  return lines.slice(0, 3);
+  if (lines.length > maxLines) {
+    const trimmed = lines.slice(0, maxLines);
+    trimmed[maxLines - 1] = trimmed[maxLines - 1].replace(/\s+\S*$/u, '') + '…';
+    return trimmed;
+  }
+  return lines;
 }
 
-function generateCoverSvg({ slug, title, levelNumber, articleNumber }) {
+function generateCoverSvg({ slug, title, metaDescription, levelNumber, articleNumber }) {
   const meta = LEVEL_META[levelNumber] || LEVEL_META[0];
-  const lines = wrapArabicTitle(title, 30);
-  const startY = lines.length === 1 ? 315 : lines.length === 2 ? 285 : 255;
-  const titleSvg = lines
+  const titleLines = wrapArabicText(title, 26, 3);
+  const subtitleLines = wrapArabicText(metaDescription || meta.nameAr, 46, 2);
+  const titleStartY = titleLines.length === 1 ? 285 : titleLines.length === 2 ? 260 : 240;
+  const titleLineHeight = 62;
+
+  const titleSvg = titleLines
     .map(
       (line, idx) =>
-        `<text x="1100" y="${startY + idx * 62}" fill="#F8FAFC" font-family="Cairo, Segoe UI, Tahoma, sans-serif" font-size="44" font-weight="800" text-anchor="end" direction="rtl">${escapeXml(line)}</text>`,
+        `<text x="1110" y="${titleStartY + idx * titleLineHeight}" fill="#FFFFFF" font-size="44" font-weight="800">${escapeXml(line)}</text>`,
     )
-    .join('\n  ');
+    .join('\n    ');
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${escapeXml(title)}">
+  const subtitleStartY = titleStartY + titleLines.length * titleLineHeight + 24;
+  const subtitleSvg = subtitleLines
+    .map(
+      (line, idx) =>
+        `<text x="1110" y="${subtitleStartY + idx * 34}" fill="#BDC7D8" font-size="22" font-weight="500">${escapeXml(line)}</text>`,
+    )
+    .join('\n    ');
+
+  const levelPad = String(levelNumber).padStart(2, '0');
+  const lessonPad = String(articleNumber).padStart(2, '0');
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">${escapeXml(title)}</title>
+  <desc id="desc">${escapeXml(metaDescription || meta.eyebrow)}</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B0F19"/>
-      <stop offset="55%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+      <stop offset="0%" stop-color="#090D18"/>
+      <stop offset="100%" stop-color="#111D35"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.18" cy="0.22" r="0.65">
-      <stop offset="0%" stop-color="${meta.accent}" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="${meta.accent}" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18243A"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${meta.accent}"/>
+      <stop offset="100%" stop-color="${meta.secondary}"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect x="36" y="36" width="1128" height="558" rx="28" fill="none" stroke="${meta.accent}" stroke-opacity="0.28" stroke-width="2"/>
-  <g opacity="0.12" stroke="${meta.accent}" stroke-width="1">
-    <line x1="90" y1="140" x2="360" y2="140"/>
-    <line x1="90" y1="210" x2="310" y2="210"/>
-    <line x1="90" y1="280" x2="260" y2="280"/>
-    <circle cx="150" cy="445" r="76" fill="none" stroke-width="2"/>
-    <circle cx="150" cy="445" r="44" fill="none" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect width="1200" height="675" rx="32" fill="url(#bg)"/>
+  <circle cx="1080" cy="88" r="260" fill="${meta.accent}" opacity="0.06"/>
+  <circle cx="110" cy="620" r="240" fill="${meta.secondary}" opacity="0.06"/>
+  <path d="M40 125H1160" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Brand Header -->
+  <g transform="translate(1065 52)">
+    <rect width="20" height="20" rx="5" fill="#FFC107"/>
+    <rect x="25" width="20" height="20" rx="5" fill="#FFC107" opacity="0.78"/>
+    <rect y="25" width="20" height="20" rx="5" fill="#FFC107" opacity="0.55"/>
+    <rect x="25" y="25" width="20" height="20" rx="5" fill="#FFC107" opacity="0.35"/>
+    <text x="-18" y="31" fill="#FFFFFF" font-family="Cairo, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end">خمسة برمجة بالبلدي</text>
   </g>
-  <rect x="760" y="88" width="340" height="44" rx="22" fill="${meta.accent}" fill-opacity="0.14" stroke="${meta.accent}" stroke-opacity="0.45"/>
-  <text x="930" y="117" fill="${meta.accent}" font-family="Cairo, Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="700" text-anchor="middle" direction="rtl">${escapeXml(meta.nameAr)}</text>
-  <text x="110" y="120" fill="${meta.accent}" font-family="monospace" font-size="22" font-weight="700">LESSON #${String(articleNumber).padStart(2, '0')}</text>
-  ${titleSvg}
-  <line x1="760" y1="495" x2="1100" y2="495" stroke="${meta.accent}" stroke-opacity="0.4" stroke-width="3"/>
-  <text x="1100" y="542" fill="#CBD5E1" font-family="Cairo, Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" text-anchor="end" direction="rtl">أكاديمية خمسة برمجة بالبلدي • مسار التأسيس الشامل</text>
-  <text x="110" y="542" fill="#94A3B8" font-family="monospace" font-size="18">khamsaprogramming.com</text>
+  <rect x="70" y="56" width="175" height="36" rx="18" fill="${meta.accent}" fill-opacity="0.14" stroke="${meta.accent}" stroke-opacity="0.45"/>
+  <text x="157" y="80" fill="${meta.accent}" font-family="monospace" font-size="16" font-weight="700" text-anchor="middle">LESSON #${lessonPad}</text>
+
+  <!-- Right RTL Content Block -->
+  <g font-family="Cairo, Arial, sans-serif" text-anchor="start" direction="rtl">
+    <text x="1110" y="185" fill="${meta.accent}" font-size="21" font-weight="700">${escapeXml(meta.eyebrow)}</text>
+    ${titleSvg}
+    ${subtitleSvg}
+  </g>
+
+  <!-- Left Visual Panel -->
+  <rect x="70" y="166" width="380" height="374" rx="28" fill="url(#panel)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="108" y="210" width="304" height="206" rx="18" fill="#0B1220" stroke="url(#accentGrad)" stroke-width="3"/>
+  <circle cx="132" cy="234" r="5" fill="#EF4444" opacity="0.8"/>
+  <circle cx="150" cy="234" r="5" fill="#F59E0B" opacity="0.8"/>
+  <circle cx="168" cy="234" r="5" fill="#10B981" opacity="0.8"/>
+  <text x="260" y="286" fill="${meta.accent}" font-family="monospace" font-size="18" font-weight="700" text-anchor="middle">${escapeXml(meta.codeLabel)}</text>
+  <text x="260" y="344" fill="#FFFFFF" font-family="monospace" font-size="48" font-weight="800" text-anchor="middle">${lessonPad} / 84</text>
+  <rect x="148" y="370" width="224" height="8" rx="4" fill="#1E293B"/>
+  <rect x="148" y="370" width="${Math.max(18, Math.round((articleNumber / 84) * 224))}" height="8" rx="4" fill="url(#accentGrad)"/>
+  <text x="260" y="458" fill="#CBD5E1" font-family="Cairo, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">${escapeXml(meta.nameAr)}</text>
+  <rect x="100" y="484" width="320" height="2" rx="1" fill="${meta.accent}" opacity="0.5"/>
+  <text x="260" y="514" fill="#9CABC0" font-family="Cairo, Arial, sans-serif" font-size="15" text-anchor="middle">${escapeXml(meta.cardSub)}</text>
+
+  <!-- Footer -->
+  <rect x="70" y="590" width="1060" height="1" fill="#FFFFFF" opacity="0.12"/>
+  <text x="1110" y="628" fill="#8FA0B9" font-family="Cairo, Arial, sans-serif" font-size="16" text-anchor="end">افهمها بالبلدي.. اكتبها بالكود.</text>
+  <text x="82" y="628" fill="${meta.accent}" font-family="monospace" font-size="15">KHAMSA  /  ACADEMY  •  LEVEL ${levelPad}</text>
 </svg>
 `;
   const coverFilename = `project-2050-${slug}.svg`;
@@ -225,6 +274,7 @@ for (const levelDir of levelDirs) {
     const coverImage = generateCoverSvg({
       slug,
       title,
+      metaDescription,
       levelNumber,
       articleNumber: manifestArticle.articleNumber,
     });

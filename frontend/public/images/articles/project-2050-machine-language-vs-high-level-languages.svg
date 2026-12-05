@@ -1,31 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ما الفرق بين Machine Language وHigh-Level Languages؟">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">ما الفرق بين Machine Language وHigh-Level Languages؟</title>
+  <desc id="desc">اعرف بالعامية المصرية الفرق بين لغة الآلة Machine Language وAssembly واللغات عالية المستوى، وإزاي الـ Compiler والـ Interpreter بيترجموا كودك.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B0F19"/>
-      <stop offset="55%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+      <stop offset="0%" stop-color="#090D18"/>
+      <stop offset="100%" stop-color="#111D35"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.18" cy="0.22" r="0.65">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18243A"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#FFC107"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect x="36" y="36" width="1128" height="558" rx="28" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="2"/>
-  <g opacity="0.12" stroke="#38BDF8" stroke-width="1">
-    <line x1="90" y1="140" x2="360" y2="140"/>
-    <line x1="90" y1="210" x2="310" y2="210"/>
-    <line x1="90" y1="280" x2="260" y2="280"/>
-    <circle cx="150" cy="445" r="76" fill="none" stroke-width="2"/>
-    <circle cx="150" cy="445" r="44" fill="none" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect width="1200" height="675" rx="32" fill="url(#bg)"/>
+  <circle cx="1080" cy="88" r="260" fill="#38BDF8" opacity="0.06"/>
+  <circle cx="110" cy="620" r="240" fill="#FFC107" opacity="0.06"/>
+  <path d="M40 125H1160" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Brand Header -->
+  <g transform="translate(1065 52)">
+    <rect width="20" height="20" rx="5" fill="#FFC107"/>
+    <rect x="25" width="20" height="20" rx="5" fill="#FFC107" opacity="0.78"/>
+    <rect y="25" width="20" height="20" rx="5" fill="#FFC107" opacity="0.55"/>
+    <rect x="25" y="25" width="20" height="20" rx="5" fill="#FFC107" opacity="0.35"/>
+    <text x="-18" y="31" fill="#FFFFFF" font-family="Cairo, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end">خمسة برمجة بالبلدي</text>
   </g>
-  <rect x="760" y="88" width="340" height="44" rx="22" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.45"/>
-  <text x="930" y="117" fill="#38BDF8" font-family="Cairo, Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="700" text-anchor="middle" direction="rtl">المستوى 01 • أساسيات علوم الكمبيوتر</text>
-  <text x="110" y="120" fill="#38BDF8" font-family="monospace" font-size="22" font-weight="700">LESSON #12</text>
-  <text x="1100" y="285" fill="#F8FAFC" font-family="Cairo, Segoe UI, Tahoma, sans-serif" font-size="44" font-weight="800" text-anchor="end" direction="rtl">ما الفرق بين Machine Language</text>
-  <text x="1100" y="347" fill="#F8FAFC" font-family="Cairo, Segoe UI, Tahoma, sans-serif" font-size="44" font-weight="800" text-anchor="end" direction="rtl">وHigh-Level Languages؟</text>
-  <line x1="760" y1="495" x2="1100" y2="495" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="3"/>
-  <text x="1100" y="542" fill="#CBD5E1" font-family="Cairo, Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" text-anchor="end" direction="rtl">أكاديمية خمسة برمجة بالبلدي • مسار التأسيس الشامل</text>
-  <text x="110" y="542" fill="#94A3B8" font-family="monospace" font-size="18">khamsaprogramming.com</text>
+  <rect x="70" y="56" width="175" height="36" rx="18" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="157" y="80" fill="#38BDF8" font-family="monospace" font-size="16" font-weight="700" text-anchor="middle">LESSON #12</text>
+
+  <!-- Right RTL Content Block -->
+  <g font-family="Cairo, Arial, sans-serif" text-anchor="start" direction="rtl">
+    <text x="1110" y="185" fill="#38BDF8" font-size="21" font-weight="700">المستوى 01 | أساسيات علوم الكمبيوتر</text>
+    <text x="1110" y="240" fill="#FFFFFF" font-size="44" font-weight="800">ما الفرق بين Machine</text>
+    <text x="1110" y="302" fill="#FFFFFF" font-size="44" font-weight="800">Language وHigh-Level</text>
+    <text x="1110" y="364" fill="#FFFFFF" font-size="44" font-weight="800">Languages؟</text>
+    <text x="1110" y="450" fill="#BDC7D8" font-size="22" font-weight="500">اعرف بالعامية المصرية الفرق بين لغة الآلة</text>
+    <text x="1110" y="484" fill="#BDC7D8" font-size="22" font-weight="500">Machine Language وAssembly واللغات…</text>
+  </g>
+
+  <!-- Left Visual Panel -->
+  <rect x="70" y="166" width="380" height="374" rx="28" fill="url(#panel)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="108" y="210" width="304" height="206" rx="18" fill="#0B1220" stroke="url(#accentGrad)" stroke-width="3"/>
+  <circle cx="132" cy="234" r="5" fill="#EF4444" opacity="0.8"/>
+  <circle cx="150" cy="234" r="5" fill="#F59E0B" opacity="0.8"/>
+  <circle cx="168" cy="234" r="5" fill="#10B981" opacity="0.8"/>
+  <text x="260" y="286" fill="#38BDF8" font-family="monospace" font-size="18" font-weight="700" text-anchor="middle">CS FOUNDATIONS</text>
+  <text x="260" y="344" fill="#FFFFFF" font-family="monospace" font-size="48" font-weight="800" text-anchor="middle">12 / 84</text>
+  <rect x="148" y="370" width="224" height="8" rx="4" fill="#1E293B"/>
+  <rect x="148" y="370" width="32" height="8" rx="4" fill="url(#accentGrad)"/>
+  <text x="260" y="458" fill="#CBD5E1" font-family="Cairo, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">أساسيات علوم الكمبيوتر</text>
+  <rect x="100" y="484" width="320" height="2" rx="1" fill="#38BDF8" opacity="0.5"/>
+  <text x="260" y="514" fill="#9CABC0" font-family="Cairo, Arial, sans-serif" font-size="15" text-anchor="middle">البرمجة • الباينري • الخوارزميات</text>
+
+  <!-- Footer -->
+  <rect x="70" y="590" width="1060" height="1" fill="#FFFFFF" opacity="0.12"/>
+  <text x="1110" y="628" fill="#8FA0B9" font-family="Cairo, Arial, sans-serif" font-size="16" text-anchor="end">افهمها بالبلدي.. اكتبها بالكود.</text>
+  <text x="82" y="628" fill="#38BDF8" font-family="monospace" font-size="15">KHAMSA  /  ACADEMY  •  LEVEL 01</text>
 </svg>
