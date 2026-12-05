@@ -22,6 +22,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { AdminOnlyGuard } from '@/features/store/components/admin/AdminOnlyGuard';
 import { storeAdminApi, type AdminOrderSummary } from '@/lib/api/store-admin.api';
 import { formatMinorPrice, type StoreCurrency } from '@/features/store/store.types';
+import { escapeHtml, khamsaSwal } from '@/lib/ui/swal';
 import {
   getOrderStatusBadgeVariant,
   getPaymentStatusBadgeVariant,
@@ -79,9 +80,16 @@ export default function AdminStoreOrdersPage() {
       });
     },
     onSuccess: (_res, order) => {
+      const successText = `تم تأكيد الدفع للطلب ${order.orderNumber} وتفعيل تنزيلات العميل بنجاح.`;
       setActionMessage({
         type: 'success',
-        text: `تم تأكيد الدفع للطلب ${order.orderNumber} وتفعيل تنزيلات العميل بنجاح.`,
+        text: successText,
+      });
+      void khamsaSwal.fire({
+        icon: 'success',
+        title: 'تم تأكيد الدفع بنجاح',
+        text: successText,
+        confirmButtonText: 'حسناً',
       });
       queryClient.invalidateQueries({ queryKey: ['admin', 'store', 'orders'] });
       queryClient.invalidateQueries({
@@ -93,6 +101,13 @@ export default function AdminStoreOrdersPage() {
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
         'تعذر تأكيد الدفع.';
       setActionMessage({ type: 'error', text: msg });
+      void khamsaSwal.fire({
+        icon: 'error',
+        title: 'تعذر تأكيد الدفع',
+        text: msg,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#EF4444',
+      });
     },
     onSettled: () => setBusyOrderId(null),
   });
@@ -106,9 +121,17 @@ export default function AdminStoreOrdersPage() {
       });
     },
     onSuccess: (_res, { order }) => {
+      const successText = `تم رفض الدفع للطلب ${order.orderNumber}.`;
       setActionMessage({
         type: 'success',
-        text: `تم رفض الدفع للطلب ${order.orderNumber}.`,
+        text: successText,
+      });
+      void khamsaSwal.fire({
+        icon: 'info',
+        title: 'تم رفض الدفع',
+        text: successText,
+        confirmButtonText: 'حسناً',
+        confirmButtonColor: '#F59E0B',
       });
       queryClient.invalidateQueries({ queryKey: ['admin', 'store', 'orders'] });
       queryClient.invalidateQueries({
@@ -120,30 +143,68 @@ export default function AdminStoreOrdersPage() {
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
         'تعذر رفض الدفع.';
       setActionMessage({ type: 'error', text: msg });
+      void khamsaSwal.fire({
+        icon: 'error',
+        title: 'تعذر رفض الدفع',
+        text: msg,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#EF4444',
+      });
     },
     onSettled: () => setBusyOrderId(null),
   });
 
-  const handleQuickConfirm = (order: AdminOrderSummary) => {
-    const refText = order.payments?.[0]?.reference
-      ? `\nمرجع التحويل: ${order.payments[0].reference}`
+  const handleQuickConfirm = async (order: AdminOrderSummary) => {
+    const reference = order.payments?.[0]?.reference;
+    const priceLabel = formatMinorPrice(order.totalMinor, order.currency);
+    const refHtml = reference
+      ? `<div style="margin-top:10px;padding:8px 12px;border-radius:10px;background:#1E293B;border:1px solid #334155;font-family:monospace;font-size:13px;color:#FBBF24;">مرجع التحويل: ${escapeHtml(reference)}</div>`
       : '';
-    const ok = window.confirm(
-      `تأكيد الدفع للطلب ${order.orderNumber} (${formatMinorPrice(order.totalMinor, order.currency)})؟${refText}\nسيتم فتح التنزيلات والتراخيص للعميل فوراً.`,
-    );
-    if (!ok) return;
+
+    const result = await khamsaSwal.fire({
+      icon: 'question',
+      title: 'تأكيد الدفع للطلب؟',
+      html: `
+        <div dir="rtl" style="text-align:right;">
+          <p>هل تريد تأكيد الدفع للطلب <strong style="color:#FFF;">${escapeHtml(order.orderNumber)}</strong> بقيمة <strong style="color:#34D399;">${escapeHtml(priceLabel)}</strong>؟</p>
+          ${refHtml}
+          <p style="margin-top:10px;font-size:12px;color:#94A3B8;">سيتم فتح التنزيلات والتراخيص للعميل فوراً.</p>
+        </div>
+      `,
+      showCancelButton: true,
+      confirmButtonText: 'تأكيد الدفع',
+      cancelButtonText: 'إلغاء',
+      confirmButtonColor: '#10B981',
+    });
+
+    if (!result.isConfirmed) return;
     setActionMessage(null);
     confirmMutation.mutate(order);
   };
 
-  const handleQuickReject = (order: AdminOrderSummary) => {
-    const reason = window.prompt(
-      `أدخل سبب رفض الدفع للطلب ${order.orderNumber}:`,
-      'لم يتم التحقق من التحويل',
-    );
-    if (!reason || !reason.trim()) return;
+  const handleQuickReject = async (order: AdminOrderSummary) => {
+    const result = await khamsaSwal.fire({
+      icon: 'warning',
+      title: `رفض الدفع للطلب ${order.orderNumber}`,
+      input: 'textarea',
+      inputLabel: 'سبب رفض الدفع',
+      inputValue: 'لم يتم التحقق من التحويل',
+      inputPlaceholder: 'اكتب سبب الرفض بوضوح للعميل...',
+      showCancelButton: true,
+      confirmButtonText: 'تأكيد الرفض',
+      cancelButtonText: 'إلغاء',
+      confirmButtonColor: '#EF4444',
+      inputValidator: value => {
+        if (!value || !value.trim()) {
+          return 'يرجى إدخال سبب رفض الدفع';
+        }
+        return undefined;
+      },
+    });
+
+    if (!result.isConfirmed || !result.value) return;
     setActionMessage(null);
-    rejectMutation.mutate({ order, reason: reason.trim() });
+    rejectMutation.mutate({ order, reason: String(result.value).trim() });
   };
 
   const orders = data?.items ?? [];
