@@ -84,18 +84,31 @@ export default function PreProgrammingRoadmapPage() {
     0,
   );
 
+  const allRoadmapItems = [
+    ...preProgrammingArticles.map(article => ({
+      title: article.title,
+      url: `${siteUrl}/articles/${article.slug}`,
+    })),
+    ...academyLevels.flatMap(level =>
+      level.articles.map(article => ({
+        title: article.title,
+        url: `${siteUrl}/articles/${article.slug}`,
+      })),
+    ),
+  ];
+
   const roadmapJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'خارطة طريق ما قبل تعلم البرمجة',
-    description: 'سلسلة تمهيدية من 4 دروس تأسيسية قبل اختيار أول لغة برمجة.',
+    name: 'خارطة طريق ما قبل تعلم البرمجة الشاملة',
+    description: 'المنهج الكامل قبل اختيار أول لغة برمجة: 4 دروس تمهيدية + 84 درسًا عبر 8 مستويات.',
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    numberOfItems: preProgrammingArticles.length,
-    itemListElement: preProgrammingArticles.map((article, index) => ({
+    numberOfItems: allRoadmapItems.length,
+    itemListElement: allRoadmapItems.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      name: article.title,
-      url: `${siteUrl}/articles/${article.slug}`,
+      name: item.title,
+      url: item.url,
     })),
   };
 
@@ -321,16 +334,16 @@ export default function PreProgrammingRoadmapPage() {
       {/* Interactive Self Assessment */}
       <PreProgrammingKnowledgeCheck />
 
-      {/* Full 8-Level Academy Continuation Roadmap */}
+      {/* Full 8-Level Academy Continuation Roadmap with ALL 84 Lessons */}
       <section className="space-y-6 rounded-3xl border border-primary/25 bg-gradient-to-br from-primary/8 via-card to-background p-6 sm:p-8" aria-labelledby="full-academy-roadmap">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-xs font-mono font-bold text-primary">الخطوة التالية بعد التمهيد</p>
+            <p className="text-xs font-mono font-bold text-primary">المنهج الكامل بالترتيب • {totalAcademyLessons} درسًا</p>
             <h2 id="full-academy-roadmap" className="text-2xl sm:text-3xl font-black text-foreground">
-              أكمل رحلتك في الأكاديمية الكاملة ({totalAcademyLessons} درسًا في 8 مستويات)
+              كل دروس سلسلة ما قبل تعلم البرمجة (8 مستويات • {totalAcademyLessons} درسًا)
             </h2>
             <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-foreground-secondary">
-              بعد ما تخلص الـ 4 دروس التمهيدية، ده المسار الكامل اللي بياخدك من فهم العالم الرقمي وعلوم الكمبيوتر والإنترنت وأدوات المطور والذكاء الاصطناعي لحد ما تختار تخصصك وأول لغة برمجة.
+              تصفح كل دروس السلسلة مباشرة من هنا وافتح أي درس للبدء فورًا، أو اضغط على عنوان أي مستوى لطيّه أو فتحه حسب تقدمك.
             </p>
           </div>
           <Link
@@ -342,36 +355,67 @@ export default function PreProgrammingRoadmapPage() {
           </Link>
         </div>
 
-        <ol className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-4">
           {academyLevels.map(level => (
-            <li key={level.id} className="flex">
-              <Link
-                href={`/academy/levels/${level.slug}`}
-                className="group flex w-full flex-col gap-2.5 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-primary/50 hover:bg-surface-hover"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-black text-primary">
-                    <Layers3 className="h-3 w-3" aria-hidden="true" />
+            <details
+              key={level.id}
+              open
+              className="group/level rounded-2xl border border-border bg-background/75 overflow-hidden"
+            >
+              <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 p-4 sm:p-5 transition-colors hover:bg-surface-hover">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-xs font-black text-primary">
+                    <Layers3 className="h-3.5 w-3.5" aria-hidden="true" />
                     {level.eyebrow}
                   </span>
-                  <span className="text-[11px] font-bold text-emerald-400">
-                    {level.articles.length} دروس
-                  </span>
+                  <div>
+                    <h3 className="text-base sm:text-lg font-black text-foreground">
+                      {level.title}
+                    </h3>
+                    <p className="text-xs text-foreground-secondary">{level.description}</p>
+                  </div>
                 </div>
-                <h3 className="text-sm font-black leading-snug text-foreground transition-colors group-hover:text-primary">
-                  {level.title}
-                </h3>
-                <p className="line-clamp-2 text-xs leading-relaxed text-foreground-secondary">
-                  {level.description}
-                </p>
-                <span className="mt-auto inline-flex items-center gap-1 pt-1 text-xs font-bold text-primary">
-                  <span>استكشف المستوى</span>
-                  <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
-                </span>
-              </Link>
-            </li>
+                <div className="flex items-center gap-3">
+                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-400">
+                    {level.articles.length} دروس منشورة
+                  </span>
+                  <Link
+                    href={`/academy/levels/${level.slug}`}
+                    className="text-xs font-bold text-primary hover:underline"
+                  >
+                    صفحة المستوى
+                  </Link>
+                </div>
+              </summary>
+
+              <div className="border-t border-border/70 p-4 sm:p-5">
+                <ol className="grid gap-2.5 md:grid-cols-2">
+                  {level.articles.map(article => (
+                    <li key={article.slug}>
+                      <Link
+                        href={`/articles/${article.slug}`}
+                        className="group flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-card/80 px-3.5 py-3 transition-colors hover:border-primary/50 hover:bg-surface-hover"
+                      >
+                        <div className="flex items-start gap-2.5 min-w-0">
+                          <span className="mt-0.5 shrink-0 font-mono text-xs font-black text-primary">
+                            {String(article.articleNumber).padStart(2, '0')}
+                          </span>
+                          <span className="text-sm font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
+                            {article.title}
+                          </span>
+                        </div>
+                        <ArrowLeft
+                          className="h-4 w-4 shrink-0 text-foreground-muted transition-transform group-hover:-translate-x-1 group-hover:text-primary"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </details>
           ))}
-        </ol>
+        </div>
       </section>
 
       {/* Decision Helper CTA */}
