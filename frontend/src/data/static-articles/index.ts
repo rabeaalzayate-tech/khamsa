@@ -1,3 +1,4 @@
+import { frontendPracticeArticles } from './articles/frontend-practice';
 import { StaticArticle } from './types';
 import { article00 } from './articles/00-learn-programming-from-scratch';
 import { preProgrammingArticles } from './articles/pre-programming-series';
@@ -95,6 +96,7 @@ export * from './types';
 export const STATIC_ARTICLES: StaticArticle[] = [
   article00,
   ...preProgrammingArticles,
+  ...frontendPracticeArticles,
   ...project2050Articles,
   articleHTML01,
   articleCSS01,

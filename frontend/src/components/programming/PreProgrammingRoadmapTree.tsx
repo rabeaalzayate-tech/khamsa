@@ -28,6 +28,7 @@ export interface RoadmapTreeStage {
   borderAccent: string;
   badgeBg: string;
   lessons: RoadmapTreeLesson[];
+  project?: { title: string; task: string; href?: string };
 }
 
 export interface RoadmapFinishLink {
@@ -95,6 +96,7 @@ export function PreProgrammingRoadmapTree({
     } catch {
       // Ignore storage write errors
     }
+    window.dispatchEvent(new Event('khamsa-roadmap-progress'));
   };
 
   const toggleLesson = (slug: string) => {
@@ -362,6 +364,26 @@ export function PreProgrammingRoadmapTree({
                     {leftBranch.map(lesson => renderLessonNode(lesson, 'left'))}
                   </div>
                 </div>
+                {stage.project && (
+                  <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4">
+                    <p className="text-xs font-bold text-amber-400">مشروع المرحلة</p>
+                    <h4 className="mt-1 font-bold text-foreground">{stage.project.title}</h4>
+                    <p className="mt-1 text-sm text-foreground-secondary">{stage.project.task}</p>
+                    <button
+                      type="button"
+                      aria-pressed={Boolean(completed['project:' + stage.id])}
+                      onClick={() => toggleLesson('project:' + stage.id)}
+                      className="mt-2 ms-3 rounded-lg border border-border px-3 py-1.5 text-sm font-bold text-foreground"
+                    >
+                      {completed['project:' + stage.id] ? '✓ المشروع مكتمل' : 'تحديد المشروع كمكتمل'}
+                    </button>
+                    {stage.project.href && (
+                      <Link href={stage.project.href} className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">
+                        تفاصيل المشروع <ArrowLeft className="h-4 w-4" />
+                      </Link>
+                    )}
+                  </div>
+                )}
               </div>
             );
           })}

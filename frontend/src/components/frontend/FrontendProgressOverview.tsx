@@ -6,73 +6,38 @@ import { Compass } from 'lucide-react';
 interface FrontendProgressOverviewProps {
   totalLessons?: number;
   totalProjects?: number;
+  totalStages?: number;
 }
 
 export function FrontendProgressOverview({
   totalLessons = 110,
   totalProjects = 10,
+  totalStages = 13,
 }: FrontendProgressOverviewProps) {
   const [completedCount, setCompletedCount] = useState<number>(0);
   const [completedProjectsCount, setCompletedProjectsCount] = useState<number>(0);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const readProgress = () => {
+      try {
+        const raw = window.localStorage.getItem('khamsa_frontend_roadmap_tree_done_v1');
+        const saved: Record<string, boolean> = raw ? JSON.parse(raw) : {};
+        const entries = Object.entries(saved).filter(([, done]) => done);
+        setCompletedCount(entries.filter(([key]) => !key.startsWith('project:')).length);
+        setCompletedProjectsCount(entries.filter(([key]) => key.startsWith('project:')).length);
+      } catch {
+        // Storage may be unavailable.
+      }
+    };
     setMounted(true);
-    try {
-      // Read completed items from existing storage keys
-      let lessonsCompleted = 0;
-      let projectsCompleted = 0;
-
-      // JavaScript track progress
-      const jsRaw = window.localStorage.getItem('khamsa_js_docs_learner_progress');
-      if (jsRaw) {
-        const parsed = JSON.parse(jsRaw);
-        if (Array.isArray(parsed)) {
-          lessonsCompleted += parsed.length;
-        }
-      }
-
-      // HTML track progress
-      const htmlRaw = window.localStorage.getItem('khamsa_html_docs_learner_progress');
-      if (htmlRaw) {
-        const parsed = JSON.parse(htmlRaw);
-        if (Array.isArray(parsed)) {
-          lessonsCompleted += parsed.length;
-        }
-      }
-
-      // React track progress
-      const reactRaw = window.localStorage.getItem('khamsa_react_docs_learner_progress');
-      if (reactRaw) {
-        const parsed = JSON.parse(reactRaw);
-        if (Array.isArray(parsed)) {
-          lessonsCompleted += parsed.length;
-        }
-      }
-
-      // CSS track progress
-      const cssRaw = window.localStorage.getItem('khamsa_css_docs_learner_progress');
-      if (cssRaw) {
-        const parsed = JSON.parse(cssRaw);
-        if (Array.isArray(parsed)) {
-          lessonsCompleted += parsed.length;
-        }
-      }
-
-      // Projects completed (if stored)
-      const projRaw = window.localStorage.getItem('khamsa_js_projects_completed');
-      if (projRaw) {
-        const parsed = JSON.parse(projRaw);
-        if (Array.isArray(parsed)) {
-          projectsCompleted = parsed.length;
-        }
-      }
-
-      setCompletedCount(lessonsCompleted);
-      setCompletedProjectsCount(projectsCompleted);
-    } catch {
-      // Ignore localStorage read errors gracefully
-    }
+    readProgress();
+    window.addEventListener('khamsa-roadmap-progress', readProgress);
+    window.addEventListener('storage', readProgress);
+    return () => {
+      window.removeEventListener('khamsa-roadmap-progress', readProgress);
+      window.removeEventListener('storage', readProgress);
+    };
   }, []);
 
   const totalItems = totalLessons + totalProjects;
@@ -108,7 +73,7 @@ export function FrontendProgressOverview({
           </h2>
 
           <p className="text-xs sm:text-sm text-foreground-secondary leading-relaxed">
-            كل مقالة مرجعية تقرأها أو مشروع عملي تنجزه يتم حفظه تلقائيًا لتستكمل مسارك من حيث توقفت بدون أي تشتت.
+            علّم الدروس والمشاريع كمكتملة في الشجرة لحفظ تقدمك على هذا الجهاز.
           </p>
         </div>
 
@@ -152,7 +117,7 @@ export function FrontendProgressOverview({
 
             <div className="p-2 rounded-xl bg-surface/80 border border-border/50">
               <span className="text-[10px] text-foreground-muted block font-sans">المراحل المتاحة</span>
-              <span className="text-sm font-black text-primary">4</span>
+              <span className="text-sm font-black text-primary">{totalStages}</span>
             </div>
           </div>
         </div>

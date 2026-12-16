@@ -12,7 +12,7 @@ import { FrontendRoadmapDiagram } from './FrontendRoadmapDiagram';
 import { FrontendRoadmapTree } from './FrontendRoadmapTree';
 
 export function FrontendRoadmapContainer() {
-  const [viewMode, setViewMode] = useState<'diagram' | 'tree'>('diagram');
+  const [viewMode, setViewMode] = useState<'diagram' | 'tree'>('tree');
 
   return (
     <div className="space-y-8" id="roadmap" dir="rtl">

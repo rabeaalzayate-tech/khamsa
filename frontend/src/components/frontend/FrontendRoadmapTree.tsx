@@ -558,7 +558,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
           { label: 'الفصل 8: النماذج والتحقق الصارم بـ RHF و Zod', href: '/articles/react-docs-08-forms-validation-rhf-zod' },
           { label: 'الفصل 9: التوجيه بـ React Router وإدارة بيانات السيرفر', href: '/articles/react-docs-09-routing-and-tanstack-query' },
           { label: 'الفصل 10: معمارية الأداء الفائق وتحديثات React 19', href: '/articles/react-docs-10-performance-architecture-react-19' },
-          { label: 'دليل معماريات React 19 والـ Server Actions', href: '/articles/react-19-architecture-deep-dive-server-actions' },
+          { label: 'دليل Next.js وServer Actions', href: '/articles/nextjs-app-router-engineering-guide-production-performance' },
         ],
       },
     ],
@@ -733,7 +733,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
         ],
         links: [
           { label: 'معمارية الفرونت إند الحديثة وإدارة الحالة والمكونات', href: '/articles/modern-frontend-architecture-state-management-component-design' },
-          { label: 'دليل الكود النظيف ومبادئ SOLID وأنماط التصميم للواجهات', href: '/articles/clean-code-solid-design-patterns-practical-guide' },
+          { label: 'دليل الكود النظيف ومبادئ SOLID وأنماط التصميم للواجهات', href: '/articles/clean-software-engineering-solid-principles-design-patterns' },
         ],
       },
       {

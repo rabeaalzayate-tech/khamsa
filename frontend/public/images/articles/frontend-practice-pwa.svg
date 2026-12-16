@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+ <rect width="1200" height="630" fill="#101827"/>
+ <rect x="42" y="42" width="1116" height="546" rx="32" fill="#172338" stroke="#34d399" stroke-width="3"/>
+ <path d="M80 480 H1120 M80 500 H800" stroke="#34d399" opacity=".35" stroke-width="3"/>
+ <text x="88" y="145" fill="#fbbf24" font-family="sans-serif" font-size="32" font-weight="bold">KHAMSA PROGRAMMING</text>
+ <text x="88" y="315" fill="#ffffff" font-family="sans-serif" font-size="54" font-weight="bold">PROGRESSIVE WEB APPS</text>
+ <text x="88" y="400" fill="#34d399" font-family="monospace" font-size="28">FRONTEND LAB / 07</text>
+ </svg>

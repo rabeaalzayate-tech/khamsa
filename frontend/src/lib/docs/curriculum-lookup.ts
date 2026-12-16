@@ -1,3 +1,4 @@
+import { FRONTEND_PRACTICE_SERIES } from '@/data/frontend-practice-series';
 import {
   JS_DOCS_CURRICULUM,
   JS_DOCS_PHASES,
@@ -185,6 +186,24 @@ const CURATED_TRACKS: CuratedTrackDefinition[] = [
 ];
 
 export function getCurriculumContextBySlug(slug: string): CurriculumContext | null {
+  const practiceSlug = decodeURIComponent(slug).trim().toLowerCase();
+  const series = FRONTEND_PRACTICE_SERIES.find(item => item.lessons.some(lesson => lesson.slug === practiceSlug));
+  if (series) {
+    const index = series.lessons.findIndex(lesson => lesson.slug === practiceSlug);
+    const lessons = series.lessons.map((lesson, i) => ({
+      number: i + 1, slug: lesson.slug, title: lesson.title, shortTitle: lesson.title,
+    }));
+    return {
+      track: 'frontend', trackTitle: series.title, trackSubtitle: series.stage,
+      trackHubUrl: '/frontend/practice#' + series.id,
+      storageKey: 'khamsa_frontend_practice_' + series.id,
+      lessonNumber: index + 1, totalLessons: lessons.length, phaseTitle: series.stage,
+      previousLesson: index > 0 ? lessons[index - 1] : null,
+      nextLesson: index + 1 < lessons.length ? lessons[index + 1] : null,
+      phases: [{ number: 1, title: series.title, arTitle: series.title, lessons }],
+    };
+  }
+
   const cleanSlug = decodeURIComponent(slug).trim().toLowerCase();
 
   // 1. Check JavaScript Curriculum (75 lessons)

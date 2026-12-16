@@ -1,3 +1,4 @@
+import { FRONTEND_PRACTICE_SERIES } from '@/data/frontend-practice-series';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -75,7 +76,7 @@ export default function FrontendRoadmapPage() {
     { slug: 'js-proj-final', title: 'مشروع التخرج الشامل (Final Project)', numberLabel: 'P10', href: '/frontend/javascript/final-project' },
   ];
 
-  const frontendTreeStages: RoadmapTreeStage[] = [
+  const baseFrontendTreeStages: RoadmapTreeStage[] = [
     {
       id: 'fe-internet-networking',
       eyebrow: 'المرحلة 00',
@@ -261,6 +262,82 @@ export default function FrontendRoadmapPage() {
     },
   ];
 
+  const practiceLessons = (id: string): RoadmapTreeLesson[] =>
+    (FRONTEND_PRACTICE_SERIES.find(series => series.id === id)?.lessons ?? []).map((lesson, index) => ({
+      slug: lesson.slug, title: lesson.title, numberLabel: 'LAB' + (index + 1),
+    }));
+
+  const stagePlans: Array<{
+    id: string; title?: string; practice?: string[]; project: NonNullable<RoadmapTreeStage['project']>;
+  }> = [
+    { id: 'fe-internet-networking', practice: ['devtools'], project: {
+      title: 'تتبع طلب صفحة ويب', task: 'افحص DNS وHTTP ووقت تحميل الصفحة في Network، وسجّل سبب كل استجابة.',
+      href: '/frontend/practice#devtools',
+    } },
+    { id: 'fe-git-github', project: {
+      title: 'مستودع مشروع تعليمي', task: 'أنشئ فرعين وطلب دمج README وحل تعارضًا تجريبيًا.',
+      href: '/frontend/git',
+    } },
+    { id: 'fe-html', practice: ['accessibility'], project: {
+      title: 'نموذج تسجيل قابل للوصول', task: 'ابنِ نموذجًا بتسميات واضحة واختبره بالكيبورد وقارئ الشاشة.',
+      href: '/frontend/practice#accessibility',
+    } },
+    { id: 'fe-css', practice: ['responsive'], project: {
+      title: 'كتالوج متجاوب', task: 'اعرض بطاقات مرنة في حاويات مختلفة واختبر RTL وتكبير النص.',
+      href: '/frontend/practice#responsive',
+    } },
+    { id: 'fe-js-core', project: {
+      title: 'قائمة مهام تفاعلية', task: 'أضف المهام واحذفها واحفظها محليًا، ثم اختبر إعادة تحميل الصفحة.',
+      href: '/frontend/javascript/todo-list',
+    } },
+    { id: 'fe-js-projects', project: {
+      title: 'باحث GitHub', task: 'اعرض حالات التحميل والنجاح والفشل وألغِ الطلب القديم عند بدء بحث جديد.',
+      href: '/frontend/javascript/github-finder',
+    } },
+    { id: 'typescript', title: 'TypeScript من الصفر قبل React', practice: ['typescript'], project: {
+      title: 'كتالوج بأنواع آمنة', task: 'عرّف أنواع المنتج وافحص بيانات API ومكونات البطاقة.',
+      href: '/frontend/practice#typescript',
+    } },
+    { id: 'fe-pkg-managers', project: {
+      title: 'إعداد مشروع بأداة بناء', task: 'أنشئ مشروع Vite، واضبط سكربتات التطوير والبناء وثبّت ملف القفل.',
+      href: '/frontend/practice#delivery',
+    } },
+    { id: 'fe-react-ts', practice: ['forms'], project: {
+      title: 'نموذج طلب خدمة بـ React', task: 'استخدم مكونات بأنواع واضحة وحقق البيانات بـ Zod واعرض الأخطاء.',
+      href: '/frontend/practice#forms',
+    } },
+    { id: 'fe-tailwind', project: {
+      title: 'نظام تصميم صغير', task: 'عرّف ألوانًا ومسافات مشتركة وابنِ بطاقات ونماذج متجاوبة.',
+      href: '/frontend/tailwind',
+    } },
+    { id: 'fe-ui-libs', project: {
+      title: 'لوحة تحكم بمكتبة واجهات', task: 'اختر Bootstrap أو MUI وابنِ جدولًا ونافذة حوار مع دعم الكيبورد.',
+      href: '/frontend/bootstrap',
+    } },
+    { id: 'fe-nextjs-prod', practice: ['seo', 'testing', 'delivery'], project: {
+      title: 'كتالوج منشور باستخدام Next.js', task: 'أضف بيانات SEO واختبارات رحلة المستخدم وفحوص CI قبل النشر.',
+      href: '/frontend/practice#seo',
+    } },
+    { id: 'pwa', title: 'تطبيق ويب يعمل دون اتصال', practice: ['pwa'], project: {
+      title: 'تطبيق ملاحظات قابل للتثبيت', task: 'أضف manifest وصفحة بديلة دون اتصال واختبر تحديث الكاش.',
+      href: '/frontend/practice#pwa',
+    } },
+  ];
+  const frontendTreeStages: RoadmapTreeStage[] = stagePlans.map((plan, index) => {
+    const base = baseFrontendTreeStages.find(stage => stage.id === plan.id);
+    const extra = (plan.practice ?? []).flatMap(practiceLessons);
+    return {
+      id: plan.id, eyebrow: 'المرحلة ' + String(index).padStart(2, '0'),
+      title: plan.title ?? base?.title ?? '',
+      href: base?.href ?? '/frontend/practice#' + (plan.practice?.[0] ?? ''),
+      accent: base?.accent ?? 'text-amber-300',
+      borderAccent: base?.borderAccent ?? 'border-amber-400/70',
+      badgeBg: base?.badgeBg ?? 'bg-amber-500/15',
+      lessons: [...(base?.lessons ?? []), ...extra],
+      project: plan.project,
+    };
+  });
+
   const totalTreeNodes = frontendTreeStages.reduce((sum, st) => sum + st.lessons.length, 0);
 
   return (
@@ -308,7 +385,7 @@ export default function FrontendRoadmapPage() {
               <span>تحديث شامل 2027 • مسار هندسي معتمد</span>
             </span>
             <span className="px-3 py-1 rounded-full text-xs font-bold bg-surface border border-border text-foreground-muted">
-              8 محطات • 152 مقالة توثيق • 10 مشاريع عملية
+              {frontendTreeStages.length} مرحلة • {totalTreeNodes} درسًا ومشروعًا
             </span>
           </div>
 
@@ -325,25 +402,25 @@ export default function FrontendRoadmapPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
             <div className="rounded-2xl border border-border/80 bg-surface/70 p-3.5 space-y-1">
               <span className="text-[11px] font-bold text-foreground-muted block">المحطات الهندسية</span>
-              <span className="text-xl sm:text-2xl font-black font-mono text-primary">8 محطات</span>
+              <span className="text-xl sm:text-2xl font-black font-mono text-primary">{frontendTreeStages.length} مرحلة</span>
               <span className="text-[10px] text-foreground-muted block">من الصفر حتى Senior</span>
             </div>
 
             <div className="rounded-2xl border border-border/80 bg-surface/70 p-3.5 space-y-1">
               <span className="text-[11px] font-bold text-foreground-muted block">مقالات التوثيق الشامل</span>
-              <span className="text-xl sm:text-2xl font-black font-mono text-emerald-400">152 مقالة</span>
+              <span className="text-xl sm:text-2xl font-black font-mono text-emerald-400">{totalTreeNodes} عنصرًا</span>
               <span className="text-[10px] text-foreground-muted block">شرح تفصيلي بالبلدي</span>
             </div>
 
             <div className="rounded-2xl border border-border/80 bg-surface/70 p-3.5 space-y-1">
               <span className="text-[11px] font-bold text-foreground-muted block">توثيق جافاسكريبت</span>
-              <span className="text-xl sm:text-2xl font-black font-mono text-yellow-400">75 درساً</span>
+              <span className="text-xl sm:text-2xl font-black font-mono text-yellow-400">75 درسًا</span>
               <span className="text-[10px] text-foreground-muted block">محرك V8 والتفاعل</span>
             </div>
 
             <div className="rounded-2xl border border-border/80 bg-surface/70 p-3.5 space-y-1">
               <span className="text-[11px] font-bold text-foreground-muted block">المشاريع العملية</span>
-              <span className="text-xl sm:text-2xl font-black font-mono text-cyan-400">10 مشاريع</span>
+              <span className="text-xl sm:text-2xl font-black font-mono text-cyan-400">{frontendTreeStages.length} مشروعًا</span>
               <span className="text-[10px] text-foreground-muted block">+ مشروع تخرج شامل</span>
             </div>
           </div>
@@ -353,7 +430,7 @@ export default function FrontendRoadmapPage() {
             <a href="#roadmap">
               <Button className="gap-2 font-bold">
                 <Compass className="h-4 w-4" />
-                <span>استكشف المحطات الثماني</span>
+                <span>استكشف مراحل المسار</span>
                 <ArrowLeft className="h-4 w-4" />
               </Button>
             </a>
@@ -367,16 +444,22 @@ export default function FrontendRoadmapPage() {
         </div>
       </section>
 
+      <section className="rounded-2xl border border-primary/30 bg-card p-5">
+        <h2 className="text-xl font-black text-foreground">السلاسل التطبيقية ومشاريعها</h2>
+        <p className="mt-2 text-sm text-foreground-secondary">دروس مكملة للتوثيق، مرتبة حسب المرحلة التي تحتاجها فيها.</p>
+        <Link href="/frontend/practice" className="mt-3 inline-flex font-bold text-primary hover:underline">تصفح السلاسل التسع ←</Link>
+      </section>
+
       {/* Global Learning Progress Overview */}
-      <FrontendProgressOverview totalLessons={152} totalProjects={10} />
+      <FrontendProgressOverview totalLessons={totalTreeNodes} totalProjects={frontendTreeStages.length} totalStages={frontendTreeStages.length} />
 
       {/* Interactive roadmap.sh-style Visual Tree for Frontend */}
       <PreProgrammingRoadmapTree
         stages={frontendTreeStages}
         storageKey="khamsa_frontend_roadmap_tree_done_v1"
         heading={`شجرة خارطة طريق الفرونت إند التفاعلية (${totalTreeNodes} درسًا ومشروعًا)`}
-        subtitle="اتبع العمود الرئيسي من HTML5 وCSS3 إلى JavaScript وReact 19 وNext.js. اضغط على أي درس أو مشروع للفتح مباشرة، وعلى الدائرة لتسجيل إنجازك على جهازك."
-        startLabel="نقطة البداية: الإنترنت والشبكات (Networking) → HTML5"
+        subtitle="اتبع العمود الرئيسي من أساسيات الويب وGit إلى JavaScript وTypeScript وReact وNext.js. اضغط على أي درس أو مشروع للفتح مباشرة، وعلى الدائرة لتسجيل إنجازك على جهازك."
+        startLabel="نقطة البداية: الإنترنت وأدوات المتصفح"
         finishTitle="خط النهاية: مهندس Frontend جاهز لسوق العمل!"
         finishLinks={[
           { label: 'ابدأ مشروع التخرج ←', href: '/frontend/javascript/final-project', colorClass: 'text-amber-300' },
