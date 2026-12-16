@@ -1,0 +1,13 @@
+{
+  "id": "web-network",
+  "title": "تتبع طلب صفحة ويب",
+  "fields": [
+    [
+      "path",
+      "مسار الطلب المحلي",
+      "text",
+      "/api/example"
+    ]
+  ],
+  "special": "network"
+}

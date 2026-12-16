@@ -1,0 +1,19 @@
+{
+  "id": "bootstrap-dashboard",
+  "title": "لوحة تحكم باستخدام Bootstrap",
+  "fields": [
+    [
+      "sales",
+      "المبيعات",
+      "number",
+      "1200"
+    ],
+    [
+      "orders",
+      "عدد الطلبات",
+      "number",
+      "12"
+    ]
+  ],
+  "special": "dashboard"
+}

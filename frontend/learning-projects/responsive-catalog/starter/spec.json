@@ -1,0 +1,13 @@
+{
+  "id": "responsive-catalog",
+  "title": "كتالوج بطاقات متجاوب",
+  "fields": [
+    [
+      "max",
+      "أقصى سعر",
+      "number",
+      "150"
+    ]
+  ],
+  "special": "cards"
+}

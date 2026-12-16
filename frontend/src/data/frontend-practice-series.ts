@@ -1,3 +1,4 @@
+import { FRONTEND_EXTRA_SERIES } from './frontend-practice-extra';
 export interface PracticeLesson {
   slug: string;
   title: string;
@@ -19,6 +20,7 @@ export interface PracticeSeries {
 }
 
 export const FRONTEND_PRACTICE_SERIES: PracticeSeries[] = [
+  ...FRONTEND_EXTRA_SERIES,
   {
     id: "typescript", title: "TypeScript من الصفر لواجهات React", stage: "بعد JavaScript وقبل React",
     prerequisites: "الدوال والكائنات والمصفوفات وPromises في JavaScript",

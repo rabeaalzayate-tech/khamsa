@@ -1,0 +1,13 @@
+{
+  "id": "next-catalog",
+  "title": "كتالوج Next.js قابل للفهرسة",
+  "fields": [
+    [
+      "slug",
+      "معرف المنتج",
+      "text",
+      "desk"
+    ]
+  ],
+  "special": ""
+}

@@ -1,0 +1,19 @@
+{
+  "id": "accessible-form",
+  "title": "نموذج تسجيل قابل للوصول",
+  "fields": [
+    [
+      "name",
+      "الاسم",
+      "text",
+      "أحمد"
+    ],
+    [
+      "email",
+      "البريد الإلكتروني",
+      "email",
+      "user@example.com"
+    ]
+  ],
+  "special": ""
+}

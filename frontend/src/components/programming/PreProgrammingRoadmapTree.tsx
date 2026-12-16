@@ -28,7 +28,7 @@ export interface RoadmapTreeStage {
   borderAccent: string;
   badgeBg: string;
   lessons: RoadmapTreeLesson[];
-  project?: { title: string; task: string; href?: string };
+  project?: { title: string; task: string; href?: string; downloadHref?: string };
 }
 
 export interface RoadmapFinishLink {
@@ -377,6 +377,12 @@ export function PreProgrammingRoadmapTree({
                     >
                       {completed['project:' + stage.id] ? '✓ المشروع مكتمل' : 'تحديد المشروع كمكتمل'}
                     </button>
+                    {stage.project.downloadHref && (
+                      <a href={stage.project.downloadHref} download
+                        className="mt-2 ms-3 inline-flex items-center rounded-lg bg-primary px-3 py-1.5 text-sm font-bold text-primary-foreground">
+                        تحميل كود البداية والحل
+                      </a>
+                    )}
                     {stage.project.href && (
                       <Link href={stage.project.href} className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">
                         تفاصيل المشروع <ArrowLeft className="h-4 w-4" />

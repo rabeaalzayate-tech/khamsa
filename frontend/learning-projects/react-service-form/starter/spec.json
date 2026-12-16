@@ -1,0 +1,19 @@
+{
+  "id": "react-service-form",
+  "title": "نموذج طلب خدمة بـ React",
+  "fields": [
+    [
+      "name",
+      "اسم العميل",
+      "text",
+      "أحمد"
+    ],
+    [
+      "quantity",
+      "عدد الخدمات",
+      "number",
+      "2"
+    ]
+  ],
+  "special": ""
+}

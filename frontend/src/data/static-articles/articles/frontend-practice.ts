@@ -1,3 +1,4 @@
+import { FRONTEND_EXTRA_GUIDES } from '../../frontend-extra-guides';
 import { FRONTEND_PRACTICE_NOTES } from '../../frontend-practice-notes';
 import { FRONTEND_PRACTICE_SERIES } from '../../frontend-practice-series';
 import { DEFAULT_AUTHOR, type StaticArticle } from '../types';
@@ -25,13 +26,30 @@ const languages: Record<string, string> = {
 
 export const frontendPracticeArticles: StaticArticle[] = FRONTEND_PRACTICE_SERIES.flatMap(series =>
   series.lessons.map((lesson, index): StaticArticle => {
+    const guide = FRONTEND_EXTRA_GUIDES.find(item => item.slug === lesson.slug);
+    const next = series.lessons[index + 1];
+    if (guide) {
+      const content = [guide.content, '[المرجع الرسمي](' + guide.reference + ')',
+        next ? '[الدرس التالي](/articles/' + next.slug + ')' : '[كل السلاسل](/frontend/practice)',
+        '[خارطة الفرونت إند](/frontend/roadmap)'].join('\n\n');
+      return {
+        id: 'static-' + lesson.slug, slug: lesson.slug, title: lesson.title,
+        excerpt: lesson.intro, description: lesson.intro, category: 'تطوير الواجهات',
+        tags: ['Frontend', series.title], keywords: ['Frontend', series.title],
+        author: DEFAULT_AUTHOR, publishedAt: '2026-12-16T09:00:00.000Z',
+        updatedAt: '2026-12-16T09:00:00.000Z', readTimeMinutes: Math.ceil(guide.wordCount / 180),
+        coverImage: '/images/articles/' + guide.cover, coverAlt: series.title,
+        faq: [], relatedSlugs: series.lessons.filter(item => item.slug !== lesson.slug).map(item => item.slug),
+        content, seo: { title: lesson.title + ' | خمسة برمجة بالبلدي', description: lesson.intro.slice(0, 155),
+          keywords: ['Frontend', series.title], canonicalUrl: 'https://www.khamsaprogramming.com/articles/' + lesson.slug },
+      };
+    }
     const ref = references[series.id];
     const language = languages[series.id + '-0' + (index + 1)] || languages[series.id] || '';
     const related = series.lessons.filter(item => item.slug !== lesson.slug).map(item => item.slug);
     const headings = ['الفكرة خطوة بخطوة', 'مثال تطبيقي', 'شرح المثال', 'جرّب بنفسك', 'مشروع السلسلة', 'المراجع والدرس التالي'];
     const notes = FRONTEND_PRACTICE_NOTES[lesson.slug];
     const code = fence + language + '\n' + lesson.code.join('\n') + '\n' + fence;
-    const next = series.lessons[index + 1];
     const content = [
       lesson.intro,
       '## ' + headings[0],

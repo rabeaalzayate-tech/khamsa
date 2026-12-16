@@ -1,0 +1,19 @@
+{
+  "id": "git-workflow",
+  "title": "مستودع Git وفروع المراجعة",
+  "fields": [
+    [
+      "branch",
+      "اسم الفرع",
+      "text",
+      "feature/catalog"
+    ],
+    [
+      "message",
+      "رسالة التغيير",
+      "text",
+      "Add catalog heading"
+    ]
+  ],
+  "special": ""
+}

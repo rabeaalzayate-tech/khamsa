@@ -1,0 +1,19 @@
+{
+  "id": "typed-catalog",
+  "title": "كتالوج منتجات بأنواع TypeScript",
+  "fields": [
+    [
+      "name",
+      "اسم المنتج",
+      "text",
+      "دفتر"
+    ],
+    [
+      "price",
+      "السعر",
+      "number",
+      "120"
+    ]
+  ],
+  "special": ""
+}

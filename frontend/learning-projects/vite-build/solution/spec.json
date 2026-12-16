@@ -1,0 +1,19 @@
+{
+  "id": "vite-build",
+  "title": "إعداد مشروع Vite وبنائه",
+  "fields": [
+    [
+      "mode",
+      "وضع التشغيل",
+      "text",
+      "production"
+    ],
+    [
+      "base",
+      "المسار الأساسي",
+      "text",
+      "/catalog/"
+    ]
+  ],
+  "special": ""
+}

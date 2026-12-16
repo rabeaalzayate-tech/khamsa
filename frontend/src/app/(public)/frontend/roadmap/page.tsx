@@ -1,3 +1,4 @@
+import { FRONTEND_PROJECTS } from '@/data/frontend-projects';
 import { FRONTEND_PRACTICE_SERIES } from '@/data/frontend-practice-series';
 import React from 'react';
 import Link from 'next/link';
@@ -302,7 +303,7 @@ export default function FrontendRoadmapPage() {
       title: 'إعداد مشروع بأداة بناء', task: 'أنشئ مشروع Vite، واضبط سكربتات التطوير والبناء وثبّت ملف القفل.',
       href: '/frontend/practice#delivery',
     } },
-    { id: 'fe-react-ts', practice: ['forms'], project: {
+    { id: 'fe-react-ts', practice: ['forms', 'storybook', 'component'], project: {
       title: 'نموذج طلب خدمة بـ React', task: 'استخدم مكونات بأنواع واضحة وحقق البيانات بـ Zod واعرض الأخطاء.',
       href: '/frontend/practice#forms',
     } },
@@ -314,7 +315,7 @@ export default function FrontendRoadmapPage() {
       title: 'لوحة تحكم بمكتبة واجهات', task: 'اختر Bootstrap أو MUI وابنِ جدولًا ونافذة حوار مع دعم الكيبورد.',
       href: '/frontend/bootstrap',
     } },
-    { id: 'fe-nextjs-prod', practice: ['seo', 'testing', 'delivery'], project: {
+    { id: 'fe-nextjs-prod', practice: ['seo', 'testing', 'visual', 'i18n', 'delivery'], project: {
       title: 'كتالوج منشور باستخدام Next.js', task: 'أضف بيانات SEO واختبارات رحلة المستخدم وفحوص CI قبل النشر.',
       href: '/frontend/practice#seo',
     } },
@@ -323,6 +324,13 @@ export default function FrontendRoadmapPage() {
       href: '/frontend/practice#pwa',
     } },
   ];
+  const projectIds: Record<string, string> = {
+    'fe-internet-networking': 'web-network', 'fe-git-github': 'git-workflow',
+    'fe-html': 'accessible-form', 'fe-css': 'responsive-catalog', 'fe-js-core': 'todo-storage',
+    'fe-js-projects': 'github-finder', typescript: 'typed-catalog', 'fe-pkg-managers': 'vite-build',
+    'fe-react-ts': 'react-service-form', 'fe-tailwind': 'design-tokens', 'fe-ui-libs': 'bootstrap-dashboard',
+    'fe-nextjs-prod': 'next-catalog', pwa: 'offline-notes',
+  };
   const frontendTreeStages: RoadmapTreeStage[] = stagePlans.map((plan, index) => {
     const base = baseFrontendTreeStages.find(stage => stage.id === plan.id);
     const extra = (plan.practice ?? []).flatMap(practiceLessons);
@@ -334,7 +342,8 @@ export default function FrontendRoadmapPage() {
       borderAccent: base?.borderAccent ?? 'border-amber-400/70',
       badgeBg: base?.badgeBg ?? 'bg-amber-500/15',
       lessons: [...(base?.lessons ?? []), ...extra],
-      project: plan.project,
+      project: { ...plan.project, downloadHref: FRONTEND_PROJECTS.some(p => p.id === projectIds[plan.id])
+        ? '/downloads/frontend-' + projectIds[plan.id] + '.zip' : undefined },
     };
   });
 
@@ -447,7 +456,10 @@ export default function FrontendRoadmapPage() {
       <section className="rounded-2xl border border-primary/30 bg-card p-5">
         <h2 className="text-xl font-black text-foreground">السلاسل التطبيقية ومشاريعها</h2>
         <p className="mt-2 text-sm text-foreground-secondary">دروس مكملة للتوثيق، مرتبة حسب المرحلة التي تحتاجها فيها.</p>
-        <Link href="/frontend/practice" className="mt-3 inline-flex font-bold text-primary hover:underline">تصفح السلاسل التسع ←</Link>
+        <div className="mt-3 flex flex-wrap gap-4">
+          <Link href="/frontend/practice" className="font-bold text-primary hover:underline">تصفح السلاسل التطبيقية ←</Link>
+          <Link href="/frontend/projects" className="font-bold text-primary hover:underline">تحميل المشاريع العملية ←</Link>
+        </div>
       </section>
 
       {/* Global Learning Progress Overview */}

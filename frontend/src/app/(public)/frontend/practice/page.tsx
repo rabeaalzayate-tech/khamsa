@@ -6,7 +6,7 @@ import { getSiteUrl } from '@/lib/seo/site-url';
 
 export const metadata: Metadata = {
   title: 'السلاسل التطبيقية لتعلم الفرونت إند',
-  description: 'تسع سلاسل عملية في TypeScript وإمكانية الوصول والتصميم المتجاوب والاختبارات والنشر مع مشاريع وتمارين.',
+  description: 'ثلاث عشرة سلسلة عملية في TypeScript وإمكانية الوصول والتصميم المتجاوب والاختبارات والنشر مع مشاريع وتمارين.',
   alternates: { canonical: getSiteUrl() + '/frontend/practice' },
 };
 

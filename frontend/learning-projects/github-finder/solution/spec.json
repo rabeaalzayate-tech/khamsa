@@ -1,0 +1,13 @@
+{
+  "id": "github-finder",
+  "title": "باحث حسابات GitHub",
+  "fields": [
+    [
+      "user",
+      "اسم حساب GitHub",
+      "text",
+      "octocat"
+    ]
+  ],
+  "special": "github"
+}

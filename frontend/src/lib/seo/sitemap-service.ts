@@ -35,6 +35,7 @@ export function getStaticSitemapEntries(siteUrl: string): SitemapEntry[] {
     { path: '/', changeFrequency: 'daily', priority: 1.0 },
     { path: '/academy', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/frontend', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/frontend/projects', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/frontend/practice', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/frontend/roadmap', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/programming/roadmap/pre-programming', changeFrequency: 'weekly', priority: 0.9 },

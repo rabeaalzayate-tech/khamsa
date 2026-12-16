@@ -1,0 +1,13 @@
+{
+  "id": "offline-notes",
+  "title": "تطبيق ملاحظات يعمل دون اتصال",
+  "fields": [
+    [
+      "note",
+      "نص الملاحظة",
+      "text",
+      "مراجعة CSS"
+    ]
+  ],
+  "special": "offline"
+}

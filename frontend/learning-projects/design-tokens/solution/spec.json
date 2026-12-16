@@ -1,0 +1,19 @@
+{
+  "id": "design-tokens",
+  "title": "نظام تصميم صغير للواجهات",
+  "fields": [
+    [
+      "theme",
+      "الثيم light أو dark",
+      "text",
+      "dark"
+    ],
+    [
+      "spacing",
+      "المسافة بالبكسل",
+      "number",
+      "16"
+    ]
+  ],
+  "special": "theme"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "todo-storage",
+  "title": "قائمة مهام محفوظة محليًا",
+  "fields": [
+    [
+      "tasks",
+      "المهام الحالية بصيغة JSON",
+      "textarea",
+      "[]"
+    ],
+    [
+      "action",
+      "الإجراء add أو remove",
+      "text",
+      "add"
+    ],
+    [
+      "value",
+      "نص المهمة أو رقمها",
+      "text",
+      "مراجعة الدرس"
+    ]
+  ],
+  "special": "storage"
+}
