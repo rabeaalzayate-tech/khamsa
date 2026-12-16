@@ -1,8 +1,10 @@
 import React from 'react';
 import FinalProjectApp from '@/components/projects/javascript/final-project/FinalProjectApp';
 import Link from 'next/link';
+import { getSiteUrl } from '@/lib/seo/site-url';
 
 export const metadata = {
+  alternates: { canonical: `${getSiteUrl()}/frontend/javascript/final-project` },
   title: 'مشروع تخرج JavaScript: إدارة مهام',
   description: 'مشروع تخرج مسار توثيق JavaScript الكامل: تطبيق إدارة مشاريع ومهام متكامل بمعمارية النمط التركيبي، معالجة الحالة، والمزامنة غير المتزامنة.',
 };

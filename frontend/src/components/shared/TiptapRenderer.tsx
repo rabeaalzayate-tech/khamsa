@@ -403,13 +403,13 @@ function renderTiptapNode(node: TiptapNode, key: React.Key): React.ReactNode {
       switch (level) {
         case 1:
           return (
-            <h1
+            <h2
               id={headingId}
               key={key}
               className="text-2xl sm:text-4xl font-black text-foreground mt-10 mb-4 tracking-tight leading-tight break-words [overflow-wrap:anywhere] scroll-mt-24"
             >
               {headingContent}
-            </h1>
+            </h2>
           );
         case 2:
           return (
@@ -1046,13 +1046,13 @@ function renderMarkdownBlock(block: MarkdownBlock, index: number): React.ReactNo
       switch (level) {
         case 1:
           return (
-            <h1
+            <h2
               key={index}
               id={id}
               className="text-2xl sm:text-4xl font-black text-foreground mt-10 mb-4 tracking-tight leading-tight scroll-mt-24"
             >
-              {renderInlineMarkdown(text, `h1-${index}`)}
-            </h1>
+              {renderInlineMarkdown(text, `h2-${index}`)}
+            </h2>
           );
         case 2:
           return (
