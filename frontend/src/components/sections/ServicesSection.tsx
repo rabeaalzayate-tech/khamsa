@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { BookOpen, Video, Code2, Cpu, Compass, FolderGit2, ArrowLeft, Sparkles } from 'lucide-react';
+import { BookOpen, Video, Code2, Cpu, Compass, FolderGit2, ArrowLeft } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 
 export function ServicesSection() {
@@ -59,7 +59,6 @@ export function ServicesSection() {
     <section className="space-y-10">
       <div className="text-center space-y-3 max-w-2xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20">
-          <Sparkles className="h-3.5 w-3.5" />
           <span>مسارات التعلم والتطوير</span>
         </div>
         <h2 className="text-2xl sm:text-4xl font-black text-foreground tracking-tight">

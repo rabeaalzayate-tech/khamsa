@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { BookOpen, Clock, ArrowLeft, Layers, CheckCircle2, ArrowRight, Code2, Sparkles, Zap, Flame } from 'lucide-react';
+import { BookOpen, Clock, ArrowLeft, Layers, CheckCircle2, ArrowRight, Code2, Zap, Flame } from 'lucide-react';
 import { ArticleBreadcrumb } from '@/components/articles/ArticleBreadcrumb';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -127,7 +127,6 @@ export default function TailwindDocsHubPage() {
 
           <div className="p-4 rounded-2xl bg-surface/70 border border-border/80 space-y-1">
             <div className="flex items-center gap-2 text-purple-400 font-bold text-xs">
-              <Sparkles className="h-4 w-4" />
               <span>Interactive States &amp; Dark Mode</span>
             </div>
             <p className="text-xs text-foreground-muted">

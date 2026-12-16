@@ -10,7 +10,6 @@ import {
   Layers3,
   Lightbulb,
   Route,
-  Sparkles,
   Target,
 } from 'lucide-react';
 import { ArticleBreadcrumb } from '@/components/articles/ArticleBreadcrumb';
@@ -355,7 +354,6 @@ export default function PreProgrammingRoadmapPage() {
         aria-labelledby="capstone-title"
       >
         <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-bold text-cyan-300">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           <span>تطبيق عملي يجمع الدروس الأربعة</span>
         </div>
         <h2 id="capstone-title" className="text-2xl font-black text-foreground">

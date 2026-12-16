@@ -8,7 +8,6 @@ import {
   Timer,
   Trophy,
   RotateCcw,
-  Sparkles,
   Code2,
   ArrowRight,
   ShieldCheck,

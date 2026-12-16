@@ -14,7 +14,6 @@ import {
   Image as ImageIcon,
   CheckCircle2,
   AlertTriangle,
-  Sparkles,
   Calendar,
   Clock,
   Share2,
@@ -805,7 +804,6 @@ export default function ProfileDashboardPage() {
                 {/* Password Strength Checklist */}
                 <div className="p-4 rounded-2xl border border-border/80 bg-surface space-y-2 text-xs">
                   <p className="font-bold text-foreground flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-primary" />
                     <span>شروط كلمة المرور الآمنة:</span>
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">

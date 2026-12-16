@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Home, BookOpen, Video, Info, Mail, Sparkles, Layers, Link2, Code2, GraduationCap, ChevronDown, Compass, Store, ShieldCheck } from 'lucide-react';
+import { Menu, X, Home, BookOpen, Video, Info, Mail, Layers, Link2, Code2, GraduationCap, ChevronDown, Compass, Store, ShieldCheck } from 'lucide-react';
 import { Logo } from '../shared/Logo';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { Button } from '../ui/Button';
@@ -417,7 +417,6 @@ export function Header() {
               {/* Quick Categories Section */}
               <div className="p-4 pt-2 border-t border-border/60 space-y-2.5">
                 <div className="px-1 text-[11px] font-black text-foreground-muted uppercase tracking-wider flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-primary" />
                   <span>تصفح حسب التقنية</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">

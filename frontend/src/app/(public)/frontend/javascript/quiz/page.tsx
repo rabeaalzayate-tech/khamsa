@@ -8,7 +8,6 @@ import {
   Code2,
   Cpu,
   Layers,
-  Sparkles,
   ExternalLink,
   ShieldAlert,
   Award,
@@ -44,7 +43,6 @@ export default function QuizProjectPage() {
       <section className="rounded-3xl border border-amber-500/30 bg-gradient-to-br from-card via-card to-amber-950/20 p-6 sm:p-10 shadow-card space-y-6">
         <div className="space-y-4 max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/25 text-xs font-bold">
-            <Sparkles className="w-4 h-4" />
             <span>المشروع العملي 04 — تطبيق مفاهيم الكائنات والمؤقتات والمصفوفات</span>
           </div>
 

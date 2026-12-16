@@ -8,7 +8,7 @@ import {
   Check,
   Quote,
   Info,
-  Sparkles,
+  Lightbulb,
   AlertTriangle,
   AlertOctagon,
   CheckCircle2,
@@ -235,7 +235,7 @@ function CalloutBoxRenderer({
       badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
     },
     TIP: {
-      icon: Sparkles,
+      icon: Lightbulb,
       title: 'نصيحة عملية للمحترفين',
       containerClass: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400',
       badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',

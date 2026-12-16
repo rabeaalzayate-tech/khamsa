@@ -7,7 +7,6 @@ import {
   Code2,
   Compass,
   Layers,
-  Sparkles,
   Terminal,
   GitBranch,
   Package,
@@ -392,7 +391,6 @@ export default function FrontendRoadmapPage() {
       <section className="rounded-3xl border border-border/80 bg-card p-6 sm:p-10 shadow-card space-y-6">
         <div className="space-y-1 text-center sm:text-right">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/25">
-            <Sparkles className="h-3.5 w-3.5" />
             <span>اختر خطوتك التالية في التعلم</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-black text-foreground">

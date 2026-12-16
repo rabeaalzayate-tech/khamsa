@@ -1,5 +1,5 @@
 import React from 'react';
-import { Brain, MessageSquare, Terminal, ShieldCheck, Sparkles, Layers } from 'lucide-react';
+import { Brain, MessageSquare, Terminal, ShieldCheck, Layers } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 
 export function WhyKhamsaSection() {
@@ -49,7 +49,6 @@ export function WhyKhamsaSection() {
       {/* Header & Story Lead */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20">
-          <Sparkles className="h-3.5 w-3.5" />
           <span>منهجية ومنطق المنصة</span>
         </div>
         <h2 className="text-2xl sm:text-4xl font-black text-foreground tracking-tight">

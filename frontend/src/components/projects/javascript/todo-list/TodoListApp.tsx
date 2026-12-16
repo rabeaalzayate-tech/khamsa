@@ -8,7 +8,6 @@ import {
   Trash2,
   Edit3,
   Filter,
-  Sparkles,
   Code2,
   CheckCircle2,
   Clock,

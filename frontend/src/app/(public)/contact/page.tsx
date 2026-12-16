@@ -11,7 +11,6 @@ import {
   Clock,
   ShieldCheck,
   Globe,
-  Sparkles,
   HelpCircle,
   ExternalLink,
   ChevronDown,
@@ -102,7 +101,6 @@ export default function ContactPage() {
       {/* Page Header */}
       <div className="space-y-4 max-w-2xl text-start">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold">
-          <Sparkles className="h-3.5 w-3.5" />
           <span>قنوات الاتصال المباشرة • دعم وتعاون تقني</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-foreground tracking-tight">
@@ -231,7 +229,6 @@ export default function ContactPage() {
               {/* Quick Links Directory */}
               <div className="flex items-start gap-3">
                 <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/20 shrink-0">
-                  <Sparkles className="h-4 w-4" />
                 </div>
                 <div>
                   <span className="block text-foreground-muted text-xs font-semibold">دليل المنصات والروابط:</span>

@@ -16,7 +16,6 @@ import {
   ShieldCheck,
   Briefcase,
   BookOpen,
-  Sparkles,
   Zap,
   Check,
   Compass,
@@ -1129,7 +1128,6 @@ export function FrontendRoadmapTree() {
                   {/* Learning Outcomes */}
                   <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-3">
                     <h4 className="text-xs font-bold text-foreground flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-primary" />
                       <span>مخرجات التعلم والكفاءة الهندسية لهذه المحطة:</span>
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -1339,7 +1337,6 @@ export function FrontendRoadmapTree() {
           <div className="pt-4 flex flex-wrap items-center gap-3">
             <Link href="/articles/build-first-programming-project-portfolio">
               <Button className="gap-2 font-bold">
-                <Sparkles className="h-4 w-4" />
                 <span>دليل بناء مشروع التخرج للـ Portfolio</span>
                 <ArrowLeft className="h-4 w-4" />
               </Button>

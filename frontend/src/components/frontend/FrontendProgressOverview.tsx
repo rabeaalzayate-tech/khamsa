@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Compass, Sparkles } from 'lucide-react';
+import { Compass } from 'lucide-react';
 
 interface FrontendProgressOverviewProps {
   totalLessons?: number;
@@ -96,7 +96,6 @@ export function FrontendProgressOverview({
         <div className="space-y-2 max-w-xl">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-black bg-primary/10 text-primary border border-primary/25">
-              <Sparkles className="w-3.5 h-3.5 text-primary" />
               <span>متابعة تقدمك الدراسي المباشر</span>
             </span>
             <span className="text-xs font-mono text-foreground-muted hidden sm:inline">

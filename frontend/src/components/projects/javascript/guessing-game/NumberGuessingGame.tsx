@@ -5,7 +5,6 @@ import {
   Target,
   Trophy,
   RotateCcw,
-  Sparkles,
   HelpCircle,
   TrendingUp,
   TrendingDown,

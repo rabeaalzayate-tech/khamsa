@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import {
   Workflow,
   Layers,
-  Sparkles,
   BookOpen,
   Compass,
   CheckCircle2,
@@ -22,7 +21,6 @@ export function FrontendRoadmapContainer() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-primary/15 text-primary border border-primary/30">
-              <Sparkles className="h-3.5 w-3.5" />
               <span>طريقة العرض المخصصة (Interactive Roadmap Views)</span>
             </div>
             <h2 className="text-2xl font-black text-foreground">

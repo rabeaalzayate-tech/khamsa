@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
-  Sparkles,
   CheckCircle2,
   ExternalLink,
   ChevronDown,

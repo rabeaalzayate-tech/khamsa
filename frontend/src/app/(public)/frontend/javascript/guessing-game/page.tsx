@@ -8,7 +8,6 @@ import {
   Code2,
   Cpu,
   Layers,
-  Sparkles,
   ExternalLink,
   ShieldAlert,
   Dices,
@@ -43,7 +42,6 @@ export default function GuessingGameProjectPage() {
       <section className="rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-card via-card to-cyan-950/20 p-6 sm:p-10 shadow-card space-y-6">
         <div className="space-y-4 max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 text-xs font-bold">
-            <Sparkles className="w-4 h-4" />
             <span>المشروع العملي 02 — تطبيق المرحلة 06 (Strings, Numbers, and Math)</span>
           </div>
 

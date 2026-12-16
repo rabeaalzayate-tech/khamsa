@@ -8,7 +8,6 @@ import {
   Clock,
   FolderCode,
   Search,
-  Sparkles,
   Lock,
   ArrowLeft,
   RotateCcw,
@@ -486,7 +485,6 @@ export function StructuredDocsHubClient({
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-400">
-                  <Sparkles className="h-3.5 w-3.5" />
                   Project {String(project.number).padStart(2, '0')}
                 </span>
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded-full border border-border bg-background text-foreground-muted">
@@ -523,7 +521,6 @@ export function StructuredDocsHubClient({
                     href={project.demoUrl}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 text-xs font-bold transition-colors"
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
                     <span>تجربة المشروع التفاعلي</span>
                     <ArrowLeft className="h-3.5 w-3.5" />
                   </Link>

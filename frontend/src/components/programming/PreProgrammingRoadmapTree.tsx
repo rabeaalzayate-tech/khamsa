@@ -9,7 +9,6 @@ import {
   Circle,
   GitBranch,
   RotateCcw,
-  Sparkles,
   Trophy,
 } from 'lucide-react';
 
@@ -225,7 +224,6 @@ export function PreProgrammingRoadmapTree({
         {/* Start Badge */}
         <div className="relative z-10 mb-8 flex justify-start pr-0 lg:justify-center">
           <div className="inline-flex items-center gap-2 rounded-2xl border-2 border-amber-400 bg-amber-500/15 px-5 py-2.5 text-sm font-black text-amber-300 shadow-lg">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
             <span>{startLabel}</span>
           </div>
         </div>

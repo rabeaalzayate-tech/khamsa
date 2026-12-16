@@ -12,7 +12,6 @@ import {
   ArrowUpRight,
   LayoutDashboard,
   ExternalLink,
-  Sparkles,
   Settings,
   ShieldCheck,
 } from 'lucide-react';
@@ -171,7 +170,6 @@ export default function DashboardPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-primary" />
             <h2 className="text-sm font-bold text-foreground">المؤشرات والإحصائيات العامة</h2>
           </div>
           <span className="text-[11px] text-foreground-muted font-mono font-medium">محدّث لحظياً</span>

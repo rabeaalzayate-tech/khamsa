@@ -10,7 +10,6 @@ import {
   ArrowRightLeft,
   Info,
   Check,
-  Sparkles,
 } from 'lucide-react';
 import { CalculatorEngine, type AngleMode } from '@/lib/calculator/CalculatorEngine';
 import {
@@ -490,7 +489,6 @@ export function ScientificCalculator() {
       {/* تذييل المشروع والمفاهيم المطبقة */}
       <div className="border-t border-border bg-background/50 p-4 text-xs text-foreground-muted flex flex-wrap items-center justify-between gap-3 font-mono">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-amber-400" />
           <span>مبني بخوارزمية Shunting-Yard و Number.EPSILON و Intl.NumberFormat</span>
         </div>
         <div className="flex items-center gap-1.5">
