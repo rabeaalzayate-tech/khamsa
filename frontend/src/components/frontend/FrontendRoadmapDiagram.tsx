@@ -1014,7 +1014,7 @@ export function FrontendRoadmapDiagram() {
   return (
     <div className="space-y-10" dir="rtl">
       {/* 2030 Cyber Command & Matrix Controller */}
-      <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-slate-950/90 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-slate-950/90 backdrop-blur-2xl p-4 sm:p-8 shadow-2xl space-y-6">
         {/* Futuristic Background Matrix Grid */}
         <div
           className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:18px_18px] opacity-25 pointer-events-none"
@@ -1107,7 +1107,7 @@ export function FrontendRoadmapDiagram() {
         {/* Neural Controller Toolbar */}
         <div className="relative z-10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
           {/* Quick Stage Orbit Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none font-mono text-xs">
+          <div className="flex min-w-0 max-w-full items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none font-mono text-xs">
             <button
               onClick={() => setActiveStageId('all')}
               className={`px-3 py-1.5 rounded-xl border transition-all shrink-0 font-bold ${
@@ -1138,15 +1138,15 @@ export function FrontendRoadmapDiagram() {
           </div>
 
           {/* Search Scanner + Controls */}
-          <div className="flex items-center gap-3">
-            <div className="relative flex-1 sm:w-72">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+            <div className="relative min-w-0 flex-1 sm:w-72">
               <Crosshair className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-primary" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="ابحث في شجرة 2030 (DOM, Hooks, SSR...)"
-                className="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-800 bg-slate-900/90 text-xs font-mono text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                className="w-full min-w-0 pr-10 pl-8 py-2 rounded-xl border border-slate-800 bg-slate-900/90 text-xs font-mono text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
               />
               {searchQuery && (
                 <button
@@ -1205,11 +1205,11 @@ export function FrontendRoadmapDiagram() {
               id={stage.id}
             >
               {/* Stage Milestone Hub (Neural Node Station) */}
-              <div className="flex items-center justify-between gap-4 relative z-10">
-                <div className="flex items-center gap-4">
+              <div className="relative z-10 flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex min-w-0 items-start gap-2 sm:gap-4">
                   {/* Glowing Holographic Milestone Pin */}
                   <div
-                    className={`h-14 w-14 rounded-2xl border-2 flex flex-col items-center justify-center font-mono font-black text-lg backdrop-blur-xl transition-all duration-300 ${styles.spineNode}`}
+                    className={`h-10 w-10 shrink-0 sm:h-14 sm:w-14 rounded-2xl border-2 flex flex-col items-center justify-center font-mono font-black text-lg backdrop-blur-xl transition-all duration-300 ${styles.spineNode}`}
                   >
                     <span className="text-[10px] opacity-75 font-normal tracking-tighter">STAGE</span>
                     <span>{stage.order}</span>
@@ -1231,7 +1231,7 @@ export function FrontendRoadmapDiagram() {
                       )}
                     </div>
 
-                    <h4 className="text-xl sm:text-2xl font-black text-slate-100 flex items-center gap-2">
+                    <h4 className="text-lg sm:text-2xl font-black text-slate-100">
                       <span>{stage.titleAr}</span>
                       <span className="text-xs sm:text-sm font-normal text-slate-400 font-mono hidden sm:inline">
                         // {stage.title}
@@ -1247,7 +1247,7 @@ export function FrontendRoadmapDiagram() {
                 {/* Stage Collapse Toggle */}
                 <button
                   onClick={() => toggleStage(stage.id)}
-                  className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slate-900/80 hover:bg-slate-800 text-xs font-mono font-bold text-slate-300 transition-all shrink-0"
+                  className="flex self-end sm:self-auto items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slate-900/80 hover:bg-slate-800 text-xs font-mono font-bold text-slate-300 transition-all shrink-0"
                 >
                   <span>{isExpanded ? 'COLLAPSE' : 'EXPAND'}</span>
                   {isExpanded ? (
@@ -1265,7 +1265,7 @@ export function FrontendRoadmapDiagram() {
                     return (
                       <div
                         key={branch.id}
-                        className={`rounded-3xl border ${styles.border} bg-slate-950/80 backdrop-blur-xl p-6 shadow-2xl transition-all duration-300 relative group flex flex-col justify-between space-y-6 hover:shadow-[0_0_30px_rgba(0,0,0,0.8)]`}
+                        className={`rounded-3xl border ${styles.border} bg-slate-950/80 backdrop-blur-xl p-4 sm:p-6 shadow-2xl transition-all duration-300 relative group flex flex-col justify-between space-y-6 hover:shadow-[0_0_30px_rgba(0,0,0,0.8)]`}
                       >
                         {/* Ambient Card Top Glow */}
                         <div
@@ -1335,9 +1335,9 @@ export function FrontendRoadmapDiagram() {
                                   onClick={() => setSelectedNode(node)}
                                   onMouseEnter={() => setHoveredNodeId(node.id)}
                                   onMouseLeave={() => setHoveredNodeId(null)}
-                                  className={`group/node relative text-right transition-all duration-200 rounded-2xl px-3.5 py-2.5 border text-xs font-mono shadow-sm flex items-center gap-2.5 backdrop-blur-md ${badgeClasses} ${
+                                  className={`group/node relative max-w-full min-w-0 text-right transition-all duration-200 rounded-2xl px-3.5 py-2.5 border text-xs font-mono shadow-sm flex items-center gap-2.5 backdrop-blur-md ${badgeClasses} ${
                                     isSelected
-                                      ? 'ring-2 ring-primary ring-offset-2 ring-offset-slate-950 scale-105 z-20 shadow-[0_0_20px_rgba(59,130,246,0.4)]'
+                                      ? 'ring-2 ring-primary ring-offset-2 ring-offset-slate-950 sm:scale-105 z-20 shadow-[0_0_20px_rgba(59,130,246,0.4)]'
                                       : 'hover:-translate-y-0.5'
                                   }`}
                                 >
@@ -1358,7 +1358,7 @@ export function FrontendRoadmapDiagram() {
                         </div>
 
                         {/* Branch Footer Inspection Trigger */}
-                        <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono">
+                        <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between text-xs font-mono">
                           <span className="text-[11px] text-slate-500">
                             CIRCUIT STATUS: OPTIMAL
                           </span>
@@ -1392,7 +1392,7 @@ export function FrontendRoadmapDiagram() {
       {/* 2030 Futuristic Cyber HUD Inspection Panel Modal */}
       {selectedNode && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl bg-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] flex flex-col relative overflow-hidden">
+          <div className="w-full max-w-2xl bg-slate-950 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-2xl space-y-4 sm:space-y-6 max-h-[90dvh] flex flex-col relative overflow-hidden">
             {/* Top Glowing Laser Beam */}
             <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-cyan-400 via-primary to-yellow-400 animate-pulse" />
 
@@ -1425,7 +1425,7 @@ export function FrontendRoadmapDiagram() {
             </div>
 
             {/* HUD Body */}
-            <div className="flex-1 overflow-y-auto space-y-5 pr-1 pl-1">
+            <div className="min-h-0 flex-1 overflow-y-auto space-y-5 pr-1 pl-1">
               {/* Technical Breakdown */}
               <div className="space-y-2">
                 <span className="text-xs font-mono font-bold text-primary flex items-center gap-1.5">
@@ -1527,7 +1527,7 @@ export function FrontendRoadmapDiagram() {
             </div>
 
             {/* HUD Footer */}
-            <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 font-mono">
+            <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 font-mono">
               <span className="text-[11px] text-slate-500">
                 KHAMSA_OS // FRONTEND ROADMAP 2030
               </span>

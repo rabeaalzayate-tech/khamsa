@@ -123,7 +123,7 @@ export function StoreHeader() {
 
         {/* 2. Primary Desktop Navigation */}
         <nav
-          className="hidden lg:flex items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1"
+          className="hidden xl:flex items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1"
           aria-label="التنقل الرئيسي في المتجر"
         >
           <Link
@@ -239,7 +239,7 @@ export function StoreHeader() {
         {/* 3. Right/End Action Cluster: Search + Customer Portal + Cart + Mobile Toggle */}
         <div className="flex items-center gap-2 shrink-0">
           {/* Compact Search */}
-          <form onSubmit={handleSearch} className="hidden xl:flex items-center relative">
+          <form onSubmit={handleSearch} className="hidden 2xl:flex items-center relative">
             <input
               type="search"
               value={searchTerm}
@@ -407,7 +407,7 @@ export function StoreHeader() {
             onClick={() => setMobileOpen(prev => !prev)}
             aria-label={mobileOpen ? 'إغلاق قائمة المتجر' : 'فتح قائمة المتجر'}
             aria-expanded={mobileOpen}
-            className="lg:hidden h-9 w-9 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-white/85 hover:text-white"
+            className="xl:hidden h-9 w-9 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-white/85 hover:text-white"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -416,7 +416,7 @@ export function StoreHeader() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#0F1116] px-4 py-5 space-y-5 max-h-[82vh] overflow-y-auto">
+        <div className="xl:hidden border-t border-white/10 bg-[#0F1116] px-4 py-5 space-y-5 max-h-[calc(100dvh-5rem)] overflow-y-auto">
           {/* Mobile Search */}
           <form onSubmit={handleSearch} className="relative">
             <input

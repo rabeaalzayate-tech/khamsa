@@ -26,11 +26,11 @@ export function Footer() {
     `© ${currentYear} ${settings?.siteName || 'خمسة برمجة بالبلدي'} (Khamsa Programming). جميع الحقوق محفوظة.`;
 
   return (
-    <footer className="border-t border-border bg-surface py-16 mt-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+    <footer className="border-t border-border bg-surface py-10 mt-12 sm:py-14 sm:mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-10">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-3 space-y-4">
             <Logo />
             <p className="text-xs text-foreground-muted leading-relaxed font-normal">
               {footerDesc}
@@ -119,7 +119,7 @@ export function Footer() {
           </div>
 
           {/* Contact Direct Box */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-3 space-y-4">
             <h2 className="text-xs font-bold text-foreground tracking-tight flex items-center gap-1.5">
               <Mail className="h-4 w-4 text-primary" />
               <span>قنوات الدعم</span>
@@ -129,7 +129,7 @@ export function Footer() {
             </p>
             <a
               href={`mailto:${settings?.contact?.email || 'info@khamsaprogramming.com'}`}
-              className="inline-block text-xs font-mono font-bold text-primary hover:underline"
+              className="inline-block max-w-full break-all text-xs font-mono font-bold text-primary hover:underline"
             >
               {settings?.contact?.email || 'info@khamsaprogramming.com'}
             </a>

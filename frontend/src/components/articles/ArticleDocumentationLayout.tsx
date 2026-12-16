@@ -37,7 +37,7 @@ export function ArticleDocumentationLayout({
   return (
     <div className="relative w-full" dir="rtl">
       {/* Main Grid: Responsive 3-area layout */}
-      <div className="flex flex-col lg:flex-row gap-8 items-start w-full">
+      <div className="flex w-full min-w-0 flex-col items-start gap-6 pb-20 lg:flex-row lg:gap-8 xl:pb-0">
         {/* Right Area (Desktop): Curriculum Navigation Sidebar (Visible on 1280px+) */}
         {hasCurriculum && (
           <div className="hidden xl:block w-72 shrink-0 sticky top-24 self-start">
@@ -62,7 +62,7 @@ export function ArticleDocumentationLayout({
       </div>
 
       {/* Floating Bottom Quick Action Bar for Mobile & Tablets (< 1024px) */}
-      <div className="lg:hidden fixed bottom-4 left-4 right-4 z-40 flex items-center justify-center gap-2 pointer-events-none">
+      <div className={`pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-center gap-2 ${hasCurriculum ? 'xl:hidden' : 'lg:hidden'}`}>
         <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-card/90 backdrop-blur-md border border-border/80 shadow-2xl pointer-events-auto">
           {hasCurriculum && (
             <button
@@ -79,7 +79,7 @@ export function ArticleDocumentationLayout({
             <button
               type="button"
               onClick={() => setIsTocDrawerOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-surface hover:bg-surface-hover border border-border text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-surface hover:bg-surface-hover border border-border text-foreground transition-colors lg:hidden"
             >
               <ListOrdered className="h-4 w-4 text-primary" />
               <span>فهرس المقال</span>
@@ -99,8 +99,8 @@ export function ArticleDocumentationLayout({
 
       {/* Mobile Modal Drawer: Table of Contents */}
       {isTocDrawerOpen && hasToc && (
-        <div className="lg:hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-card border border-border rounded-3xl p-5 shadow-2xl space-y-4 max-h-[80vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center lg:hidden">
+          <div className="flex max-h-[85dvh] w-full max-w-md flex-col space-y-4 rounded-3xl border border-border bg-card p-4 shadow-2xl sm:p-5">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2 text-sm font-bold text-foreground">
                 <ListOrdered className="h-4 w-4 text-primary" />
@@ -113,7 +113,7 @@ export function ArticleDocumentationLayout({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto">
+            <div className="min-h-0 flex-1 overflow-y-auto">
               <TableOfContents
                 items={tableOfContents}
                 isMobileDrawer
@@ -126,8 +126,8 @@ export function ArticleDocumentationLayout({
 
       {/* Mobile Modal Drawer: Curriculum Lessons */}
       {isSidebarDrawerOpen && hasCurriculum && (
-        <div className="xl:hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-card border border-border rounded-3xl p-5 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center xl:hidden">
+          <div className="flex max-h-[85dvh] w-full max-w-md flex-col space-y-4 rounded-3xl border border-border bg-card p-4 shadow-2xl sm:p-5">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-2 text-sm font-bold text-foreground">
                 <FolderTree className="h-4 w-4 text-primary" />
@@ -140,7 +140,7 @@ export function ArticleDocumentationLayout({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto">
+            <div className="min-h-0 flex-1 overflow-y-auto">
               <DocsSidebar
                 curriculum={curriculum}
                 currentSlug={currentSlug}

@@ -30,6 +30,24 @@
     word-break: break-word;
   }
 
+  /* Let nested layouts shrink inside narrow columns, including RTL layouts. */
+  :where(main, main div, main section, main article, main nav, main aside, main form) {
+    min-width: 0;
+  }
+
+  :where(main img, main video, main canvas, main iframe) {
+    max-width: 100%;
+  }
+
+  :where(main pre) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  :where(main h1, main h2, main h3, main h4, main p, main a, main button) {
+    overflow-wrap: anywhere;
+  }
+
   /* Text Selection with Gold Accent */
   ::selection {
     background-color: rgba(255, 193, 7, 0.25);

@@ -154,7 +154,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-2xl transition-all duration-normal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div className="mx-auto flex h-16 min-w-0 max-w-7xl items-center justify-between gap-2 px-3 sm:h-20 sm:px-6 lg:px-8">
           <Logo className="shrink-0" />
 
           {/* Desktop Navigation */}
@@ -305,7 +305,7 @@ export function Header() {
 
       {/* Mobile Slide-Over Sidebar Drawer mounted on body via Portal */}
       {mounted && mobileMenuOpen && createPortal(
-        <div className="fixed inset-0 z-[9999] md:hidden" dir="rtl">
+        <div className="fixed inset-0 z-[9999] xl:hidden" dir="rtl">
           {/* Backdrop Overlay */}
           <div
             className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"

@@ -17,8 +17,8 @@ export function FrontendRoadmapContainer() {
   return (
     <div className="space-y-8" id="roadmap" dir="rtl">
       {/* View Switcher Header Bar */}
-      <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-card space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="min-w-0 space-y-5 rounded-3xl border border-border/80 bg-card p-4 shadow-card sm:p-6">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-primary/15 text-primary border border-primary/30">
               <span>طريقة العرض المخصصة (Interactive Roadmap Views)</span>
@@ -32,16 +32,16 @@ export function FrontendRoadmapContainer() {
           </div>
 
           {/* Toggle Pills */}
-          <div className="flex items-center p-1.5 rounded-2xl bg-surface border border-border shadow-inner gap-1.5 self-start md:self-auto shrink-0">
+          <div className="grid w-full min-w-0 gap-1.5 rounded-2xl border border-border bg-surface p-1.5 shadow-inner sm:grid-cols-2 xl:w-auto">
             <button
               onClick={() => setViewMode('diagram')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 ${
+              className={`flex min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 text-start text-xs font-bold transition-all duration-200 sm:text-sm ${
                 viewMode === 'diagram'
                   ? 'bg-primary text-black font-black shadow-md'
                   : 'text-foreground-secondary hover:text-foreground hover:bg-surface-hover'
               }`}
             >
-              <Workflow className="h-4 w-4" />
+              <Workflow className="h-4 w-4 shrink-0" />
               <span>شجرة المسار العصبية 2030 (Neural Tree)</span>
               <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-black/20 text-[10px] font-mono">
                 2030
@@ -50,13 +50,13 @@ export function FrontendRoadmapContainer() {
 
             <button
               onClick={() => setViewMode('tree')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 ${
+              className={`flex min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 text-start text-xs font-bold transition-all duration-200 sm:text-sm ${
                 viewMode === 'tree'
                   ? 'bg-primary text-black font-black shadow-md'
                   : 'text-foreground-secondary hover:text-foreground hover:bg-surface-hover'
               }`}
             >
-              <Layers className="h-4 w-4" />
+              <Layers className="h-4 w-4 shrink-0" />
               <span>الدليل الهيكلي والمشاريع (Curriculum & Projects)</span>
             </button>
           </div>

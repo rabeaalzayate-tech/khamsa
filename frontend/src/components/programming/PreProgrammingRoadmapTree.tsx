@@ -135,7 +135,7 @@ export function PreProgrammingRoadmapTree({
 
   return (
     <section
-      className="space-y-6 rounded-3xl border border-amber-500/25 bg-gradient-to-b from-card via-background to-card p-5 sm:p-8 shadow-card"
+      className="space-y-6 rounded-3xl border border-amber-500/25 bg-gradient-to-b from-card via-background to-card p-3 sm:p-6 lg:p-8 shadow-card"
       aria-labelledby="interactive-roadmap-tree"
     >
       {/* Header & Progress Bar */}
@@ -212,17 +212,17 @@ export function PreProgrammingRoadmapTree({
       <div className="relative py-2">
         {/* Central Vertical Spine (Desktop) */}
         <div
-          className="pointer-events-none absolute bottom-10 top-6 left-1/2 hidden w-1 -translate-x-1/2 rounded-full bg-gradient-to-b from-amber-400/70 via-primary/45 to-emerald-400/70 lg:block"
+          className="pointer-events-none absolute bottom-10 top-6 left-1/2 hidden w-1 -translate-x-1/2 rounded-full bg-gradient-to-b from-amber-400/70 via-primary/45 to-emerald-400/70 xl:block"
           aria-hidden="true"
         />
         {/* Right Vertical Spine (Mobile RTL) */}
         <div
-          className="pointer-events-none absolute bottom-10 right-4 top-6 w-0.5 bg-gradient-to-b from-amber-400/60 via-primary/40 to-emerald-400/60 lg:hidden"
+          className="pointer-events-none absolute bottom-10 right-4 top-6 w-0.5 bg-gradient-to-b from-amber-400/60 via-primary/40 to-emerald-400/60 xl:hidden"
           aria-hidden="true"
         />
 
         {/* Start Badge */}
-        <div className="relative z-10 mb-8 flex justify-start pr-0 lg:justify-center">
+        <div className="relative z-10 mb-8 flex justify-start pr-0 xl:justify-center">
           <div className="inline-flex items-center gap-2 rounded-2xl border-2 border-amber-400 bg-amber-500/15 px-5 py-2.5 text-sm font-black text-amber-300 shadow-lg">
             <span>{startLabel}</span>
           </div>
@@ -251,7 +251,7 @@ export function PreProgrammingRoadmapTree({
                 >
                   {/* Desktop Connector Tick toward center spine */}
                   <span
-                    className={`pointer-events-none absolute top-1/2 hidden h-0.5 w-5 -translate-y-1/2 border-t-2 border-dashed border-amber-500/45 lg:block ${
+                    className={`pointer-events-none absolute top-1/2 hidden h-0.5 w-5 -translate-y-1/2 border-t-2 border-dashed border-amber-500/45 xl:block ${
                       side === 'right' ? '-left-5' : '-right-5'
                     }`}
                     aria-hidden="true"
@@ -302,22 +302,22 @@ export function PreProgrammingRoadmapTree({
             };
 
             return (
-              <div key={stage.id} className="relative pr-9 lg:pr-0">
+              <div key={stage.id} className="relative pr-6 sm:pr-9 xl:pr-0">
                 {/* Mobile Node Dot on Spine */}
                 <span
-                  className="absolute right-2.5 top-5 h-3.5 w-3.5 rounded-full border-2 border-amber-400 bg-background lg:hidden"
+                  className="absolute right-2.5 top-5 h-3.5 w-3.5 rounded-full border-2 border-amber-400 bg-background xl:hidden"
                   aria-hidden="true"
                 />
 
                 {/* Desktop 3-Column Tree Row: Right Branch | Center Spine Node | Left Branch */}
-                <div className="grid items-center gap-4 lg:grid-cols-[1fr_250px_1fr] lg:gap-8">
+                <div className="grid items-center gap-4 xl:grid-cols-[1fr_250px_1fr] xl:gap-8">
                   {/* Right Branch (in RTL, first column sits on the RIGHT) */}
-                  <div className="order-2 space-y-2.5 lg:order-1">
+                  <div className="order-2 space-y-2.5 xl:order-1">
                     {rightBranch.map(lesson => renderLessonNode(lesson, 'right'))}
                   </div>
 
                   {/* Center Spine Main Node */}
-                  <div className="relative z-10 order-1 flex flex-col items-stretch lg:order-2">
+                  <div className="relative z-10 order-1 flex flex-col items-stretch xl:order-2">
                     <Link
                       href={stage.href}
                       className={`group relative rounded-2xl border-2 p-4 text-center shadow-lg transition-transform hover:-translate-y-0.5 ${
@@ -328,7 +328,7 @@ export function PreProgrammingRoadmapTree({
                     >
                       {/* Stage Connector Dot Top */}
                       <span
-                        className="absolute -top-2.5 left-1/2 hidden h-3 w-3 -translate-x-1/2 rounded-full border-2 border-amber-400 bg-background lg:block"
+                        className="absolute -top-2.5 left-1/2 hidden h-3 w-3 -translate-x-1/2 rounded-full border-2 border-amber-400 bg-background xl:block"
                         aria-hidden="true"
                       />
                       <div className="mb-1.5 flex items-center justify-center gap-2">
@@ -358,7 +358,7 @@ export function PreProgrammingRoadmapTree({
                   </div>
 
                   {/* Left Branch (in RTL, third column sits on the LEFT) */}
-                  <div className="order-3 space-y-2.5 lg:order-3">
+                  <div className="order-3 space-y-2.5 xl:order-3">
                     {leftBranch.map(lesson => renderLessonNode(lesson, 'left'))}
                   </div>
                 </div>
@@ -368,7 +368,7 @@ export function PreProgrammingRoadmapTree({
         </div>
 
         {/* Finish Node */}
-        <div className="relative z-10 mt-10 flex justify-start pr-0 lg:justify-center">
+        <div className="relative z-10 mt-10 flex justify-start pr-0 xl:justify-center">
           <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-emerald-400/70 bg-emerald-500/10 px-6 py-4 text-center shadow-lg">
             <div className="inline-flex items-center gap-2 text-sm sm:text-base font-black text-emerald-300">
               <Trophy className="h-5 w-5" aria-hidden="true" />
