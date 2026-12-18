@@ -1,5 +1,6 @@
 import { frontendPracticeArticles } from './articles/frontend-practice';
 import { growthGuides } from './articles/growth-guides';
+import { aiAgentsArticles } from './articles/ai-agents-series';
 import { applyArticleUpdates } from './articles/growth-updates';
 import { StaticArticle } from './types';
 import { article00 } from './articles/00-learn-programming-from-scratch';
@@ -96,6 +97,7 @@ import { articleGitHubDoc05, articleGitHubDoc06 } from './articles/github-doc-05
 export * from './types';
 
 const baseArticles: StaticArticle[] = [
+  ...aiAgentsArticles,
   ...growthGuides,
   article00,
   ...preProgrammingArticles,
