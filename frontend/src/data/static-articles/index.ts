@@ -1,4 +1,6 @@
 import { frontendPracticeArticles } from './articles/frontend-practice';
+import { growthGuides } from './articles/growth-guides';
+import { applyArticleUpdates } from './articles/growth-updates';
 import { StaticArticle } from './types';
 import { article00 } from './articles/00-learn-programming-from-scratch';
 import { preProgrammingArticles } from './articles/pre-programming-series';
@@ -93,7 +95,8 @@ import { articleGitHubDoc05, articleGitHubDoc06 } from './articles/github-doc-05
 
 export * from './types';
 
-export const STATIC_ARTICLES: StaticArticle[] = [
+const baseArticles: StaticArticle[] = [
+  ...growthGuides,
   article00,
   ...preProgrammingArticles,
   ...frontendPracticeArticles,
@@ -209,6 +212,8 @@ export const STATIC_ARTICLES: StaticArticle[] = [
   articleGitHubDoc05,
   articleGitHubDoc06,
 ];
+
+export const STATIC_ARTICLES: StaticArticle[] = baseArticles.map(applyArticleUpdates);
 
 export function getAllStaticArticles(): StaticArticle[] {
   return [...STATIC_ARTICLES].sort(
