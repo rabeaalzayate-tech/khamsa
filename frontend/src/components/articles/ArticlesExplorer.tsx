@@ -14,13 +14,14 @@ import { AdSlot } from '@/components/ads/AdSlot';
 interface ArticlesExplorerProps {
   initialArticles: Article[];
   categories: string[];
+  initialSearch?: string;
 }
 
-export function ArticlesExplorer({ initialArticles, categories }: ArticlesExplorerProps) {
+export function ArticlesExplorer({ initialArticles, categories, initialSearch = '' }: ArticlesExplorerProps) {
   const [page, setPage] = useState(1);
   const [category, setCategory] = useState('الكل');
-  const [searchInput, setSearchInput] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchInput, setSearchInput] = useState(initialSearch);
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
   const pageSize = 9;
 
   const handleSearchSubmit = (e: React.FormEvent) => {

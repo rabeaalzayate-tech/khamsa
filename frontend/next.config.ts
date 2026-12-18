@@ -41,6 +41,36 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/home',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/blog',
+        destination: '/articles',
+        permanent: true,
+      },
+      {
+        source: '/courses',
+        destination: '/academy',
+        permanent: true,
+      },
+      {
+        source: '/shop',
+        destination: '/FiveStore',
+        permanent: true,
+      },
+      {
+        source: '/products',
+        destination: '/FiveStore/products',
+        permanent: true,
+      },
+      {
+        source: '/ar',
+        destination: '/',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [
           {
