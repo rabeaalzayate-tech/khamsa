@@ -450,7 +450,7 @@ export default async function ArticleDetailsPage({ params }: ArticlePageProps) {
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-foreground tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-foreground tracking-normal leading-[1.5]">
               {currentTitle}
             </h1>
 
