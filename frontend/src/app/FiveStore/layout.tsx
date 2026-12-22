@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import { getSiteUrl } from '@/lib/seo/site-url';
+import { CartProvider } from '@/features/store/cart/CartContext';
 
 const siteUrl = getSiteUrl();
 
@@ -22,5 +23,5 @@ export default function FiveStoreNeutralLayout({
   children: React.ReactNode;
 }) {
   // Strictly presentation-neutral layout so (storefront) and (admin) stay 100% isolated.
-  return <>{children}</>;
+  return <CartProvider>{children}</CartProvider>;
 }
