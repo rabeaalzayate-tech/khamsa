@@ -43,9 +43,25 @@ interface ArticlePageProps {
 }
 
 export async function generateStaticParams() {
-  const slugs = getStaticArticleSlugs();
-  return slugs.map(slug => ({ slug }));
+  const slugs = new Set(getStaticArticleSlugs());
+
+  // Public CMS articles are rendered into HTML at build time for search engines.
+  // New or updated CMS content appears after the next Pages build.
+  try {
+    const res = await articlesApi.getArticles({ limit: 1000, sort: 'latest' });
+    for (const article of res?.data?.items || []) {
+      if (article.status === ContentStatus.PUBLISHED && article.slug?.trim()) {
+        slugs.add(article.slug.trim());
+      }
+    }
+  } catch {
+    // Keep the curated static article set available when the API is temporarily down.
+  }
+
+  return [...slugs].map(slug => ({ slug }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;

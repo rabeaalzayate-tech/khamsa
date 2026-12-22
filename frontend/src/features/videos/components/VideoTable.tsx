@@ -190,7 +190,7 @@ export function VideoTable({ videos }: VideoTableProps) {
                           <Eye className="h-3.5 w-3.5" />
                         </Button>
 
-                        <Link href={`/dashboard/videos/${videoId}/edit`}>
+                        <Link href={`/dashboard/videos/edit?id=${encodeURIComponent(videoId)}`}>
                           <Button
                             variant="ghost"
                             size="sm"
@@ -321,7 +321,7 @@ export function VideoTable({ videos }: VideoTableProps) {
                   >
                     <Eye className="h-3.5 w-3.5" />
                   </Button>
-                  <Link href={`/dashboard/videos/${videoId}/edit`}>
+                  <Link href={`/dashboard/videos/edit?id=${encodeURIComponent(videoId)}`}>
                     <Button variant="ghost" size="sm" className="h-7 px-2 text-xs">
                       <Edit className="h-3.5 w-3.5" />
                     </Button>

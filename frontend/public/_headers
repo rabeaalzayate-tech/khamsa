@@ -1,0 +1,66 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+/favicon.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/icon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/logo.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/og-image.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/images/articles/*.webp
+  Cache-Control: public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400
+
+/articles/*.webp
+  Cache-Control: public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400
+
+/login
+  X-Robots-Tag: noindex, nofollow
+
+/admin*
+  X-Robots-Tag: noindex, nofollow
+
+/dashboard/*
+  X-Robots-Tag: noindex, nofollow
+
+/FiveStore/account*
+  X-Robots-Tag: noindex, nofollow
+
+/FiveStore/admin*
+  X-Robots-Tag: noindex, nofollow
+
+/FiveStore/cart*
+  X-Robots-Tag: noindex, nofollow
+
+/FiveStore/checkout*
+  X-Robots-Tag: noindex, nofollow
+
+/FiveStore/login
+  X-Robots-Tag: noindex, nofollow
+
+/FiveStore/register
+  X-Robots-Tag: noindex, nofollow
+
+/FiveStore/my-downloads*
+  X-Robots-Tag: noindex, nofollow
+
+/FiveStore/my-licenses*
+  X-Robots-Tag: noindex, nofollow
+
+/FiveStore/order/*
+  X-Robots-Tag: noindex, nofollow
+
+/FiveStore/orders/*
+  X-Robots-Tag: noindex, nofollow

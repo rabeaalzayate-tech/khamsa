@@ -8,16 +8,28 @@ import { storeServerApi } from '@/lib/api/store.api';
 import { getSiteUrl } from '@/lib/seo/site-url';
 import { StoreCatalogExplorer } from '@/features/store/components/StoreCatalogExplorer';
 
-export const dynamic = 'force-dynamic';
+export const dynamicParams = false;
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export async function generateStaticParams() {
+  try {
+    const categories = await storeServerApi.getCategories();
+    return (categories || [])
+      .filter(category => category.isActive && category.slug?.trim())
+      .map(category => ({ slug: category.slug.trim() }));
+  } catch {
+    return [];
+  }
+}
+
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
-  const category = await storeServerApi.getCategoryBySlug(decodedSlug);
+  const categories = await storeServerApi.getCategories();
+  const category = categories?.find(item => item.slug === decodedSlug);
   const siteUrl = getSiteUrl();
 
   if (!category || !category.isActive) {
@@ -50,7 +62,8 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 export default async function StoreCategoryPage({ params }: CategoryPageProps) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
-  const category = await storeServerApi.getCategoryBySlug(decodedSlug);
+  const categories = await storeServerApi.getCategories();
+  const category = categories?.find(item => item.slug === decodedSlug);
 
   if (!category || !category.isActive) {
     notFound();

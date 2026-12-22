@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 import { getSiteUrl } from '@/lib/seo/site-url';
 
+export const dynamic = 'force-static';
+
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = getSiteUrl();
 
@@ -36,6 +38,19 @@ export default function robots(): MetadataRoute.Robots {
           '/cart',
           '/checkout',
           '/order/*',
+          '/FiveStore/account',
+          '/FiveStore/account/*',
+          '/FiveStore/admin',
+          '/FiveStore/admin/*',
+          '/FiveStore/cart',
+          '/FiveStore/checkout',
+          '/FiveStore/login',
+          '/FiveStore/register',
+          '/FiveStore/my-downloads',
+          '/FiveStore/my-licenses',
+          '/FiveStore/order/*',
+          '/FiveStore/orders/*',
+          '/FiveStore/*/track',
           '/my-downloads',
           '/api/*',
         ],

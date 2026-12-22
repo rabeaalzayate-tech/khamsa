@@ -9,24 +9,9 @@ import { isDocsArticleSlug } from '@/lib/docs-filter';
 import type { Metadata } from 'next';
 import { getSiteUrl } from '@/lib/seo/site-url';
 
-type ArticlesPageProps = {
-  searchParams: Promise<{ search?: string | string[] }>;
+export const metadata: Metadata = {
+  alternates: { canonical: `${getSiteUrl()}/articles` },
 };
-
-export async function generateMetadata({ searchParams }: ArticlesPageProps): Promise<Metadata> {
-  const { search } = await searchParams;
-  const query = (Array.isArray(search) ? search[0] : search)?.trim();
-  if (!query) return {};
-
-  const url = new URL('/articles', getSiteUrl());
-  url.searchParams.set('search', query);
-  return {
-    robots: { index: false, follow: true },
-    alternates: { canonical: url.toString() },
-  };
-}
-
-export const revalidate = 60; // Revalidate every 60 seconds (ISR)
 
 const CATEGORIES = [
   'الكل',
@@ -47,9 +32,7 @@ const CATEGORIES = [
   'Frontend',
 ];
 
-export default async function ArticlesPage({ searchParams }: ArticlesPageProps) {
-  const { search } = await searchParams;
-  const initialSearch = (Array.isArray(search) ? search[0] : search)?.trim() || '';
+export default async function ArticlesPage() {
   let dynamicItems: Article[] = [];
 
   try {
@@ -133,7 +116,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
         <h2 id="articles-list-heading" className="sr-only">
           كل المقالات التعليمية
         </h2>
-        <ArticlesExplorer initialArticles={mergedArticles} categories={CATEGORIES} initialSearch={initialSearch} />
+        <ArticlesExplorer initialArticles={mergedArticles} categories={CATEGORIES} />
       </section>
     </div>
   );

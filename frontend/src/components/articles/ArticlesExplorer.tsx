@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Filter, BookOpen } from 'lucide-react';
 import { Article } from '@/types/api';
 import { ArticleCard } from '@/components/articles/ArticleCard';
@@ -23,6 +23,12 @@ export function ArticlesExplorer({ initialArticles, categories, initialSearch = 
   const [searchInput, setSearchInput] = useState(initialSearch);
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const pageSize = 9;
+
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get('search')?.trim() || '';
+    setSearchInput(query);
+    setSearchQuery(query);
+  }, []);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

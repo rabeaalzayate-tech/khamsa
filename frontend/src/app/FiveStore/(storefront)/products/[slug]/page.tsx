@@ -21,15 +21,35 @@ import { ProductViewTracker } from '@/features/store/components/ProductViewTrack
 import { StoreProductCard } from '@/features/store/components/StoreProductCard';
 import { PRODUCT_TYPE_LABELS } from '@/features/store/store.types';
 import {
+  getSoftwareCollectionProducts,
   getRelatedSoftwareProducts,
   getSoftwareCollectionProductBySlug,
 } from '@/features/store/software-collection/software-collection.data';
 import { SoftwareProductDetailView } from '@/features/store/software-collection/SoftwareProductDetailView';
 
-export const dynamic = 'force-dynamic';
+export const dynamicParams = false;
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  const slugs = new Set<string>(
+    getSoftwareCollectionProducts().map(product => product.slug),
+  );
+
+  try {
+    const catalog = await storeServerApi.getProducts('limit=1000');
+    for (const product of catalog?.items || []) {
+      if (product.status === 'PUBLISHED' && product.slug?.trim()) {
+        slugs.add(product.slug.trim());
+      }
+    }
+  } catch {
+    // Keep the software collection available when the Hostinger API is unavailable.
+  }
+
+  return [...slugs].map(slug => ({ slug }));
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {

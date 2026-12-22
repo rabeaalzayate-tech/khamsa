@@ -81,11 +81,11 @@ async function runAdSenseAudit() {
     details: { missing: missingPages.map((page) => page.name) },
   };
 
-  const adsTxtPath = path.resolve(__dirname, '../src/app/ads.txt/route.ts');
+  const adsTxtPath = path.resolve(__dirname, '../out/ads.txt');
   const sitemapPath = path.resolve(__dirname, '../src/app/sitemap.xml/route.ts');
   const robotsPath = path.resolve(__dirname, '../src/app/robots.ts');
   const technicalFiles = {
-    hasAdsTxtRoute: fs.existsSync(adsTxtPath),
+    hasAdsTxtFile: fs.existsSync(adsTxtPath),
     hasSitemapRoute: fs.existsSync(sitemapPath),
     hasRobotsRoute: fs.existsSync(robotsPath),
   };
@@ -93,7 +93,7 @@ async function runAdSenseAudit() {
 
   results.technical_files = {
     status: hasAllTechnicalFiles ? 'info' : 'review',
-    message: `مسارات الملفات التقنية موجودة: ${Object.values(technicalFiles).filter(Boolean).length}/3. يلزم فحص استجابتها الفعلية بعد النشر، بما فيها صحة ads.txt ومعرّف الناشر.`,
+    message: `ملفات الإنتاج التقنية موجودة: ${Object.values(technicalFiles).filter(Boolean).length}/3. يلزم فحص استجابتها الفعلية بعد النشر، بما فيها صحة ads.txt ومعرّف الناشر.`,
     details: technicalFiles,
   };
 

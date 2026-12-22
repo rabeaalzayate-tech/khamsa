@@ -22,8 +22,6 @@ import { StoreCategoryCard } from '@/features/store/components/StoreCategoryCard
 import { StoreProductCard } from '@/features/store/components/StoreProductCard';
 import { SoftwareCollectionSection } from '@/features/store/software-collection/SoftwareCollectionSection';
 
-export const dynamic = 'force-dynamic';
-
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   const title = 'FiveCode Store | متجر المشاريع البرمجية — خمسة برمجة بالبلدي';

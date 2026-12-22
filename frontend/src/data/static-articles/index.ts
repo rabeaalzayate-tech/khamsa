@@ -215,7 +215,39 @@ const baseArticles: StaticArticle[] = [
   articleGitHubDoc06,
 ];
 
-export const STATIC_ARTICLES: StaticArticle[] = baseArticles.map(applyArticleUpdates);
+const optimizedCoverImagePaths: Record<string, string> = {
+  '/images/articles/01-modern-javascript.jpg': '/images/articles/01-modern-javascript.webp',
+  '/images/articles/02-comprehensive-typescript.jpg': '/images/articles/02-comprehensive-typescript.webp',
+  '/images/articles/03-react-19-architecture.jpg': '/images/articles/03-react-19-architecture.webp',
+  '/images/articles/advanced-html-tags-guide.jpg': '/images/articles/advanced-html-tags-guide.webp',
+  '/images/articles/css-tutorial-for-beginners.jpg': '/images/articles/css-tutorial-for-beginners.webp',
+  '/images/articles/html-basic-tags-guide.jpg': '/images/articles/html-basic-tags-guide.webp',
+  '/images/articles/html-tutorial-for-beginners.jpg': '/images/articles/html-tutorial-for-beginners.webp',
+  '/images/articles/javascript-tutorial-for-beginners.jpg': '/images/articles/javascript-tutorial-for-beginners.webp',
+  '/articles/cs-is-se-cover.png': '/articles/cs-is-se-cover.webp',
+};
+
+function optimizeLocalArticleImage(imagePath?: string): string | undefined {
+  if (!imagePath) return imagePath;
+
+  const match = Object.entries(optimizedCoverImagePaths).find(([sourcePath]) =>
+    imagePath.endsWith(sourcePath),
+  );
+
+  return match ? `${imagePath.slice(0, -match[0].length)}${match[1]}` : imagePath;
+}
+
+export const STATIC_ARTICLES: StaticArticle[] = baseArticles.map(article => {
+  const updated = applyArticleUpdates(article);
+  const coverImage = optimizeLocalArticleImage(updated.coverImage) ?? updated.coverImage;
+  const ogImage = optimizeLocalArticleImage(updated.seo.ogImage);
+
+  return {
+    ...updated,
+    coverImage,
+    seo: ogImage ? { ...updated.seo, ogImage } : updated.seo,
+  };
+});
 
 export function getAllStaticArticles(): StaticArticle[] {
   return [...STATIC_ARTICLES].sort(
