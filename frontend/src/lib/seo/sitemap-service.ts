@@ -7,6 +7,30 @@ import { academyLevels } from '@/data/academy';
 
 export type SitemapEntry = MetadataRoute.Sitemap[number];
 
+async function fetchSitemapJson<T>(url: string): Promise<T> {
+  let lastError: Error | undefined;
+
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        cache: 'force-cache',
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) return (await response.json()) as T;
+      lastError = new Error(`HTTP ${response.status}`);
+
+      if (response.status !== 429 && response.status < 500) break;
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error(String(error));
+    }
+
+    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 300 * 2 ** attempt));
+  }
+
+  throw lastError || new Error('Unable to fetch sitemap data');
+}
+
 /**
  * Validates whether a generated URL is well-formed, absolute, and suitable for search engines.
  */
@@ -105,28 +129,23 @@ export async function getDynamicArticleSitemapEntries(siteUrl: string): Promise<
         ? 'https://api.khamsaprogramming.com/api/v1'
         : 'http://localhost:5000/api/v1');
 
-    // Keep each response below Next.js's 2 MB Data Cache entry limit.
-    const pageSize = 5;
+    // Use the same broad page size as article prerendering to avoid a burst of
+    // many parallel API requests during Cloudflare's static build.
+    const pageSize = 50;
     const fetchPage = async (page: number) => {
-      const res = await fetch(
-        `${apiUrl}/public/articles?page=${page}&limit=${pageSize}&sort=latest`,
-        { cache: 'force-cache', headers: { Accept: 'application/json' } },
-      );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return (await res.json()) as {
+      return fetchSitemapJson<{
         data?: { items?: Article[]; pagination?: { totalPages?: number } };
-      };
+      }>(`${apiUrl}/public/articles?page=${page}&limit=${pageSize}&sort=latest`);
     };
 
     const firstPage = await fetchPage(1);
     const totalPages = Math.max(1, firstPage.data?.pagination?.totalPages || 1);
-    const remainingPages = await Promise.all(
-      Array.from({ length: totalPages - 1 }, (_, index) => fetchPage(index + 2)),
-    );
-    const articles = [
-      ...(firstPage.data?.items || []),
-      ...remainingPages.flatMap(page => page.data?.items || []),
-    ];
+    const articles = [...(firstPage.data?.items || [])];
+
+    for (let page = 2; page <= totalPages; page += 1) {
+      const result = await fetchPage(page);
+      articles.push(...(result.data?.items || []));
+    }
 
     return articles
       .filter(article => {
@@ -164,76 +183,49 @@ export async function getDynamicStoreSitemapEntries(siteUrl: string): Promise<Si
         ? 'https://api.khamsaprogramming.com/api/v1'
         : 'http://localhost:5000/api/v1');
 
-    const [catRes, firstProdRes] = await Promise.all([
-      fetch(`${apiUrl}/public/store/categories`, {
-        cache: 'force-cache',
-        headers: { Accept: 'application/json' },
-      }),
-      fetch(`${apiUrl}/public/store/products?page=1&limit=5`, {
-        cache: 'force-cache',
-        headers: { Accept: 'application/json' },
-      }),
-    ]);
-
-    const entries: SitemapEntry[] = [];
-    let allProducts: Array<{ slug?: string; updatedAt?: string; publishedAt?: string }> = [];
-
-    if (firstProdRes.ok) {
-      const firstProductPage = (await firstProdRes.json()) as {
+    const [catJson, firstProductPage] = await Promise.all([
+      fetchSitemapJson<{ data?: Array<{ slug?: string; updatedAt?: string; isActive?: boolean }> }>(
+        `${apiUrl}/public/store/categories`,
+      ),
+      fetchSitemapJson<{
         data?: {
           items?: Array<{ slug?: string; updatedAt?: string; publishedAt?: string }>;
           pagination?: { totalPages?: number };
         };
-      };
-      allProducts = firstProductPage.data?.items || [];
-      const totalPages = Math.max(1, firstProductPage.data?.pagination?.totalPages || 1);
-      if (totalPages > 1) {
-        const remainingProductPages = await Promise.all(
-          Array.from({ length: totalPages - 1 }, (_, index) =>
-            fetch(`${apiUrl}/public/store/products?page=${index + 2}&limit=5`, {
-              cache: 'force-cache',
-              headers: { Accept: 'application/json' },
-            }),
-          ),
-        );
-        const productData = await Promise.all(
-          remainingProductPages
-            .filter(response => response.ok)
-            .map(response => response.json()),
-        ) as Array<{
-          data?: { items?: Array<{ slug?: string; updatedAt?: string; publishedAt?: string }> };
-        }>;
-        allProducts.push(...productData.flatMap(page => page.data?.items || []));
+      }>(`${apiUrl}/public/store/products?page=1&limit=50`),
+    ]);
+
+    const entries: SitemapEntry[] = [];
+    const allProducts = [...(firstProductPage.data?.items || [])];
+    const totalProductPages = Math.max(1, firstProductPage.data?.pagination?.totalPages || 1);
+
+    for (let page = 2; page <= totalProductPages; page += 1) {
+      const result = await fetchSitemapJson<{
+        data?: { items?: Array<{ slug?: string; updatedAt?: string; publishedAt?: string }> };
+      }>(`${apiUrl}/public/store/products?page=${page}&limit=50`);
+      allProducts.push(...(result.data?.items || []));
+    }
+
+    for (const cat of catJson.data ?? []) {
+      if (cat.isActive === true && typeof cat.slug === 'string' && cat.slug.trim()) {
+        entries.push({
+          url: `${siteUrl}/FiveStore/category/${encodeURIComponent(cat.slug.trim())}`,
+          lastModified: cat.updatedAt ? new Date(cat.updatedAt) : new Date(),
+          changeFrequency: 'weekly',
+          priority: 0.8,
+        });
       }
     }
 
-    if (catRes.ok) {
-      const catJson = (await catRes.json()) as {
-        data?: Array<{ slug?: string; updatedAt?: string; isActive?: boolean }>;
-      };
-      for (const cat of catJson?.data ?? []) {
-        if (cat.isActive === true && typeof cat.slug === 'string' && cat.slug.trim()) {
-          entries.push({
-            url: `${siteUrl}/FiveStore/category/${encodeURIComponent(cat.slug.trim())}`,
-            lastModified: cat.updatedAt ? new Date(cat.updatedAt) : new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.8,
-          });
-        }
-      }
-    }
-
-    if (firstProdRes.ok) {
-      for (const prod of allProducts) {
-        if (typeof prod.slug === 'string' && prod.slug.trim()) {
-          const rawDate = prod.updatedAt || prod.publishedAt;
-          entries.push({
-            url: `${siteUrl}/FiveStore/products/${encodeURIComponent(prod.slug.trim())}`,
-            lastModified: rawDate ? new Date(rawDate) : new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.9,
-          });
-        }
+    for (const prod of allProducts) {
+      if (typeof prod.slug === 'string' && prod.slug.trim()) {
+        const rawDate = prod.updatedAt || prod.publishedAt;
+        entries.push({
+          url: `${siteUrl}/FiveStore/products/${encodeURIComponent(prod.slug.trim())}`,
+          lastModified: rawDate ? new Date(rawDate) : new Date(),
+          changeFrequency: 'weekly',
+          priority: 0.9,
+        });
       }
     }
 
