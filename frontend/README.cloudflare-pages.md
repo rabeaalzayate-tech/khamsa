@@ -17,13 +17,13 @@ Set these build variables in Pages project settings:
 - `NEXT_PUBLIC_ADSENSE_CLIENT`: keep the current public AdSense client value
 - `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`: keep the current public ads.txt publisher value
 
-These values are public and are embedded into the browser bundle where used. Do not put API credentials, tokens, or other secrets in `NEXT_PUBLIC_*` variables or the frontend repository. The build's `postbuild` step writes `out/ads.txt` using the same publisher setting that the previous Route Handler used.
+These values are public and are embedded into the browser bundle where used. Do not put API credentials, tokens, or other secrets in `NEXT_PUBLIC_*` variables or the frontend repository. The build's `postbuild` step copies `public/ads.txt` into `out/ads.txt`. If its publisher differs from `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`, the build warns and preserves the checked-in file until the AdSense account is verified.
 
 ## Content refresh
 
 CMS articles, published products, and active categories are enumerated from the public API at build time. Their HTML and metadata, plus the generated sitemap, are refreshed on the next Pages deployment. Static files and curated articles remain available if the API cannot be reached during a build, but newly published API content will be absent from that build.
 
-To automate refreshes after CMS publish/unpublish events, create a Pages Deploy Hook and have a trusted server-side CMS/backend integration call it. Keep the hook URL as a backend secret. The current task changes frontend files only, so no CMS webhook or backend secret has been configured.
+The Pages Deploy Hook `cms-publish-rebuild` targets the `main` branch. Its URL is stored only in Hostinger as `CLOUDFLARE_PAGES_DEPLOY_HOOK_URL`. The backend triggers it after public article publish/unpublish/update/delete, published-product changes, and store category changes. Requests are coalesced for 10 seconds so a burst of CMS edits starts one Pages build. Keep the hook URL out of Git and public files.
 
 ## Hostinger API and cookies
 

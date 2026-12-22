@@ -10,7 +10,8 @@ export type SitemapEntry = MetadataRoute.Sitemap[number];
 async function fetchSitemapJson<T>(url: string): Promise<T> {
   let lastError: Error | undefined;
 
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  const maxAttempts = 5;
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     try {
       const response = await fetch(url, {
         cache: 'force-cache',
@@ -21,11 +22,20 @@ async function fetchSitemapJson<T>(url: string): Promise<T> {
       lastError = new Error(`HTTP ${response.status}`);
 
       if (response.status !== 429 && response.status < 500) break;
+
+      const retryAfter = Number(response.headers.get('retry-after'));
+      const retryAfterMs = Number.isFinite(retryAfter) ? Math.max(0, retryAfter * 1000) : 0;
+      const backoffMs = 500 * 2 ** attempt;
+      if (attempt < maxAttempts - 1) {
+        await new Promise(resolve => setTimeout(resolve, Math.min(Math.max(backoffMs, retryAfterMs), 30_000)));
+      }
+      continue;
     } catch (error) {
       lastError = error instanceof Error ? error : new Error(String(error));
+      if (attempt < maxAttempts - 1) {
+        await new Promise(resolve => setTimeout(resolve, 500 * 2 ** attempt));
+      }
     }
-
-    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 300 * 2 ** attempt));
   }
 
   throw lastError || new Error('Unable to fetch sitemap data');
