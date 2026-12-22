@@ -209,10 +209,10 @@ export async function getDynamicStoreSitemapEntries(siteUrl: string): Promise<Si
 
     if (catRes.ok) {
       const catJson = (await catRes.json()) as {
-        data?: Array<{ slug?: string; updatedAt?: string }>;
+        data?: Array<{ slug?: string; updatedAt?: string; isActive?: boolean }>;
       };
       for (const cat of catJson?.data ?? []) {
-        if (typeof cat.slug === 'string' && cat.slug.trim()) {
+        if (cat.isActive === true && typeof cat.slug === 'string' && cat.slug.trim()) {
           entries.push({
             url: `${siteUrl}/FiveStore/category/${encodeURIComponent(cat.slug.trim())}`,
             lastModified: cat.updatedAt ? new Date(cat.updatedAt) : new Date(),
