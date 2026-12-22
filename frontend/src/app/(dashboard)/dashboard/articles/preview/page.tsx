@@ -1,7 +1,6 @@
 'use client';
 
-import React from 'react';
-import { useParams } from 'next/navigation';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Edit3, Calendar, User, Tag } from 'lucide-react';
 import { useArticle, ArticleStatusBadge } from '@/features/articles';
@@ -11,8 +10,14 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/ui/ErrorState';
 
 export default function ArticlePreviewPage() {
-  const params = useParams();
-  const articleId = params?.id as string;
+  const [articleId, setArticleId] = useState('');
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const segments = url.pathname.split('/').filter(Boolean);
+    const legacyPathId = segments.length >= 4 ? segments[2] : '';
+    setArticleId(url.searchParams.get('id') || legacyPathId);
+  }, []);
 
   const { data: article, isLoading, isError, error, refetch } = useArticle(articleId);
 

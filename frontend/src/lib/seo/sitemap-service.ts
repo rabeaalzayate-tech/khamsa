@@ -105,18 +105,28 @@ export async function getDynamicArticleSitemapEntries(siteUrl: string): Promise<
         ? 'https://api.khamsaprogramming.com/api/v1'
         : 'http://localhost:5000/api/v1');
 
-    const res = await fetch(`${apiUrl}/public/articles?limit=1000&sort=latest`, {
-      cache: 'no-store',
-      headers: { Accept: 'application/json' },
-    });
+    // Keep each response below Next.js's 2 MB Data Cache entry limit.
+    const pageSize = 5;
+    const fetchPage = async (page: number) => {
+      const res = await fetch(
+        `${apiUrl}/public/articles?page=${page}&limit=${pageSize}&sort=latest`,
+        { cache: 'force-cache', headers: { Accept: 'application/json' } },
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return (await res.json()) as {
+        data?: { items?: Article[]; pagination?: { totalPages?: number } };
+      };
+    };
 
-    if (!res.ok) {
-      console.warn(`[sitemap] Dynamic articles API returned HTTP ${res.status}`);
-      return [];
-    }
-
-    const json = (await res.json()) as { data?: { items?: Article[] } };
-    const articles: Article[] = json?.data?.items || [];
+    const firstPage = await fetchPage(1);
+    const totalPages = Math.max(1, firstPage.data?.pagination?.totalPages || 1);
+    const remainingPages = await Promise.all(
+      Array.from({ length: totalPages - 1 }, (_, index) => fetchPage(index + 2)),
+    );
+    const articles = [
+      ...(firstPage.data?.items || []),
+      ...remainingPages.flatMap(page => page.data?.items || []),
+    ];
 
     return articles
       .filter(article => {
@@ -154,18 +164,48 @@ export async function getDynamicStoreSitemapEntries(siteUrl: string): Promise<Si
         ? 'https://api.khamsaprogramming.com/api/v1'
         : 'http://localhost:5000/api/v1');
 
-    const [catRes, prodRes] = await Promise.all([
+    const [catRes, firstProdRes] = await Promise.all([
       fetch(`${apiUrl}/public/store/categories`, {
-        cache: 'no-store',
+        cache: 'force-cache',
         headers: { Accept: 'application/json' },
       }),
-      fetch(`${apiUrl}/public/store/products?limit=1000`, {
-        cache: 'no-store',
+      fetch(`${apiUrl}/public/store/products?page=1&limit=5`, {
+        cache: 'force-cache',
         headers: { Accept: 'application/json' },
       }),
     ]);
 
     const entries: SitemapEntry[] = [];
+    let allProducts: Array<{ slug?: string; updatedAt?: string; publishedAt?: string }> = [];
+
+    if (firstProdRes.ok) {
+      const firstProductPage = (await firstProdRes.json()) as {
+        data?: {
+          items?: Array<{ slug?: string; updatedAt?: string; publishedAt?: string }>;
+          pagination?: { totalPages?: number };
+        };
+      };
+      allProducts = firstProductPage.data?.items || [];
+      const totalPages = Math.max(1, firstProductPage.data?.pagination?.totalPages || 1);
+      if (totalPages > 1) {
+        const remainingProductPages = await Promise.all(
+          Array.from({ length: totalPages - 1 }, (_, index) =>
+            fetch(`${apiUrl}/public/store/products?page=${index + 2}&limit=5`, {
+              cache: 'force-cache',
+              headers: { Accept: 'application/json' },
+            }),
+          ),
+        );
+        const productData = await Promise.all(
+          remainingProductPages
+            .filter(response => response.ok)
+            .map(response => response.json()),
+        ) as Array<{
+          data?: { items?: Array<{ slug?: string; updatedAt?: string; publishedAt?: string }> };
+        }>;
+        allProducts.push(...productData.flatMap(page => page.data?.items || []));
+      }
+    }
 
     if (catRes.ok) {
       const catJson = (await catRes.json()) as {
@@ -183,11 +223,8 @@ export async function getDynamicStoreSitemapEntries(siteUrl: string): Promise<Si
       }
     }
 
-    if (prodRes.ok) {
-      const prodJson = (await prodRes.json()) as {
-        data?: { items?: Array<{ slug?: string; updatedAt?: string; publishedAt?: string }> };
-      };
-      for (const prod of prodJson?.data?.items ?? []) {
+    if (firstProdRes.ok) {
+      for (const prod of allProducts) {
         if (typeof prod.slug === 'string' && prod.slug.trim()) {
           const rawDate = prod.updatedAt || prod.publishedAt;
           entries.push({

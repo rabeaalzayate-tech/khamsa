@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, AlertTriangle } from 'lucide-react';
 import { VideoForm, VideoFormValues } from '@/features/videos';
@@ -12,8 +12,14 @@ import { ErrorState } from '@/components/ui/ErrorState';
 
 export default function EditVideoPage() {
   const router = useRouter();
-  const params = useParams();
-  const videoId = params?.id as string;
+  const [videoId, setVideoId] = useState('');
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const segments = url.pathname.split('/').filter(Boolean);
+    const legacyPathId = segments.length >= 4 ? segments[2] : '';
+    setVideoId(url.searchParams.get('id') || legacyPathId);
+  }, []);
 
   const { data: video, isLoading, isError, error, refetch } = useVideo(videoId);
   const updateMutation = useUpdateVideo();

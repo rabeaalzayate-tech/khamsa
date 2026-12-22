@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
 import { buildDynamicSitemap } from '@/lib/seo/sitemap-service';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const dynamic = 'force-static';
 
 export async function GET() {
   const entries = await buildDynamicSitemap();

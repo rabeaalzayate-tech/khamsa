@@ -80,7 +80,7 @@ export function ArticleTable({
                     <td className="py-3 px-4">
                       <div className="space-y-0.5 max-w-md">
                         <Link
-                          href={`/dashboard/articles/${articleId}/edit`}
+                          href={`/dashboard/articles/edit?id=${encodeURIComponent(articleId)}`}
                           className="font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1"
                         >
                           {article.title}
@@ -142,7 +142,7 @@ export function ArticleTable({
 
                         {/* Preview */}
                         <Link
-                          href={`/dashboard/articles/${articleId}/preview`}
+                          href={`/dashboard/articles/preview?id=${encodeURIComponent(articleId)}`}
                           title="معاينة المقال"
                           className="p-1.5 rounded-lg text-foreground-muted hover:text-primary hover:bg-surface-hover transition-colors"
                         >
@@ -217,7 +217,7 @@ export function ArticleTable({
                   </div>
 
                   <Link
-                    href={`/dashboard/articles/${articleId}/edit`}
+                    href={`/dashboard/articles/edit?id=${encodeURIComponent(articleId)}`}
                     className="font-bold text-sm text-foreground hover:text-primary line-clamp-1"
                   >
                     {article.title}
@@ -256,13 +256,13 @@ export function ArticleTable({
                     )}
                   </Button>
 
-                  <Link href={`/dashboard/articles/${articleId}/preview`}>
+                  <Link href={`/dashboard/articles/preview?id=${encodeURIComponent(articleId)}`}>
                     <Button variant="ghost" size="sm" className="h-7 px-2 text-xs">
                       معاينة
                     </Button>
                   </Link>
 
-                  <Link href={`/dashboard/articles/${articleId}/edit`}>
+                  <Link href={`/dashboard/articles/edit?id=${encodeURIComponent(articleId)}`}>
                     <Button variant="outline" size="sm" className="h-7 px-2 text-xs text-primary">
                       تعديل
                     </Button>

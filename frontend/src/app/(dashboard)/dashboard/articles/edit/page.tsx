@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { isAxiosError } from 'axios';
-import { useRouter, useParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import {
@@ -17,8 +17,15 @@ import { ErrorState } from '@/components/ui/ErrorState';
 
 export default function EditArticlePage() {
   const router = useRouter();
-  const params = useParams();
-  const articleId = params?.id as string;
+  const [articleId, setArticleId] = useState('');
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const legacyPathId = url.pathname.split('/').filter(Boolean).length >= 4
+      ? url.pathname.split('/').filter(Boolean)[2]
+      : '';
+    setArticleId(url.searchParams.get('id') || legacyPathId);
+  }, []);
 
   const { data: article, isLoading, isError, error, refetch } = useArticle(articleId);
   const updateMutation = useUpdateArticle();

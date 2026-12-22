@@ -7,8 +7,6 @@ import { storeServerApi } from '@/lib/api/store.api';
 import { StoreCatalogExplorer } from '@/features/store/components/StoreCatalogExplorer';
 import { SoftwareCollectionSection } from '@/features/store/software-collection/SoftwareCollectionSection';
 
-export const dynamic = 'force-dynamic';
-
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   return {

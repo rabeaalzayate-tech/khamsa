@@ -8,10 +8,21 @@ import { storeServerApi } from '@/lib/api/store.api';
 import { getSiteUrl } from '@/lib/seo/site-url';
 import { StoreCatalogExplorer } from '@/features/store/components/StoreCatalogExplorer';
 
-export const dynamic = 'force-dynamic';
+export const dynamicParams = false;
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  try {
+    const categories = await storeServerApi.getCategories();
+    return (categories || [])
+      .filter(category => category.isActive && category.slug?.trim())
+      .map(category => ({ slug: category.slug.trim() }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
