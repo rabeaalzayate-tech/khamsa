@@ -20,7 +20,7 @@ try {
 
   if (sourcePublisher && configuredPublisher && sourcePublisher !== configuredPublisher) {
     console.warn(
-      'The ads.txt publisher differs from NEXT_PUBLIC_ADSENSE_PUBLISHER_ID. Preserving public/ads.txt until the publisher account is verified.',
+      'The ads.txt publisher differs from NEXT_PUBLIC_ADSENSE_PUBLISHER_ID. Preserving the verified public/ads.txt value.',
     );
   }
 

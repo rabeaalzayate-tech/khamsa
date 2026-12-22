@@ -19,7 +19,7 @@ Set these build variables in Pages project settings:
 - `NEXT_PUBLIC_ADSENSE_CLIENT`: keep the current public AdSense client value
 - `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`: keep the current public ads.txt publisher value
 
-These values are public and are embedded into the browser bundle where used. Do not put API credentials, tokens, or other secrets in `NEXT_PUBLIC_*` variables or the frontend repository. The build's `postbuild` step copies `public/ads.txt` into `out/ads.txt`. If its publisher differs from `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`, the build warns and preserves the checked-in file until the AdSense account is verified.
+These values are public and are embedded into the browser bundle where used. Do not put API credentials, tokens, or other secrets in `NEXT_PUBLIC_*` variables or the frontend repository. The build's `postbuild` step copies `public/ads.txt` into `out/ads.txt`. If its publisher differs from `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`, the build warns and preserves the checked-in file so the two values can be aligned.
 
 ## Content refresh
 
