@@ -4,7 +4,9 @@ This frontend is configured to export static HTML to `out/`. Public article and 
 
 ## Pages project settings
 
-- Root directory: `frontend`
+- Connected repository: `rabeaelzayate/khamsa-frontend` (private frontend-only mirror)
+- Root directory: repository root (blank in Pages because the repository contains the frontend directly)
+- If connecting the monorepo `khamsa` instead, set Root directory to `frontend`
 - Framework preset: `Next.js (Static HTML Export)`
 - Build command: `npm run build` (equivalent to `npx next build`)
 - Build output directory: `out`
@@ -29,7 +31,7 @@ The Pages Deploy Hook `cms-publish-rebuild` targets the `main` branch. Its URL i
 
 The browser sends credentialed requests to `NEXT_PUBLIC_API_URL`. Hostinger must allow the final frontend origin in its CORS policy with credentials enabled. Authentication cookies must be `Secure` and use cookie settings compatible with the relationship between the frontend and API hostnames. Test login and checkout from the final hostname before switching production traffic.
 
-No custom domain or DNS changes are made by this repository configuration. Connect the domain to Pages only when the migration is explicitly approved. Keep the API hostname and Hostinger DNS records unchanged.
+The Pages project currently lists `khamsaprogramming.com` and `www.khamsaprogramming.com` as custom-domain aliases, and the live site resolves to the Pages frontend. No DNS records or registrar settings were edited during this task. Keep the Hostinger API hostname and its DNS records unchanged.
 
 ## Static hosting behavior
 
