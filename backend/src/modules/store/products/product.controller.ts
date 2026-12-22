@@ -3,6 +3,8 @@ import { asyncHandler } from '../../../utils/async-handler';
 import { ApiResponse } from '../../../utils/api-response';
 import { StoreProductService } from './product.service';
 import { ListProductsQueryDto } from './product.validation';
+import { StoreProductStatus } from '../store.types';
+import { scheduleCloudflarePagesRebuild } from '../../../utils/cloudflare-pages-deploy';
 
 export class StoreProductController {
   static listPublic = asyncHandler(async (req: Request, res: Response) => {
@@ -44,10 +46,10 @@ export class StoreProductController {
   });
 
   static create = asyncHandler(async (req: Request, res: Response) => {
-    const product = await StoreProductService.createProduct(
-      req.body,
-      req.user!.role,
-    );
+    const product = await StoreProductService.createProduct(req.body, req.user!.role);
+    if (product.status === StoreProductStatus.PUBLISHED) {
+      scheduleCloudflarePagesRebuild('product-published');
+    }
     return ApiResponse.created(res, product, 'Store product created');
   });
 
@@ -57,21 +59,27 @@ export class StoreProductController {
       req.body,
       req.user!.role,
     );
+    if (product.status === StoreProductStatus.PUBLISHED || req.body.status !== undefined) {
+      scheduleCloudflarePagesRebuild('product-updated');
+    }
     return ApiResponse.success(res, product, 'Store product updated');
   });
 
   static publish = asyncHandler(async (req: Request, res: Response) => {
     const product = await StoreProductService.setPublishStatus(String(req.params.id), true);
+    scheduleCloudflarePagesRebuild('product-published');
     return ApiResponse.success(res, product, 'Store product published');
   });
 
   static unpublish = asyncHandler(async (req: Request, res: Response) => {
     const product = await StoreProductService.setPublishStatus(String(req.params.id), false);
+    scheduleCloudflarePagesRebuild('product-unpublished');
     return ApiResponse.success(res, product, 'Store product unpublished');
   });
 
   static remove = asyncHandler(async (req: Request, res: Response) => {
     const result = await StoreProductService.deleteProduct(String(req.params.id));
+    scheduleCloudflarePagesRebuild('product-removed');
     return ApiResponse.success(res, result, 'Store product deleted/archived');
   });
 
@@ -81,10 +89,8 @@ export class StoreProductController {
   });
 
   static bulk = asyncHandler(async (req: Request, res: Response) => {
-    const result = await StoreProductService.bulkUpdateProducts(
-      req.body.ids,
-      req.body.action,
-    );
+    const result = await StoreProductService.bulkUpdateProducts(req.body.ids, req.body.action);
+    scheduleCloudflarePagesRebuild(`products-${req.body.action}`);
     return ApiResponse.success(res, result, 'Bulk product update applied');
   });
 }
