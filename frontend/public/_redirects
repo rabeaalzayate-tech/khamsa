@@ -20,4 +20,3 @@
 /dashboard/store /FiveStore/admin 302
 /dashboard/store/* /FiveStore/admin/:splat 302
 /FiveStore/order/success/* /FiveStore/order/success?orderNumber=:splat 200
-https://khamsa-web.vercel.app/* https://www.khamsaprogramming.com/:splat 301

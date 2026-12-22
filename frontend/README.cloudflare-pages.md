@@ -33,6 +33,8 @@ The browser sends credentialed requests to `NEXT_PUBLIC_API_URL`. Hostinger must
 
 The Pages project currently lists `khamsaprogramming.com` and `www.khamsaprogramming.com` as custom-domain aliases, and the live site resolves to the Pages frontend. No DNS records or registrar settings were edited during this task. Keep the Hostinger API hostname and its DNS records unchanged.
 
+Cloudflare Pages redirect rules are limited to paths on the Pages site. Redirecting the legacy `khamsa-web.vercel.app` hostname must be configured on that Vercel project if the old hostname is still in use.
+
 ## Static hosting behavior
 
 Cloudflare Pages reads `public/_redirects` and `public/_headers` from the export. The Next.js image component uses unoptimized source URLs because Pages has no Next.js image optimizer. The existing public AdSense values are left unchanged. Compare the deployed `ads.txt` record with the AdSense client value in the AdSense account before connecting production traffic.
