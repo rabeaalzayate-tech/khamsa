@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -29,6 +29,9 @@ type LoginFormData = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const requestedRedirect = searchParams.get('redirect');
+  const storeAdminRedirect = requestedRedirect === '/FiveStore/admin';
   const { login, isAuthenticated, canAccessDashboard, isLoading: isAuthLoading } = useAuth();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -48,9 +51,15 @@ export default function LoginPage() {
   // Redirect if already logged in
   useEffect(() => {
     if (!isAuthLoading && isAuthenticated) {
-      router.replace(canAccessDashboard ? '/dashboard' : '/FiveStore/account/purchases');
+      router.replace(
+        canAccessDashboard
+          ? storeAdminRedirect
+            ? '/FiveStore/admin'
+            : '/dashboard'
+          : '/FiveStore/account/purchases',
+      );
     }
-  }, [isAuthenticated, canAccessDashboard, isAuthLoading, router]);
+  }, [isAuthenticated, canAccessDashboard, isAuthLoading, router, storeAdminRedirect]);
 
   const onSubmit = async (data: LoginFormData) => {
     setErrorMessage(null);
@@ -61,7 +70,13 @@ export default function LoginPage() {
       setIsSuccess(true);
       const isStaff =
         loggedInUser?.role === 'ADMIN' || loggedInUser?.role === 'EDITOR';
-      router.push(isStaff ? '/dashboard' : '/FiveStore/account/purchases');
+      router.push(
+        isStaff
+          ? storeAdminRedirect
+            ? '/FiveStore/admin'
+            : '/dashboard'
+          : '/FiveStore/account/purchases',
+      );
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         if (err.response?.status === 401) {

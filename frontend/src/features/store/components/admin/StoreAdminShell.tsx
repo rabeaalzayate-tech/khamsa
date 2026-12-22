@@ -56,7 +56,7 @@ export function StoreAdminShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (isMounted && !isLoading && !isAuthenticated) {
-      router.replace('/login');
+      router.replace('/login?redirect=%2FFiveStore%2Fadmin');
     }
   }, [isMounted, isLoading, isAuthenticated, router]);
 
